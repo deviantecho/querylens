@@ -1,5 +1,7 @@
 # QueryLens
 
+[![CI](https://github.com/deviantecho/querylens/actions/workflows/ci.yml/badge.svg)](https://github.com/deviantecho/querylens/actions)
+
 An independent analytics workbench that turns business questions into reviewable
 SQL, consistent revenue metrics, and inspectable results.
 
