@@ -12,7 +12,8 @@ jobs:
       - run: ruff check querylens tests_querylens tools
       - run: ruff format --check querylens tests_querylens tools
       - run: node --check querylens/static/app.js && node --check querylens/static/upload.js
-      - run: pytest
+      # Benchmark fixtures are source-checkout assets, as documented in benchmarks/README.md.
+      - run: python -m pytest
       - run: python -m querylens --eval
       - run: python -m querylens.benchmarks verify
       - run: python tools/pilot_report.py usability/responses-empty.json
