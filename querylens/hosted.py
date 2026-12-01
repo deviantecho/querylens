@@ -16,10 +16,11 @@ def main():
             "Set RENDER_EXTERNAL_HOSTNAME or QUERYLENS_PUBLIC_HOST to the public hostname."
         )
     data_dir = Path(os.environ.get("QUERYLENS_DATA_DIR", ".querylens")).resolve()
-    report = Path("reports/ai-evaluation.json")
-    if report.is_file():
-        (data_dir / "reports").mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(report, data_dir / "reports/ai-evaluation.json")
+    for filename in ["ai-evaluation.json", "benchmark-v1-summary.json"]:
+        report = Path("reports") / filename
+        if report.is_file():
+            (data_dir / "reports").mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(report, data_dir / "reports" / filename)
 
     from querylens.server import make_server
     from querylens.service import Workbench

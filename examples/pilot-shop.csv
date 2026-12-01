@@ -1,0 +1,11 @@
+order_id,customer_id,customer_name,order_date,channel,status,gross_amount,refund_amount,region
+P001,C01,Asha,2026-11-01,Web,completed,1000,100,North
+P002,C02,Biren,2026-11-02,Mobile,completed,500,0,South
+P003,C01,Asha,2026-11-03,Web,cancelled,700,0,North
+P004,C03,Charu,2026-11-05,Partner,completed,800,200,East
+P005,C04,Dina,2026-10-10,Mobile,completed,400,0,West
+P006,C02,Biren,2026-10-12,Web,completed,600,50,South
+P007,C05,Eshan,2026-09-15,Partner,completed,300,0,North
+P008,C03,Charu,2026-09-20,Web,completed,200,0,East
+P009,C04,Dina,2026-11-12,Partner,completed,900,100,West
+P010,C05,Eshan,2026-10-20,Web,cancelled,350,0,North

@@ -12,6 +12,7 @@ from datetime import date, datetime, timezone
 import duckdb
 
 from querylens.ai.engine import AIEngine
+from querylens.ai.semantics import preflight, validate_constraints
 from querylens.catalog import EXAMPLES, RULES, SCHEMA
 from querylens.dataset import create_dataset
 from querylens.imports import dataset_rules
@@ -130,7 +131,7 @@ class Workbench:
         except Exception as error:
             raise QueryError("Query planning failed: " + str(error)[:1500]) from error
 
-    def plan(self, question, sql=None, backend=None, retrieval=True, repair=True):
+    def plan(self, question, sql=None, backend=None, retrieval=True, repair=True, *, _draft=None):
         if not isinstance(question, str) or not question.strip() or len(question) > 1000:
             raise QueryError("Enter a question of 1 to 1,000 characters.")
         context = self.rules if self.dataset_info else self.ai.retriever.search(question)
@@ -141,7 +142,12 @@ class Workbench:
         )
         trace = {"backend": "manual", "attempts": []}
         if sql is None:
-            answer = self.ai.draft(question, backend, retrieval, **dataset_options)
+            preflight(question, self.dataset_info)
+            answer = (
+                _draft
+                if _draft is not None
+                else self.ai.draft(question, backend, retrieval, **dataset_options)
+            )
             sql, source, explanation = answer["sql"], answer["source"], answer["explanation"]
             context = answer["context"]
             trace = {**answer["trace"], "attempts": []}
@@ -150,24 +156,39 @@ class Workbench:
                 "SQL editor",
                 "User-written SQL, validated and expanded through QueryLens business models.",
             )
+
+        def checked_compile(draft_sql):
+            compiled_query = self._compile(draft_sql)
+            if trace["backend"] in {"local", "ollama"}:
+                validate_constraints(question, compiled_query.query_sql, self.dataset_info)
+            return compiled_query
+
         try:
-            compiled = self._compile(sql)
+            compiled = checked_compile(sql)
             trace["attempts"].append({"sql": sql, "valid": True})
         except QueryError as error:
             trace["attempts"].append({"sql": sql, "valid": False, "error": str(error)})
             if not repair or trace["backend"] != "local":
+                error.ai_trace = trace
                 raise
-            answer = self.ai.draft(
-                question,
-                "local",
-                retrieval,
-                repair={"sql": sql, "error": str(error)},
-                **dataset_options,
-            )
-            sql, source, explanation = answer["sql"], answer["source"], answer["explanation"]
-            compiled = self._compile(sql)
+            trace["repair_invoked"] = True
+            try:
+                answer = self.ai.draft(
+                    question,
+                    "local",
+                    retrieval,
+                    repair={"sql": sql, "error": str(error)},
+                    **dataset_options,
+                )
+                sql, source, explanation = answer["sql"], answer["source"], answer["explanation"]
+                compiled = checked_compile(sql)
+            except QueryError as repair_error:
+                trace["attempts"].append({"sql": sql, "valid": False, "error": str(repair_error)})
+                repair_error.ai_trace = trace
+                raise
             trace = {
                 **answer["trace"],
+                "repair_invoked": True,
                 "attempts": trace["attempts"] + [{"sql": sql, "valid": True}],
             }
         plan = {

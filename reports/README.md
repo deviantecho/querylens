@@ -1,5 +1,36 @@
 # Measured local AI results
 
+## Current evaluation versus historical evidence
+
+Version 0.5 adds a separate [210-case evaluation](../benchmarks/README.md)
+on three normalized public dataset families. It compares additional business rules
+and repair, checks references with separate calculations, and measures warm
+median/p95 latency and peak process memory. Questions are AI-assisted;
+independent human review is pending. A complete published run is summarized in `BENCHMARK_V1.md` with full
+case-level evidence in `benchmark-v1.json`; partial runs never replace it.
+
+The complete run matched **85/180** reference answers with business rules off
+and **70/180** with them on. Repair did not increase either count. Unsupported
+pipeline rejections were respectively 28/30 and 30/30. Warm p95 ranged from
+15.45 to 33.85 seconds and process peak memory was 1,972 MiB. These are strict
+reference-result agreement measurements, including output-shape requirements.
+The 210 cases have 142 distinct texts and 34 template signatures; repeated
+templates and one normalized schema limit generalization claims. The results
+do not support presenting added context or repair as an accuracy improvement.
+
+Current code also has a separate [known-case development probe](DEVELOPMENT_V05.md)
+for actual TF-IDF retrieval on the original synthetic warehouse, and a
+[software/reference verification record](validation-v05.json). Neither is an
+independent human review or a real-user study.
+
+The classifier and 12-question generation results below are preserved historical
+experiments. The generation prompt/checks changed in 0.5, and the public-data
+retrieval path supplies uploaded-data rules rather than the original synthetic
+warehouse's retrieved training examples. Do not merge their denominators or
+attribute their improvement to repair: the historical ablation disabled repair.
+
+## Archived 0.4 measurements
+
 Documentation reviewed: 5 November 2026. The underlying JSON reports preserve
 the original experiment outputs; this documentation update does not replace
 them with a fresh benchmark run.
@@ -9,10 +40,10 @@ model inference on the bundled synthetic commerce warehouse. No hosted API was
 used. The corpus is small and curated, so scores are demonstration results, not
 production accuracy estimates.
 
-Version 0.4.0 adds [uploaded shop workspaces](../UPLOAD_GUIDE.md). These saved
+Version 0.4.0 added [uploaded shop workspaces](../UPLOAD_GUIDE.md). These archived
 scores still describe the original synthetic warehouse and prompt path. Uploads
 are not training data, and no new generation-quality benchmark is claimed for
-uploaded shops.
+uploaded shops by those historical reports.
 
 ## Live demo and archived evidence
 

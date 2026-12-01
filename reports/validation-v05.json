@@ -1,0 +1,20 @@
+{
+  "created": "2026-12-01T22:37:02.715720+00:00",
+  "package_version": "0.5.0",
+  "code_sha256": "0d1775ecb2a194bcd558b703b97ad226782567897d5393c173eaa8c4e29ea150",
+  "pytest_passed": true,
+  "test_count": 119,
+  "test_errors": 0,
+  "test_failures": 0,
+  "test_skipped": 0,
+  "analytical_passed": 9,
+  "analytical_total": 9,
+  "references": {
+    "suite_sha256": "d32291017c9bef9af66c298aded1f9c55768699785032ba9d2528bae3af3a31e",
+    "verified_answers": 180,
+    "unsupported_cases": 30,
+    "human_review_status": "pending"
+  },
+  "lint_and_javascript_checked": true,
+  "limits": "Software/reference verification, not independent human review or a production model-accuracy guarantee."
+}

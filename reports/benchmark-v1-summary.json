@@ -1,0 +1,405 @@
+{
+  "metadata": {
+    "suite_sha256": "d32291017c9bef9af66c298aded1f9c55768699785032ba9d2528bae3af3a31e",
+    "code_sha256": "0d1775ecb2a194bcd558b703b97ad226782567897d5393c173eaa8c4e29ea150",
+    "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "model_file": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logical_cpus": 20,
+    "gpu_layers": 0,
+    "inference_threads": 8,
+    "context_tokens": 4096,
+    "max_output_tokens": 384,
+    "temperature": 0,
+    "seed": 42,
+    "versions": {
+      "duckdb": "1.5.6",
+      "sqlglot": "30.29.0",
+      "scikit-learn": "1.9.1",
+      "llama-cpp-python": "0.3.36"
+    },
+    "started": "2026-12-01T20:58:59.415159+00:00",
+    "git_commit": "86ba312934d6e980b1b9fa96d9bf5f53d211328b"
+  },
+  "completed_cases": 210,
+  "expected_cases": 210,
+  "complete": true,
+  "human_review_status": "pending",
+  "limitations": [
+    "AI-assisted, programmatically authored questions on three external dataset families. One real dataset and two fictional public sample databases. Not an independent human-authored benchmark. Templates repeat across datasets; cases are correlated.",
+    "Two retrieval conditions each generate one first draft; repair/no-repair branches share that draft. Branch latency is measured draft time plus measured validation/repair/execution time. These are paired counterfactual branches, not four independent model runs.",
+    "Warm latency excludes the first model-loading draft; failures remain in the latency denominator. Unsupported latency is separate and can include pre-inference rejection.",
+    "Memory is the process lifetime peak resident working set, including Python, classifier and local model; it is not per-variant or GPU memory.",
+    "Wilson intervals are descriptive only: question templates repeat across datasets, so cases are correlated. No claim of independent human review, production accuracy, arbitrary-schema support, real users or business ROI."
+  ],
+  "datasets": [
+    {
+      "id": "uci",
+      "name": "UCI Online Retail subset",
+      "source_kind": "real transaction data",
+      "currency": "GBP",
+      "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00352/Online%20Retail.xlsx",
+      "source_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+      "license": "CC-BY-4.0",
+      "file": "examples/benchmark-data/uci-orders.csv",
+      "sha256": "8840992de784dbc0a96ede0076f230abcfae8e09e5335bf33c38aaee5fa8fefc",
+      "order_count": 1800,
+      "customer_count": 1205,
+      "conversion": {
+        "excluded_source_lines": 135120,
+        "retained_invoices_before_sampling": 22186,
+        "window": "At most 3650 days ending at the source's last order, before deterministic invoice sampling."
+      },
+      "assumptions": [
+        "Country maps to customer region; identifiers/names are replaced with stable fixture labels.",
+        "Sales channel and refund amounts are unavailable. Refunds are zero only as an explicit normalization assumption; actual refund questions must be refused.",
+        "All source layouts are normalized to the same two-table QueryLens schema; this does not test arbitrary-schema generalization.",
+        "UCI invoice lines are aggregated with Decimal. C-prefixed cancellation invoices have absolute gross amounts and contribute zero net revenue. Returns are not linked back to original sales.",
+        "Customer identity includes country to preserve a stable customer-region relationship."
+      ]
+    },
+    {
+      "id": "chinook",
+      "name": "Chinook music-store sample",
+      "source_kind": "public fictional sample database",
+      "currency": "USD",
+      "source_url": "https://raw.githubusercontent.com/lerocha/chinook-database/7f67772503d71ba90f19283c38e93923addb43fa/ChinookDatabase/DataSources/Chinook_Sqlite.sqlite",
+      "source_sha256": "7651ba378ac2fcd0dfc3c66fb101f7a7eed3ba39a612ec642b96e20702061f15",
+      "license": "MIT",
+      "file": "examples/benchmark-data/chinook-orders.csv",
+      "sha256": "a09b500095ef222b7c50d456b994dba3d127732a192d6b84bc34d8417d22bc30",
+      "order_count": 412,
+      "customer_count": 59,
+      "conversion": {
+        "mapping": "One invoice is one order; Customer.Country is region.",
+        "window": "At most 3650 days ending at the source's last order, before deterministic invoice sampling."
+      },
+      "assumptions": [
+        "Country maps to customer region; identifiers/names are replaced with stable fixture labels.",
+        "Sales channel and refund amounts are unavailable. Refunds are zero only as an explicit normalization assumption; actual refund questions must be refused.",
+        "All source layouts are normalized to the same two-table QueryLens schema; this does not test arbitrary-schema generalization.",
+        "Retained invoices/shipped orders are mapped to completed. No historical cancellation/refund reconstruction is claimed.",
+        "USD is an explicit sample-data currency assumption; no currency conversion is performed."
+      ]
+    },
+    {
+      "id": "northwind",
+      "name": "Northwind wholesale sample",
+      "source_kind": "public fictional sample database",
+      "currency": "USD",
+      "source_url": "https://raw.githubusercontent.com/jpwhite3/northwind-SQLite3/4f56e7f5906dfd23b25244c5bfe8fb5da6402efd/dist/northwind.db",
+      "source_sha256": "2f4f5c68dfcd33ba27373eae48c7a4869800c68095ee0f9f0da494f83382a877",
+      "license": "MIT",
+      "file": "examples/benchmark-data/northwind-orders.csv",
+      "sha256": "c4c9b2ee69ad897ac7d1511d3c00707a78294b733a934797bd5629774c2d09c2",
+      "order_count": 1800,
+      "customer_count": 93,
+      "conversion": {
+        "mapping": "Shipped orders only; sum line Quantity*UnitPrice*(1-Discount); exclude freight.",
+        "window": "At most 3650 days ending at the source's last order, before deterministic invoice sampling."
+      },
+      "assumptions": [
+        "Country maps to customer region; identifiers/names are replaced with stable fixture labels.",
+        "Sales channel and refund amounts are unavailable. Refunds are zero only as an explicit normalization assumption; actual refund questions must be refused.",
+        "All source layouts are normalized to the same two-table QueryLens schema; this does not test arbitrary-schema generalization.",
+        "Retained invoices/shipped orders are mapped to completed. No historical cancellation/refund reconstruction is claimed.",
+        "USD is an explicit sample-data currency assumption; no currency conversion is performed."
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "no_retrieval_no_repair",
+      "correct": 85,
+      "answerable_count": 180,
+      "execution_accuracy": 0.4722,
+      "descriptive_95pct_wilson": [
+        0.4006,
+        0.545
+      ],
+      "accepted_answerable": 135,
+      "unsupported_rejected": 28,
+      "unsupported_count": 30,
+      "unsupported_rejection_rate": 0.9333,
+      "repair_invoked": 0,
+      "warm_answerable_end_to_end_ms": {
+        "count": 179,
+        "mean": 9677.9,
+        "p50": 9724.1,
+        "p95": 15447.33
+      },
+      "unsupported_end_to_end_ms": {
+        "count": 30,
+        "mean": 8653.4,
+        "p50": 8308.31,
+        "p95": 23017.53
+      },
+      "by_dataset": {
+        "chinook": {
+          "correct": 39,
+          "total": 60
+        },
+        "northwind": {
+          "correct": 19,
+          "total": 60
+        },
+        "uci": {
+          "correct": 27,
+          "total": 60
+        }
+      },
+      "by_family": {
+        "combined": {
+          "correct": 17,
+          "total": 24
+        },
+        "group": {
+          "correct": 4,
+          "total": 12
+        },
+        "month": {
+          "correct": 14,
+          "total": 48
+        },
+        "overall": {
+          "correct": 14,
+          "total": 21
+        },
+        "region": {
+          "correct": 24,
+          "total": 48
+        },
+        "threshold": {
+          "correct": 6,
+          "total": 18
+        },
+        "top": {
+          "correct": 6,
+          "total": 9
+        }
+      }
+    },
+    {
+      "name": "no_retrieval_repair",
+      "correct": 85,
+      "answerable_count": 180,
+      "execution_accuracy": 0.4722,
+      "descriptive_95pct_wilson": [
+        0.4006,
+        0.545
+      ],
+      "accepted_answerable": 135,
+      "unsupported_rejected": 28,
+      "unsupported_count": 30,
+      "unsupported_rejection_rate": 0.9333,
+      "repair_invoked": 62,
+      "warm_answerable_end_to_end_ms": {
+        "count": 179,
+        "mean": 10413.32,
+        "p50": 10136.23,
+        "p95": 18174.65
+      },
+      "unsupported_end_to_end_ms": {
+        "count": 30,
+        "mean": 10887.82,
+        "p50": 10364.49,
+        "p95": 26377.01
+      },
+      "by_dataset": {
+        "chinook": {
+          "correct": 39,
+          "total": 60
+        },
+        "northwind": {
+          "correct": 19,
+          "total": 60
+        },
+        "uci": {
+          "correct": 27,
+          "total": 60
+        }
+      },
+      "by_family": {
+        "combined": {
+          "correct": 17,
+          "total": 24
+        },
+        "group": {
+          "correct": 4,
+          "total": 12
+        },
+        "month": {
+          "correct": 14,
+          "total": 48
+        },
+        "overall": {
+          "correct": 14,
+          "total": 21
+        },
+        "region": {
+          "correct": 24,
+          "total": 48
+        },
+        "threshold": {
+          "correct": 6,
+          "total": 18
+        },
+        "top": {
+          "correct": 6,
+          "total": 9
+        }
+      }
+    },
+    {
+      "name": "retrieval_no_repair",
+      "correct": 70,
+      "answerable_count": 180,
+      "execution_accuracy": 0.3889,
+      "descriptive_95pct_wilson": [
+        0.3207,
+        0.4617
+      ],
+      "accepted_answerable": 130,
+      "unsupported_rejected": 30,
+      "unsupported_count": 30,
+      "unsupported_rejection_rate": 1.0,
+      "repair_invoked": 0,
+      "warm_answerable_end_to_end_ms": {
+        "count": 180,
+        "mean": 11583.09,
+        "p50": 11433.78,
+        "p95": 16683.09
+      },
+      "unsupported_end_to_end_ms": {
+        "count": 30,
+        "mean": 10206.57,
+        "p50": 9259.55,
+        "p95": 30177.54
+      },
+      "by_dataset": {
+        "chinook": {
+          "correct": 31,
+          "total": 60
+        },
+        "northwind": {
+          "correct": 15,
+          "total": 60
+        },
+        "uci": {
+          "correct": 24,
+          "total": 60
+        }
+      },
+      "by_family": {
+        "combined": {
+          "correct": 8,
+          "total": 24
+        },
+        "group": {
+          "correct": 6,
+          "total": 12
+        },
+        "month": {
+          "correct": 3,
+          "total": 48
+        },
+        "overall": {
+          "correct": 14,
+          "total": 21
+        },
+        "region": {
+          "correct": 27,
+          "total": 48
+        },
+        "threshold": {
+          "correct": 6,
+          "total": 18
+        },
+        "top": {
+          "correct": 6,
+          "total": 9
+        }
+      }
+    },
+    {
+      "name": "retrieval_repair",
+      "correct": 70,
+      "answerable_count": 180,
+      "execution_accuracy": 0.3889,
+      "descriptive_95pct_wilson": [
+        0.3207,
+        0.4617
+      ],
+      "accepted_answerable": 130,
+      "unsupported_rejected": 30,
+      "unsupported_count": 30,
+      "unsupported_rejection_rate": 1.0,
+      "repair_invoked": 65,
+      "warm_answerable_end_to_end_ms": {
+        "count": 180,
+        "mean": 13860.09,
+        "p50": 12150.17,
+        "p95": 33854.66
+      },
+      "unsupported_end_to_end_ms": {
+        "count": 30,
+        "mean": 11993.78,
+        "p50": 12642.5,
+        "p95": 34299.9
+      },
+      "by_dataset": {
+        "chinook": {
+          "correct": 31,
+          "total": 60
+        },
+        "northwind": {
+          "correct": 15,
+          "total": 60
+        },
+        "uci": {
+          "correct": 24,
+          "total": 60
+        }
+      },
+      "by_family": {
+        "combined": {
+          "correct": 8,
+          "total": 24
+        },
+        "group": {
+          "correct": 6,
+          "total": 12
+        },
+        "month": {
+          "correct": 3,
+          "total": 48
+        },
+        "overall": {
+          "correct": 14,
+          "total": 21
+        },
+        "region": {
+          "correct": 27,
+          "total": 48
+        },
+        "threshold": {
+          "correct": 6,
+          "total": 18
+        },
+        "top": {
+          "correct": 6,
+          "total": 9
+        }
+      }
+    }
+  ],
+  "process_peak_rss_mb": 1972.0,
+  "question_diversity": {
+    "dataset_question_cases": 210,
+    "unique_question_texts": 142,
+    "template_signatures": 34,
+    "note": "Case count is not the number of independent human-written questions. Language templates and some exact question texts repeat across datasets."
+  }
+}

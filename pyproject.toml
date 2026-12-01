@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "querylens-analytics"
-version = "0.4.0"
+version = "0.5.0"
 description = "An independent analytics workbench with declarative models and reviewable SQL"
 readme = "README.md"
 requires-python = ">=3.11"

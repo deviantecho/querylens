@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QueryLens pilot recorder</title>
+<style>body{font:16px/1.5 system-ui;max-width:840px;margin:36px auto;padding:0 22px;color:#20323a}h1{line-height:1.2}fieldset{border:1px solid #cad5d1;padding:20px;margin:20px 0}label{display:block;margin:12px 0}input,select,textarea,button{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}textarea{width:100%}button{cursor:pointer;margin:8px 8px 8px 0;background:#17685a;color:white;border:0;border-radius:4px}button:disabled{opacity:.5}output{font-size:30px;font-variant-numeric:tabular-nums}small{display:block}#message{min-height:1.5em}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}.warn{background:#fff6da;padding:14px}</style>
+<h1>Anonymous usability pilot recorder</h1>
+<p>This page works offline. Observations stay in this browser until you export them. It does not send data to QueryLens or any other server.</p>
+<p class="warn">Facilitator only. Collect the first attempt at each task. Record failures and help honestly. Export your records before closing or clearing browser storage. Avoid names or personal details in notes.</p>
+<form id="form">
+<fieldset id="setup"><legend>Session</legend>
+<label>Participant code <input id="participant" pattern="P[0-9]{2}" placeholder="P01" required></label>
+<label>Background <select id="background"><option value="nontechnical">No regular coding/SQL work</option><option value="technical">Regular coding/SQL work</option></select></label>
+<label>Condition <select id="condition"><option value="baseline">Usual spreadsheet method</option><option value="querylens">QueryLens</option></select></label>
+<label>Task <select id="task"></select></label>
+<label><input type="checkbox" id="consent" required> Participant agreed to anonymous timing and notes.</label>
+</fieldset>
+<p><output id="timer" aria-live="off">00:00.0</output></p>
+<button type="button" id="start">Start task timer</button><button type="button" id="stop" disabled>Stop timer</button>
+<fieldset id="grading" disabled><legend>Observation</legend>
+<label>Outcome <select id="outcome"><option value="correct">Correct</option><option value="incorrect">Incorrect</option><option value="abandoned">Abandoned</option></select></label>
+<label>Number of help requests <input id="help" type="number" min="0" max="99" value="0" required></label>
+<label>Optional task ease <select id="ease"><option value="">Not provided</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>Optional notes (no personal information)<textarea id="notes" maxlength="1000" rows="3"></textarea></label>
+</fieldset>
+<button type="submit" id="save" disabled>Save observation</button><button type="button" id="skip">Record task as skipped</button>
+</form>
+<p id="message" role="status"></p><h2>Recorded observations</h2><p id="count"></p><button type="button" id="export">Export observations as JSON</button><button type="button" id="remove">Remove observations for the entered participant code</button>
+<table><thead><tr><th>Code</th><th>Condition</th><th>Task</th><th>Seconds</th><th>Outcome</th></tr></thead><tbody id="records"></tbody></table>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),storageKey='querylens-pilot-v1';
+let observations=JSON.parse(localStorage.getItem(storageKey)||'[]'),started=null,stopped=null,interval=null,startIso=null;
+for(let i=1;i<=8;i++){const option=document.createElement('option');option.value=`T${i}`;option.textContent=`T${i}`;$('task').append(option);}
+const identity=()=>[$('participant').value,$('condition').value,$('task').value];
+function validSession(){if(!$('participant').checkValidity()||!$('consent').checked){$('message').textContent='Enter an anonymous code such as P01 and obtain consent first.';return false;}if(observations.some(o=>[o.participant_id,o.condition,o.task_id].every((v,i)=>v===identity()[i]))){$('message').textContent='A first attempt already exists for this participant, condition and task. Keep that observation and choose the next task.';return false;}return true;}
+function render(){ $('records').replaceChildren();for(const observation of observations){const row=document.createElement('tr');for(const value of [observation.participant_id,observation.condition,observation.task_id,observation.elapsed_seconds??'—',observation.outcome]){const cell=document.createElement('td');cell.textContent=String(value);row.append(cell);}$('records').append(row);}$('count').textContent=`${observations.length} observations from ${new Set(observations.map(o=>o.participant_id)).size} anonymous participants. These are recorded observations, not a completed-study claim.`;}
+function tick(){const seconds=(performance.now()-started)/1000;$('timer').value=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${(seconds%60).toFixed(1).padStart(4,'0')}`;}
+$('start').addEventListener('click',()=>{if(!validSession())return;started=performance.now();stopped=null;startIso=new Date().toISOString();$('setup').disabled=true;$('start').disabled=true;$('skip').disabled=true;$('stop').disabled=false;$('message').textContent='Timing the task. Count help requests for the observation.';interval=setInterval(tick,100);});
+$('stop').addEventListener('click',()=>{stopped=performance.now();clearInterval(interval);$('stop').disabled=true;$('grading').disabled=false;$('save').disabled=false;$('message').textContent='Grade using the facilitator answer key, then save.';});
+function save(skipped){const observation={participant_id:$('participant').value,background:$('background').value,condition:$('condition').value,task_id:$('task').value,consent:true,started_at:startIso||new Date().toISOString(),elapsed_seconds:skipped?null:Math.max(.01,Math.round((stopped-started)/10)/100),outcome:skipped?'skipped':$('outcome').value,assistance_count:skipped?0:Number($('help').value),task_ease:skipped||!$('ease').value?null:Number($('ease').value),notes:skipped?'Task skipped before attempting.':$('notes').value};observations.push(observation);localStorage.setItem(storageKey,JSON.stringify(observations));started=null;stopped=null;startIso=null;$('setup').disabled=false;$('grading').disabled=true;$('save').disabled=true;$('start').disabled=false;$('skip').disabled=false;$('notes').value='';$('help').value='0';$('ease').value='';$('outcome').value='correct';$('message').textContent='Observation saved locally. Export after each participant.';render();}
+$('form').addEventListener('submit',event=>{event.preventDefault();if(started===null||stopped===null)return;save(false);});
+$('skip').addEventListener('click',()=>{if(validSession())save(true);});
+$('export').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(observations,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='querylens-pilot-observations.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('remove').addEventListener('click',()=>{const code=$('participant').value;if(started!==null||!/^P\d{2}$/.test(code)){$('message').textContent='Finish the active task and enter the participant code to remove.';return;}if(!confirm(`Remove every local observation for ${code}? Also remove this participant from any previously exported copies.`))return;observations=observations.filter(o=>o.participant_id!==code);localStorage.setItem(storageKey,JSON.stringify(observations));render();$('message').textContent=`Removed local observations for ${code}. Update exported copies too.`;});
+render();
+</script></html>

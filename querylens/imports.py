@@ -452,6 +452,7 @@ def validate_sheet(sheet, body):
         ]
         + ([] if "customer_id" in indices else ["customer_name"]),
         "warnings": warnings,
+        "assumed_fields": [key for key in ("refund_amount", "status") if key not in indices],
     }
     metrics = {
         "net_revenue": float(total_net),

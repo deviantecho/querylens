@@ -112,6 +112,18 @@ class AIEngine:
             if evaluation_path.exists()
             else None
         )
+        benchmark_path = self.data_dir / "reports" / "benchmark-v1-summary.json"
+        if not benchmark_path.exists():
+            from pathlib import Path
+
+            benchmark_path = (
+                Path(__file__).resolve().parents[2] / "reports" / "benchmark-v1-summary.json"
+            )
+        public_benchmark = (
+            json.loads(benchmark_path.read_text(encoding="utf-8"))
+            if benchmark_path.exists()
+            else None
+        )
         return {
             "default_backend": self.default_backend,
             "local_model_ready": available(self.data_dir),
@@ -131,5 +143,6 @@ class AIEngine:
                 "includes_test_questions": False,
             },
             "generation_evaluation": llm_report,
+            "public_benchmark": public_benchmark,
             "data_provenance": self.report["provenance"],
         }

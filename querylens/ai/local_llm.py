@@ -35,11 +35,14 @@ def messages(question, documents, retrieval=True, repair=None, *, dataset=None):
         "Use only the unqualified modeled tables orders and customers with the listed columns. "
         "Revenue means SUM(net_revenue). net_revenue already excludes cancelled orders and refunds. "
         + (
-            f"The uploaded data covers {dataset['start']} to {dataset['end']}; amounts use {dataset['currency']}. Unavailable fields: {', '.join(dataset['unavailable_fields']) or 'none'}. Refuse questions requiring unavailable fields. "
+            f"The uploaded data covers {dataset['start']} to {dataset['end']}; amounts use {dataset['currency']}. Unavailable fields: {', '.join(dataset['unavailable_fields']) or 'none'}. Refuse questions requiring unavailable fields. Declared assumptions: {json.dumps(dataset.get('warnings', []))}. "
             if dataset
             else "All data covers 2025; amounts are USD. "
         )
-        + "Join orders.customer_id = customers.customer_id. "
+        + "Join orders o to customers c ON o.customer_id = c.customer_id whenever a customer region is used. "
+        "Apply every requested region, channel and date filter in WHERE before aggregation. "
+        "Average net order value is AVG(o.net_revenue) with o.status = 'completed' in WHERE; add requested filters to that same WHERE. "
+        "Use the same filtered population for every part of a ratio. "
         "Return JSON with sql and a short explanation. Do not include SQL fences. "
         "For missing data, forecasts, ambiguity, or requests to change data, return sql as an empty string and explain. "
         "Do not invent columns. Never access files, URLs, system tables, or execute write operations. "
@@ -84,6 +87,7 @@ class LocalLLM:
             ) from error
         started = time.perf_counter()
         with self.lock:
+            cold_start = self.model is None
             if self.model is None:
                 self.model = Llama(
                     model_path=str(self.path),
@@ -124,6 +128,8 @@ class LocalLLM:
                 "retrieval": retrieval,
                 "generation_ms": round((time.perf_counter() - loaded) * 1000, 2),
                 "total_ms": round(elapsed * 1000, 2),
+                "cold_start": cold_start,
+                "model_load_ms": round((loaded - started) * 1000, 2) if cold_start else 0,
                 "usage": response.get("usage", {}),
                 "repaired": repair is not None,
             },

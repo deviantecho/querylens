@@ -1,7 +1,7 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const state = {token: null, plan: null, result: null, busy: false, publicDemo: false, currency: 'USD', dataset: null, trendData: null};
-const money = (n) => n === null ? '—' : new Intl.NumberFormat('en-US', {style: 'currency', currency: state.currency, maximumFractionDigits: 0}).format(n);
+const money = (n) => n === null ? '—' : new Intl.NumberFormat('en-US', {style: 'currency', currency: state.currency, minimumFractionDigits: 0, maximumFractionDigits: 2}).format(n);
 const node = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
 
 async function api(path, body) {
@@ -129,6 +129,14 @@ async function aiStatus(){
       table($('generation-table'),['variant','correct / total','execution accuracy','95% interval','valid SQL','mean latency'],report.variants.map(v=>[v.name,`${v.correct} / ${v.count}`,pct(v.execution_accuracy),v.accuracy_95pct_wilson.map(pct).join(' to '),pct(v.sql_validity_rate),`${(v.mean_latency_ms/1000).toFixed(2)} s`]));
       $('generation-note').textContent=`Saved run: ${new Date(report.created).toLocaleString()}. ${report.provenance}`;
     }else{$('generation-table').replaceChildren(node('p','No saved generation experiment yet. Run python -m querylens --ai-eval locally.','muted'));}
+    const benchmark=data.public_benchmark;
+    $('public-benchmark').hidden=!benchmark?.complete;
+    if(benchmark?.complete){
+      const labels={no_retrieval_no_repair:'Rules off, repair off',no_retrieval_repair:'Rules off, repair on',retrieval_no_repair:'Rules on, repair off',retrieval_repair:'Rules on, repair on'};
+      table($('public-benchmark-table'),['condition','correct / answerable','unsupported rejected','warm median','warm p95'],benchmark.variants.map(v=>[labels[v.name]||v.name,`${v.correct} / ${v.answerable_count}`,`${v.unsupported_rejected} / ${v.unsupported_count}`,`${(v.warm_answerable_end_to_end_ms.p50/1000).toFixed(2)} s`,`${(v.warm_answerable_end_to_end_ms.p95/1000).toFixed(2)} s`]));
+      $('public-benchmark-note').textContent=`${benchmark.completed_cases} test cases: 180 answerable and 30 unsupported. Some questions repeat across datasets. One real retail source and two fictional public samples use the same normalized QueryLens schema. The context flag adds all uploaded business rules. Independent human review is ${benchmark.human_review_status}. Repair/no-repair branches share their first draft. These are saved CPU-local results.`;
+      $('public-benchmark-hardware').textContent=`${benchmark.metadata.cpu} · CPU inference · process peak memory ${benchmark.process_peak_rss_mb.toLocaleString()} MiB. Warm latency includes rejected answerable drafts and excludes model loading; unsupported questions are measured separately.`;
+    }
     $('ai-provenance').replaceChildren();
     [['Trained NLP model','Word and character TF-IDF features with logistic regression, calibrated using three-fold cross-validation on training data. Thresholds use only the dev split.'],['Local language model',`${data.local_model}. Pretrained open weights; this project performs local inference, not language-model pretraining or fine-tuning.`],['Context retrieval',`${data.retrieval.method}. ${data.retrieval.documents} documents from schema, business rules, and training examples. Test questions are not indexed.`],['Question data',data.data_provenance]].forEach(([title,text])=>{const r=node('div',undefined,'rule');r.append(node('h3',title),node('p',text));$('ai-provenance').append(r);});
   }catch(e){$('ai-status').textContent=e.message;}

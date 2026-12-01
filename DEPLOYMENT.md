@@ -1,6 +1,6 @@
 # QueryLens deployment and operation
 
-Documentation reviewed: **5 November 2026 (IST)**.
+Documentation reviewed: **2 December 2026 (IST)**.
 
 **[Live demo](https://querylens-deviantecho.onrender.com)** ·
 **[GitHub repository](https://github.com/deviantecho/querylens)**
@@ -17,7 +17,7 @@ Documentation reviewed: **5 November 2026 (IST)**.
 | Start | `python -m querylens.hosted` |
 | Bind address | `0.0.0.0`, platform-supplied `PORT` (default 10000) |
 | Live inference | Trained intent classifier and fixed examples; SQL editor also available |
-| Model-generation results in AI Lab | Saved CPU-local Qwen experiment copied at startup |
+| Model-generation results in AI Lab | Archived Qwen experiment and compact 210-case local report copied at startup |
 | Readiness | Active service uses TCP checks; `/healthz` is also available |
 
 The service was created directly through Render, not through a managed Blueprint.
@@ -50,7 +50,9 @@ Visitors can also import a CSV or XLSX orders sheet through **Your shop data**.
 Column matching and totals must be checked before switching to a temporary,
 session-owned shop. See [UPLOAD_GUIDE.md](UPLOAD_GUIDE.md) for formats, defaults,
 privacy, limits, and the complete API flow. Imported shop data is not used for
-training; the benchmark reports remain sample-data experiments.
+training. AI Lab separates the historical synthetic experiment from the current
+210-case local public-data comparison; neither measures a visitor's own shop
+accuracy.
 
 Qwen's 1.12 GB model file cannot fit in the free instance's 512 MB RAM. Use
 [the local setup](README.md#local-ai-setup) for actual Qwen generation, with or

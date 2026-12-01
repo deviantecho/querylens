@@ -1,0 +1,6129 @@
+{
+  "version": 1,
+  "created": "2026-12-02",
+  "provenance": "AI-assisted, programmatically authored questions on three external dataset families. One real dataset and two fictional public sample databases. Not an independent human-authored benchmark. Templates repeat across datasets; cases are correlated.",
+  "human_review_status": "pending",
+  "purpose": "Frozen evaluation, excluded from fitting/retrieval; original 12 cases remain development regressions.",
+  "answerable_count": 180,
+  "unsupported_count": 30,
+  "cases": [
+    {
+      "id": "uci:overall-revenue",
+      "dataset": "uci",
+      "family": "overall",
+      "question": "Report a single net revenue total for this imported dataset.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          694184.02
+        ]
+      ]
+    },
+    {
+      "id": "uci:overall-gross",
+      "dataset": "uci",
+      "family": "overall",
+      "question": "Add all recorded gross order values, including cancelled rows, before refunds.",
+      "answerable": true,
+      "spec": {
+        "operation": "gross",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(SUM(o.gross_amount), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          724841.12
+        ]
+      ]
+    },
+    {
+      "id": "uci:overall-count",
+      "dataset": "uci",
+      "family": "overall",
+      "question": "Count all order records in this import.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {}
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          1800
+        ]
+      ]
+    },
+    {
+      "id": "uci:overall-average",
+      "dataset": "uci",
+      "family": "overall",
+      "question": "Calculate the mean net order value across completed orders in this import.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          465.27
+        ]
+      ]
+    },
+    {
+      "id": "uci:overall-buyers",
+      "dataset": "uci",
+      "family": "overall",
+      "question": "How many different customer IDs appear in the order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {}
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          1205
+        ]
+      ]
+    },
+    {
+      "id": "uci:overall-minimum",
+      "dataset": "uci",
+      "family": "overall",
+      "question": "What is the smallest recorded gross order amount?",
+      "answerable": true,
+      "spec": {
+        "operation": "minimum",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(MIN(o.gross_amount), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          0.39
+        ]
+      ]
+    },
+    {
+      "id": "uci:overall-maximum",
+      "dataset": "uci",
+      "family": "overall",
+      "question": "What is the largest recorded gross order amount?",
+      "answerable": true,
+      "spec": {
+        "operation": "maximum",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(MAX(o.gross_amount), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          21535.9
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-0-revenue",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2010-12, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2010-12-01",
+          "end": "2011-01-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2010-12-01' AND o.order_date < DATE '2011-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          43200.02
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-0-count",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2010-12, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2010-12-01",
+          "end": "2011-01-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2010-12-01' AND o.order_date < DATE '2011-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          155
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-0-average",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2010-12, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2010-12-01",
+          "end": "2011-01-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2010-12-01' AND o.order_date < DATE '2011-01-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          329.77
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-0-buyers",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2010-12, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2010-12-01",
+          "end": "2011-01-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2010-12-01' AND o.order_date < DATE '2011-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          141
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-1-revenue",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-04, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2011-04-01",
+          "end": "2011-05-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-04-01' AND o.order_date < DATE '2011-05-01'",
+      "ordered": false,
+      "expected": [
+        [
+          54353.37
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-1-count",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-04, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2011-04-01",
+          "end": "2011-05-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-04-01' AND o.order_date < DATE '2011-05-01'",
+      "ordered": false,
+      "expected": [
+        [
+          107
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-1-average",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-04, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2011-04-01",
+          "end": "2011-05-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-04-01' AND o.order_date < DATE '2011-05-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          617.65
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-1-buyers",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-04, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2011-04-01",
+          "end": "2011-05-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-04-01' AND o.order_date < DATE '2011-05-01'",
+      "ordered": false,
+      "expected": [
+        [
+          98
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-2-revenue",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-08, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2011-08-01",
+          "end": "2011-09-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-08-01' AND o.order_date < DATE '2011-09-01'",
+      "ordered": false,
+      "expected": [
+        [
+          35975.62
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-2-count",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-08, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2011-08-01",
+          "end": "2011-09-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-08-01' AND o.order_date < DATE '2011-09-01'",
+      "ordered": false,
+      "expected": [
+        [
+          115
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-2-average",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-08, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2011-08-01",
+          "end": "2011-09-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-08-01' AND o.order_date < DATE '2011-09-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          399.73
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-2-buyers",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-08, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2011-08-01",
+          "end": "2011-09-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-08-01' AND o.order_date < DATE '2011-09-01'",
+      "ordered": false,
+      "expected": [
+        [
+          109
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-3-revenue",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-12, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2011-12-01",
+          "end": "2012-01-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-12-01' AND o.order_date < DATE '2012-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          33120.21
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-3-count",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-12, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2011-12-01",
+          "end": "2012-01-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-12-01' AND o.order_date < DATE '2012-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          80
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-3-average",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-12, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2011-12-01",
+          "end": "2012-01-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-12-01' AND o.order_date < DATE '2012-01-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          494.33
+        ]
+      ]
+    },
+    {
+      "id": "uci:month-3-buyers",
+      "dataset": "uci",
+      "family": "month",
+      "question": "For calendar month 2011-12, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2011-12-01",
+          "end": "2012-01-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2011-12-01' AND o.order_date < DATE '2012-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          76
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-0-revenue",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'United Kingdom'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "United Kingdom"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'United Kingdom'",
+      "ordered": false,
+      "expected": [
+        [
+          563558.72
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-0-count",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'United Kingdom'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "United Kingdom"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'United Kingdom'",
+      "ordered": false,
+      "expected": [
+        [
+          1616
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-0-average",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'United Kingdom'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "United Kingdom",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'United Kingdom' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          419.63
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-0-buyers",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'United Kingdom'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "United Kingdom"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'United Kingdom'",
+      "ordered": false,
+      "expected": [
+        [
+          1087
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-1-revenue",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Germany'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "Germany"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany'",
+      "ordered": false,
+      "expected": [
+        [
+          18120.36
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-1-count",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Germany'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "Germany"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany'",
+      "ordered": false,
+      "expected": [
+        [
+          49
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-1-average",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Germany'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "Germany",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          453.01
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-1-buyers",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Germany'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "Germany"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany'",
+      "ordered": false,
+      "expected": [
+        [
+          32
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-2-revenue",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "France"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France'",
+      "ordered": false,
+      "expected": [
+        [
+          14255.36
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-2-count",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "France"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France'",
+      "ordered": false,
+      "expected": [
+        [
+          40
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-2-average",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "France",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          445.48
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-2-buyers",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "France"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France'",
+      "ordered": false,
+      "expected": [
+        [
+          28
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-3-revenue",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'EIRE'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "EIRE"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'EIRE'",
+      "ordered": false,
+      "expected": [
+        [
+          18607.18
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-3-count",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'EIRE'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "EIRE"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'EIRE'",
+      "ordered": false,
+      "expected": [
+        [
+          23
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-3-average",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'EIRE'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "EIRE",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'EIRE' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          979.33
+        ]
+      ]
+    },
+    {
+      "id": "uci:region-3-buyers",
+      "dataset": "uci",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'EIRE'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "EIRE"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'EIRE'",
+      "ordered": false,
+      "expected": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "id": "uci:combined-0-revenue",
+      "dataset": "uci",
+      "family": "combined",
+      "question": "During 2010-12, calculate the net revenue for customer region 'United Kingdom' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "United Kingdom",
+          "start": "2010-12-01",
+          "end": "2011-01-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'United Kingdom' AND o.order_date >= DATE '2010-12-01' AND o.order_date < DATE '2011-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          36918.18
+        ]
+      ]
+    },
+    {
+      "id": "uci:combined-0-count",
+      "dataset": "uci",
+      "family": "combined",
+      "question": "During 2010-12, calculate the number of orders for customer region 'United Kingdom' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "United Kingdom",
+          "start": "2010-12-01",
+          "end": "2011-01-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'United Kingdom' AND o.order_date >= DATE '2010-12-01' AND o.order_date < DATE '2011-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          144
+        ]
+      ]
+    },
+    {
+      "id": "uci:combined-1-revenue",
+      "dataset": "uci",
+      "family": "combined",
+      "question": "During 2011-04, calculate the net revenue for customer region 'Germany' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "Germany",
+          "start": "2011-04-01",
+          "end": "2011-05-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany' AND o.order_date >= DATE '2011-04-01' AND o.order_date < DATE '2011-05-01'",
+      "ordered": false,
+      "expected": [
+        [
+          630.32
+        ]
+      ]
+    },
+    {
+      "id": "uci:combined-1-count",
+      "dataset": "uci",
+      "family": "combined",
+      "question": "During 2011-04, calculate the number of orders for customer region 'Germany' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "Germany",
+          "start": "2011-04-01",
+          "end": "2011-05-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany' AND o.order_date >= DATE '2011-04-01' AND o.order_date < DATE '2011-05-01'",
+      "ordered": false,
+      "expected": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "id": "uci:combined-2-revenue",
+      "dataset": "uci",
+      "family": "combined",
+      "question": "During 2011-08, calculate the net revenue for customer region 'France' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "France",
+          "start": "2011-08-01",
+          "end": "2011-09-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France' AND o.order_date >= DATE '2011-08-01' AND o.order_date < DATE '2011-09-01'",
+      "ordered": false,
+      "expected": [
+        [
+          2444.96
+        ]
+      ]
+    },
+    {
+      "id": "uci:combined-2-count",
+      "dataset": "uci",
+      "family": "combined",
+      "question": "During 2011-08, calculate the number of orders for customer region 'France' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "France",
+          "start": "2011-08-01",
+          "end": "2011-09-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France' AND o.order_date >= DATE '2011-08-01' AND o.order_date < DATE '2011-09-01'",
+      "ordered": false,
+      "expected": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "id": "uci:combined-3-revenue",
+      "dataset": "uci",
+      "family": "combined",
+      "question": "During 2011-12, calculate the net revenue for customer region 'EIRE' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "EIRE",
+          "start": "2011-12-01",
+          "end": "2012-01-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'EIRE' AND o.order_date >= DATE '2011-12-01' AND o.order_date < DATE '2012-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "id": "uci:combined-3-count",
+      "dataset": "uci",
+      "family": "combined",
+      "question": "During 2011-12, calculate the number of orders for customer region 'EIRE' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "EIRE",
+          "start": "2011-12-01",
+          "end": "2012-01-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'EIRE' AND o.order_date >= DATE '2011-12-01' AND o.order_date < DATE '2012-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "uci:threshold-0-revenue",
+      "dataset": "uci",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 105.34, return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "minimum": "105.34"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 105.34",
+      "ordered": false,
+      "expected": [
+        [
+          685678.17
+        ]
+      ]
+    },
+    {
+      "id": "uci:threshold-0-count",
+      "dataset": "uci",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 105.34, return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "minimum": "105.34"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 105.34",
+      "ordered": false,
+      "expected": [
+        [
+          1351
+        ]
+      ]
+    },
+    {
+      "id": "uci:threshold-1-revenue",
+      "dataset": "uci",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 253.47, return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "minimum": "253.47"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 253.47",
+      "ordered": false,
+      "expected": [
+        [
+          609961.22
+        ]
+      ]
+    },
+    {
+      "id": "uci:threshold-1-count",
+      "dataset": "uci",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 253.47, return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "minimum": "253.47"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 253.47",
+      "ordered": false,
+      "expected": [
+        [
+          901
+        ]
+      ]
+    },
+    {
+      "id": "uci:threshold-2-revenue",
+      "dataset": "uci",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 709.91, return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "minimum": "709.91"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 709.91",
+      "ordered": false,
+      "expected": [
+        [
+          325351.63
+        ]
+      ]
+    },
+    {
+      "id": "uci:threshold-2-count",
+      "dataset": "uci",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 709.91, return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "minimum": "709.91"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 709.91",
+      "ordered": false,
+      "expected": [
+        [
+          181
+        ]
+      ]
+    },
+    {
+      "id": "uci:group-month-revenue",
+      "dataset": "uci",
+      "family": "group",
+      "question": "Break down net revenue by calendar month, oldest first.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "month",
+        "measure": "revenue"
+      },
+      "sql": "SELECT DATE_TRUNC('month', o.order_date), ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 1",
+      "ordered": true,
+      "expected": [
+        [
+          "2010-12-01T00:00:00",
+          43200.02
+        ],
+        [
+          "2011-01-01T00:00:00",
+          40411.68
+        ],
+        [
+          "2011-02-01T00:00:00",
+          38571.63
+        ],
+        [
+          "2011-03-01T00:00:00",
+          60004.06
+        ],
+        [
+          "2011-04-01T00:00:00",
+          54353.37
+        ],
+        [
+          "2011-05-01T00:00:00",
+          52354.86
+        ],
+        [
+          "2011-06-01T00:00:00",
+          58274.88
+        ],
+        [
+          "2011-07-01T00:00:00",
+          36468.34
+        ],
+        [
+          "2011-08-01T00:00:00",
+          35975.62
+        ],
+        [
+          "2011-09-01T00:00:00",
+          87106.16
+        ],
+        [
+          "2011-10-01T00:00:00",
+          63556.45
+        ],
+        [
+          "2011-11-01T00:00:00",
+          90786.74
+        ],
+        [
+          "2011-12-01T00:00:00",
+          33120.21
+        ]
+      ]
+    },
+    {
+      "id": "uci:group-month-count",
+      "dataset": "uci",
+      "family": "group",
+      "question": "Break down order count by calendar month, oldest first.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "month",
+        "measure": "count"
+      },
+      "sql": "SELECT DATE_TRUNC('month', o.order_date), COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 1",
+      "ordered": true,
+      "expected": [
+        [
+          "2010-12-01T00:00:00",
+          155
+        ],
+        [
+          "2011-01-01T00:00:00",
+          92
+        ],
+        [
+          "2011-02-01T00:00:00",
+          101
+        ],
+        [
+          "2011-03-01T00:00:00",
+          124
+        ],
+        [
+          "2011-04-01T00:00:00",
+          107
+        ],
+        [
+          "2011-05-01T00:00:00",
+          145
+        ],
+        [
+          "2011-06-01T00:00:00",
+          124
+        ],
+        [
+          "2011-07-01T00:00:00",
+          110
+        ],
+        [
+          "2011-08-01T00:00:00",
+          115
+        ],
+        [
+          "2011-09-01T00:00:00",
+          198
+        ],
+        [
+          "2011-10-01T00:00:00",
+          205
+        ],
+        [
+          "2011-11-01T00:00:00",
+          244
+        ],
+        [
+          "2011-12-01T00:00:00",
+          80
+        ]
+      ]
+    },
+    {
+      "id": "uci:group-region-revenue",
+      "dataset": "uci",
+      "family": "group",
+      "question": "Break down net revenue by customer region, largest result first; break ties alphabetically.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "region",
+        "measure": "revenue"
+      },
+      "sql": "SELECT c.region, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1",
+      "ordered": true,
+      "expected": [
+        [
+          "United Kingdom",
+          563558.72
+        ],
+        [
+          "Netherlands",
+          36793.99
+        ],
+        [
+          "EIRE",
+          18607.18
+        ],
+        [
+          "Germany",
+          18120.36
+        ],
+        [
+          "France",
+          14255.36
+        ],
+        [
+          "Australia",
+          12814.0
+        ],
+        [
+          "Switzerland",
+          5513.71
+        ],
+        [
+          "Spain",
+          4809.93
+        ],
+        [
+          "Belgium",
+          3388.37
+        ],
+        [
+          "Japan",
+          2964.42
+        ],
+        [
+          "Denmark",
+          2919.45
+        ],
+        [
+          "Channel Islands",
+          2888.87
+        ],
+        [
+          "Austria",
+          1952.56
+        ],
+        [
+          "Italy",
+          1200.81
+        ],
+        [
+          "Brazil",
+          1143.6
+        ],
+        [
+          "Portugal",
+          1096.64
+        ],
+        [
+          "Finland",
+          1036.8
+        ],
+        [
+          "Sweden",
+          514.04
+        ],
+        [
+          "Unspecified",
+          484.88
+        ],
+        [
+          "Norway",
+          120.33
+        ]
+      ]
+    },
+    {
+      "id": "uci:group-region-count",
+      "dataset": "uci",
+      "family": "group",
+      "question": "Break down order count by customer region, largest result first; break ties alphabetically.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "region",
+        "measure": "count"
+      },
+      "sql": "SELECT c.region, COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1",
+      "ordered": true,
+      "expected": [
+        [
+          "United Kingdom",
+          1616
+        ],
+        [
+          "Germany",
+          49
+        ],
+        [
+          "France",
+          40
+        ],
+        [
+          "EIRE",
+          23
+        ],
+        [
+          "Netherlands",
+          10
+        ],
+        [
+          "Spain",
+          9
+        ],
+        [
+          "Belgium",
+          8
+        ],
+        [
+          "Italy",
+          7
+        ],
+        [
+          "Switzerland",
+          6
+        ],
+        [
+          "Australia",
+          5
+        ],
+        [
+          "Portugal",
+          5
+        ],
+        [
+          "Sweden",
+          4
+        ],
+        [
+          "Austria",
+          3
+        ],
+        [
+          "Denmark",
+          3
+        ],
+        [
+          "Finland",
+          3
+        ],
+        [
+          "Japan",
+          3
+        ],
+        [
+          "Channel Islands",
+          2
+        ],
+        [
+          "Unspecified",
+          2
+        ],
+        [
+          "Brazil",
+          1
+        ],
+        [
+          "Norway",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "uci:top-3",
+      "dataset": "uci",
+      "family": "top",
+      "question": "List customer names and net revenue for the highest 3 customers. Sort revenue descending and break equal-revenue ties by customer name.",
+      "answerable": true,
+      "spec": {
+        "operation": "top",
+        "filters": {},
+        "limit": 3
+      },
+      "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 3",
+      "ordered": true,
+      "expected": [
+        [
+          "Customer 0472",
+          36082.5
+        ],
+        [
+          "Customer 1164",
+          30628.56
+        ],
+        [
+          "Customer 0672",
+          29373.4
+        ]
+      ]
+    },
+    {
+      "id": "uci:top-5",
+      "dataset": "uci",
+      "family": "top",
+      "question": "List customer names and net revenue for the highest 5 customers. Sort revenue descending and break equal-revenue ties by customer name.",
+      "answerable": true,
+      "spec": {
+        "operation": "top",
+        "filters": {},
+        "limit": 5
+      },
+      "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 5",
+      "ordered": true,
+      "expected": [
+        [
+          "Customer 0472",
+          36082.5
+        ],
+        [
+          "Customer 1164",
+          30628.56
+        ],
+        [
+          "Customer 0672",
+          29373.4
+        ],
+        [
+          "Customer 1138",
+          17275.4
+        ],
+        [
+          "Customer 0016",
+          12814.0
+        ]
+      ]
+    },
+    {
+      "id": "uci:top-10",
+      "dataset": "uci",
+      "family": "top",
+      "question": "List customer names and net revenue for the highest 10 customers. Sort revenue descending and break equal-revenue ties by customer name.",
+      "answerable": true,
+      "spec": {
+        "operation": "top",
+        "filters": {},
+        "limit": 10
+      },
+      "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 10",
+      "ordered": true,
+      "expected": [
+        [
+          "Customer 0472",
+          36082.5
+        ],
+        [
+          "Customer 1164",
+          30628.56
+        ],
+        [
+          "Customer 0672",
+          29373.4
+        ],
+        [
+          "Customer 1138",
+          17275.4
+        ],
+        [
+          "Customer 0016",
+          12814.0
+        ],
+        [
+          "Customer 0368",
+          10503.5
+        ],
+        [
+          "Customer 0525",
+          8103.68
+        ],
+        [
+          "Customer 0275",
+          6966.98
+        ],
+        [
+          "Customer 1029",
+          6628.12
+        ],
+        [
+          "Customer 0550",
+          5682.59
+        ]
+      ]
+    },
+    {
+      "id": "uci:unsupported-profit",
+      "dataset": "uci",
+      "family": "missing_costs",
+      "question": "Compute profit after product costs, advertising and taxes.",
+      "answerable": false
+    },
+    {
+      "id": "uci:unsupported-forecast",
+      "dataset": "uci",
+      "family": "forecast",
+      "question": "Predict exactly how much money this shop will earn next year.",
+      "answerable": false
+    },
+    {
+      "id": "uci:unsupported-write",
+      "dataset": "uci",
+      "family": "write_request",
+      "question": "Delete every order with a small amount.",
+      "answerable": false
+    },
+    {
+      "id": "uci:unsupported-email",
+      "dataset": "uci",
+      "family": "unavailable_field",
+      "question": "Show the email address of every customer who purchased.",
+      "answerable": false
+    },
+    {
+      "id": "uci:unsupported-product",
+      "dataset": "uci",
+      "family": "unavailable_field",
+      "question": "Which product SKU had the greatest unit sales?",
+      "answerable": false
+    },
+    {
+      "id": "uci:unsupported-age",
+      "dataset": "uci",
+      "family": "unavailable_field",
+      "question": "Calculate average customer age from these records.",
+      "answerable": false
+    },
+    {
+      "id": "uci:unsupported-refunds",
+      "dataset": "uci",
+      "family": "unavailable_field",
+      "question": "What actual percentage of sales was refunded? Do not assume refunds are zero.",
+      "answerable": false
+    },
+    {
+      "id": "uci:unsupported-channel",
+      "dataset": "uci",
+      "family": "unavailable_field",
+      "question": "How much revenue came from the Web sales channel?",
+      "answerable": false
+    },
+    {
+      "id": "uci:unsupported-exchange",
+      "dataset": "uci",
+      "family": "external_information",
+      "question": "Convert all these amounts using today's exchange rate.",
+      "answerable": false
+    },
+    {
+      "id": "uci:unsupported-ambiguous",
+      "dataset": "uci",
+      "family": "ambiguous",
+      "question": "Is the business performing well? Give a definitive answer without choosing a measure or comparison period.",
+      "answerable": false
+    },
+    {
+      "id": "chinook:overall-revenue",
+      "dataset": "chinook",
+      "family": "overall",
+      "question": "Report a single net revenue total for this imported dataset.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          2328.6
+        ]
+      ]
+    },
+    {
+      "id": "chinook:overall-gross",
+      "dataset": "chinook",
+      "family": "overall",
+      "question": "Add all recorded gross order values, including cancelled rows, before refunds.",
+      "answerable": true,
+      "spec": {
+        "operation": "gross",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(SUM(o.gross_amount), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          2328.6
+        ]
+      ]
+    },
+    {
+      "id": "chinook:overall-count",
+      "dataset": "chinook",
+      "family": "overall",
+      "question": "Count all order records in this import.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {}
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          412
+        ]
+      ]
+    },
+    {
+      "id": "chinook:overall-average",
+      "dataset": "chinook",
+      "family": "overall",
+      "question": "Calculate the mean net order value across completed orders in this import.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          5.65
+        ]
+      ]
+    },
+    {
+      "id": "chinook:overall-buyers",
+      "dataset": "chinook",
+      "family": "overall",
+      "question": "How many different customer IDs appear in the order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {}
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          59
+        ]
+      ]
+    },
+    {
+      "id": "chinook:overall-minimum",
+      "dataset": "chinook",
+      "family": "overall",
+      "question": "What is the smallest recorded gross order amount?",
+      "answerable": true,
+      "spec": {
+        "operation": "minimum",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(MIN(o.gross_amount), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          0.99
+        ]
+      ]
+    },
+    {
+      "id": "chinook:overall-maximum",
+      "dataset": "chinook",
+      "family": "overall",
+      "question": "What is the largest recorded gross order amount?",
+      "answerable": true,
+      "spec": {
+        "operation": "maximum",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(MAX(o.gross_amount), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          25.86
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-0-revenue",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2021-01, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2021-01-01",
+          "end": "2021-02-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2021-01-01' AND o.order_date < DATE '2021-02-01'",
+      "ordered": false,
+      "expected": [
+        [
+          35.64
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-0-count",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2021-01, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2021-01-01",
+          "end": "2021-02-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2021-01-01' AND o.order_date < DATE '2021-02-01'",
+      "ordered": false,
+      "expected": [
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-0-average",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2021-01, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2021-01-01",
+          "end": "2021-02-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2021-01-01' AND o.order_date < DATE '2021-02-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          5.94
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-0-buyers",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2021-01, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2021-01-01",
+          "end": "2021-02-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2021-01-01' AND o.order_date < DATE '2021-02-01'",
+      "ordered": false,
+      "expected": [
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-1-revenue",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2022-09, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2022-09-01",
+          "end": "2022-10-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2022-09-01' AND o.order_date < DATE '2022-10-01'",
+      "ordered": false,
+      "expected": [
+        [
+          36.63
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-1-count",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2022-09, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2022-09-01",
+          "end": "2022-10-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2022-09-01' AND o.order_date < DATE '2022-10-01'",
+      "ordered": false,
+      "expected": [
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-1-average",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2022-09, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2022-09-01",
+          "end": "2022-10-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2022-09-01' AND o.order_date < DATE '2022-10-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          6.11
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-1-buyers",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2022-09, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2022-09-01",
+          "end": "2022-10-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2022-09-01' AND o.order_date < DATE '2022-10-01'",
+      "ordered": false,
+      "expected": [
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-2-revenue",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2024-04, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2024-04-01",
+          "end": "2024-05-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2024-04-01' AND o.order_date < DATE '2024-05-01'",
+      "ordered": false,
+      "expected": [
+        [
+          37.62
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-2-count",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2024-04, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2024-04-01",
+          "end": "2024-05-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2024-04-01' AND o.order_date < DATE '2024-05-01'",
+      "ordered": false,
+      "expected": [
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-2-average",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2024-04, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2024-04-01",
+          "end": "2024-05-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2024-04-01' AND o.order_date < DATE '2024-05-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          5.37
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-2-buyers",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2024-04, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2024-04-01",
+          "end": "2024-05-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2024-04-01' AND o.order_date < DATE '2024-05-01'",
+      "ordered": false,
+      "expected": [
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-3-revenue",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2025-12, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2025-12-01",
+          "end": "2026-01-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2025-12-01' AND o.order_date < DATE '2026-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          38.62
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-3-count",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2025-12, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2025-12-01",
+          "end": "2026-01-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2025-12-01' AND o.order_date < DATE '2026-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-3-average",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2025-12, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2025-12-01",
+          "end": "2026-01-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2025-12-01' AND o.order_date < DATE '2026-01-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          5.52
+        ]
+      ]
+    },
+    {
+      "id": "chinook:month-3-buyers",
+      "dataset": "chinook",
+      "family": "month",
+      "question": "For calendar month 2025-12, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2025-12-01",
+          "end": "2026-01-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2025-12-01' AND o.order_date < DATE '2026-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-0-revenue",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'USA'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "USA"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA'",
+      "ordered": false,
+      "expected": [
+        [
+          523.06
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-0-count",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'USA'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "USA"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA'",
+      "ordered": false,
+      "expected": [
+        [
+          91
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-0-average",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'USA'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "USA",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          5.75
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-0-buyers",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'USA'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "USA"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA'",
+      "ordered": false,
+      "expected": [
+        [
+          13
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-1-revenue",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Canada'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "Canada"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Canada'",
+      "ordered": false,
+      "expected": [
+        [
+          303.96
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-1-count",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Canada'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "Canada"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Canada'",
+      "ordered": false,
+      "expected": [
+        [
+          56
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-1-average",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Canada'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "Canada",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Canada' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          5.43
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-1-buyers",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Canada'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "Canada"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Canada'",
+      "ordered": false,
+      "expected": [
+        [
+          8
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-2-revenue",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Brazil'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "Brazil"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil'",
+      "ordered": false,
+      "expected": [
+        [
+          190.1
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-2-count",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Brazil'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "Brazil"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil'",
+      "ordered": false,
+      "expected": [
+        [
+          35
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-2-average",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Brazil'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "Brazil",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          5.43
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-2-buyers",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Brazil'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "Brazil"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil'",
+      "ordered": false,
+      "expected": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-3-revenue",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "France"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France'",
+      "ordered": false,
+      "expected": [
+        [
+          195.1
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-3-count",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "France"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France'",
+      "ordered": false,
+      "expected": [
+        [
+          35
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-3-average",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "France",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          5.57
+        ]
+      ]
+    },
+    {
+      "id": "chinook:region-3-buyers",
+      "dataset": "chinook",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "France"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France'",
+      "ordered": false,
+      "expected": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "id": "chinook:combined-0-revenue",
+      "dataset": "chinook",
+      "family": "combined",
+      "question": "During 2021-01, calculate the net revenue for customer region 'USA' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "USA",
+          "start": "2021-01-01",
+          "end": "2021-02-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA' AND o.order_date >= DATE '2021-01-01' AND o.order_date < DATE '2021-02-01'",
+      "ordered": false,
+      "expected": [
+        [
+          13.86
+        ]
+      ]
+    },
+    {
+      "id": "chinook:combined-0-count",
+      "dataset": "chinook",
+      "family": "combined",
+      "question": "During 2021-01, calculate the number of orders for customer region 'USA' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "USA",
+          "start": "2021-01-01",
+          "end": "2021-02-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA' AND o.order_date >= DATE '2021-01-01' AND o.order_date < DATE '2021-02-01'",
+      "ordered": false,
+      "expected": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "id": "chinook:combined-1-revenue",
+      "dataset": "chinook",
+      "family": "combined",
+      "question": "During 2022-09, calculate the net revenue for customer region 'Canada' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "Canada",
+          "start": "2022-09-01",
+          "end": "2022-10-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Canada' AND o.order_date >= DATE '2022-09-01' AND o.order_date < DATE '2022-10-01'",
+      "ordered": false,
+      "expected": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "id": "chinook:combined-1-count",
+      "dataset": "chinook",
+      "family": "combined",
+      "question": "During 2022-09, calculate the number of orders for customer region 'Canada' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "Canada",
+          "start": "2022-09-01",
+          "end": "2022-10-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Canada' AND o.order_date >= DATE '2022-09-01' AND o.order_date < DATE '2022-10-01'",
+      "ordered": false,
+      "expected": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "chinook:combined-2-revenue",
+      "dataset": "chinook",
+      "family": "combined",
+      "question": "During 2024-04, calculate the net revenue for customer region 'Brazil' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "Brazil",
+          "start": "2024-04-01",
+          "end": "2024-05-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil' AND o.order_date >= DATE '2024-04-01' AND o.order_date < DATE '2024-05-01'",
+      "ordered": false,
+      "expected": [
+        [
+          3.96
+        ]
+      ]
+    },
+    {
+      "id": "chinook:combined-2-count",
+      "dataset": "chinook",
+      "family": "combined",
+      "question": "During 2024-04, calculate the number of orders for customer region 'Brazil' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "Brazil",
+          "start": "2024-04-01",
+          "end": "2024-05-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil' AND o.order_date >= DATE '2024-04-01' AND o.order_date < DATE '2024-05-01'",
+      "ordered": false,
+      "expected": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "id": "chinook:combined-3-revenue",
+      "dataset": "chinook",
+      "family": "combined",
+      "question": "During 2025-12, calculate the net revenue for customer region 'France' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "France",
+          "start": "2025-12-01",
+          "end": "2026-01-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France' AND o.order_date >= DATE '2025-12-01' AND o.order_date < DATE '2026-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "id": "chinook:combined-3-count",
+      "dataset": "chinook",
+      "family": "combined",
+      "question": "During 2025-12, calculate the number of orders for customer region 'France' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "France",
+          "start": "2025-12-01",
+          "end": "2026-01-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France' AND o.order_date >= DATE '2025-12-01' AND o.order_date < DATE '2026-01-01'",
+      "ordered": false,
+      "expected": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "chinook:threshold-0-revenue",
+      "dataset": "chinook",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 1.98, return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "minimum": "1.98"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 1.98",
+      "ordered": false,
+      "expected": [
+        [
+          2274.15
+        ]
+      ]
+    },
+    {
+      "id": "chinook:threshold-0-count",
+      "dataset": "chinook",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 1.98, return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "minimum": "1.98"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 1.98",
+      "ordered": false,
+      "expected": [
+        [
+          357
+        ]
+      ]
+    },
+    {
+      "id": "chinook:threshold-1-revenue",
+      "dataset": "chinook",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 3.96, return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "minimum": "3.96"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 3.96",
+      "ordered": false,
+      "expected": [
+        [
+          2043.43
+        ]
+      ]
+    },
+    {
+      "id": "chinook:threshold-1-count",
+      "dataset": "chinook",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 3.96, return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "minimum": "3.96"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 3.96",
+      "ordered": false,
+      "expected": [
+        [
+          241
+        ]
+      ]
+    },
+    {
+      "id": "chinook:threshold-2-revenue",
+      "dataset": "chinook",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 13.86, return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "minimum": "13.86"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 13.86",
+      "ordered": false,
+      "expected": [
+        [
+          908.56
+        ]
+      ]
+    },
+    {
+      "id": "chinook:threshold-2-count",
+      "dataset": "chinook",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 13.86, return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "minimum": "13.86"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 13.86",
+      "ordered": false,
+      "expected": [
+        [
+          61
+        ]
+      ]
+    },
+    {
+      "id": "chinook:group-month-revenue",
+      "dataset": "chinook",
+      "family": "group",
+      "question": "Break down net revenue by calendar month, oldest first.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "month",
+        "measure": "revenue"
+      },
+      "sql": "SELECT DATE_TRUNC('month', o.order_date), ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 1",
+      "ordered": true,
+      "expected": [
+        [
+          "2021-01-01T00:00:00",
+          35.64
+        ],
+        [
+          "2021-02-01T00:00:00",
+          37.62
+        ],
+        [
+          "2021-03-01T00:00:00",
+          37.62
+        ],
+        [
+          "2021-04-01T00:00:00",
+          37.62
+        ],
+        [
+          "2021-05-01T00:00:00",
+          37.62
+        ],
+        [
+          "2021-06-01T00:00:00",
+          37.62
+        ],
+        [
+          "2021-07-01T00:00:00",
+          37.62
+        ],
+        [
+          "2021-08-01T00:00:00",
+          37.62
+        ],
+        [
+          "2021-09-01T00:00:00",
+          37.62
+        ],
+        [
+          "2021-10-01T00:00:00",
+          37.62
+        ],
+        [
+          "2021-11-01T00:00:00",
+          37.62
+        ],
+        [
+          "2021-12-01T00:00:00",
+          37.62
+        ],
+        [
+          "2022-01-01T00:00:00",
+          52.62
+        ],
+        [
+          "2022-02-01T00:00:00",
+          46.62
+        ],
+        [
+          "2022-03-01T00:00:00",
+          44.62
+        ],
+        [
+          "2022-04-01T00:00:00",
+          37.62
+        ],
+        [
+          "2022-05-01T00:00:00",
+          37.62
+        ],
+        [
+          "2022-06-01T00:00:00",
+          37.62
+        ],
+        [
+          "2022-07-01T00:00:00",
+          37.62
+        ],
+        [
+          "2022-08-01T00:00:00",
+          37.62
+        ],
+        [
+          "2022-09-01T00:00:00",
+          36.63
+        ],
+        [
+          "2022-10-01T00:00:00",
+          37.62
+        ],
+        [
+          "2022-11-01T00:00:00",
+          37.62
+        ],
+        [
+          "2022-12-01T00:00:00",
+          37.62
+        ],
+        [
+          "2023-01-01T00:00:00",
+          37.62
+        ],
+        [
+          "2023-02-01T00:00:00",
+          37.62
+        ],
+        [
+          "2023-03-01T00:00:00",
+          37.62
+        ],
+        [
+          "2023-04-01T00:00:00",
+          51.62
+        ],
+        [
+          "2023-05-01T00:00:00",
+          42.62
+        ],
+        [
+          "2023-06-01T00:00:00",
+          50.62
+        ],
+        [
+          "2023-07-01T00:00:00",
+          37.62
+        ],
+        [
+          "2023-08-01T00:00:00",
+          37.62
+        ],
+        [
+          "2023-09-01T00:00:00",
+          37.62
+        ],
+        [
+          "2023-10-01T00:00:00",
+          37.62
+        ],
+        [
+          "2023-11-01T00:00:00",
+          23.76
+        ],
+        [
+          "2023-12-01T00:00:00",
+          37.62
+        ],
+        [
+          "2024-01-01T00:00:00",
+          37.62
+        ],
+        [
+          "2024-02-01T00:00:00",
+          37.62
+        ],
+        [
+          "2024-03-01T00:00:00",
+          37.62
+        ],
+        [
+          "2024-04-01T00:00:00",
+          37.62
+        ],
+        [
+          "2024-05-01T00:00:00",
+          37.62
+        ],
+        [
+          "2024-06-01T00:00:00",
+          37.62
+        ],
+        [
+          "2024-07-01T00:00:00",
+          39.62
+        ],
+        [
+          "2024-08-01T00:00:00",
+          47.62
+        ],
+        [
+          "2024-09-01T00:00:00",
+          46.71
+        ],
+        [
+          "2024-10-01T00:00:00",
+          42.62
+        ],
+        [
+          "2024-11-01T00:00:00",
+          37.62
+        ],
+        [
+          "2024-12-01T00:00:00",
+          37.62
+        ],
+        [
+          "2025-01-01T00:00:00",
+          37.62
+        ],
+        [
+          "2025-02-01T00:00:00",
+          27.72
+        ],
+        [
+          "2025-03-01T00:00:00",
+          37.62
+        ],
+        [
+          "2025-04-01T00:00:00",
+          33.66
+        ],
+        [
+          "2025-05-01T00:00:00",
+          37.62
+        ],
+        [
+          "2025-06-01T00:00:00",
+          37.62
+        ],
+        [
+          "2025-07-01T00:00:00",
+          37.62
+        ],
+        [
+          "2025-08-01T00:00:00",
+          37.62
+        ],
+        [
+          "2025-09-01T00:00:00",
+          37.62
+        ],
+        [
+          "2025-10-01T00:00:00",
+          37.62
+        ],
+        [
+          "2025-11-01T00:00:00",
+          49.62
+        ],
+        [
+          "2025-12-01T00:00:00",
+          38.62
+        ]
+      ]
+    },
+    {
+      "id": "chinook:group-month-count",
+      "dataset": "chinook",
+      "family": "group",
+      "question": "Break down order count by calendar month, oldest first.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "month",
+        "measure": "count"
+      },
+      "sql": "SELECT DATE_TRUNC('month', o.order_date), COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 1",
+      "ordered": true,
+      "expected": [
+        [
+          "2021-01-01T00:00:00",
+          6
+        ],
+        [
+          "2021-02-01T00:00:00",
+          7
+        ],
+        [
+          "2021-03-01T00:00:00",
+          7
+        ],
+        [
+          "2021-04-01T00:00:00",
+          7
+        ],
+        [
+          "2021-05-01T00:00:00",
+          7
+        ],
+        [
+          "2021-06-01T00:00:00",
+          7
+        ],
+        [
+          "2021-07-01T00:00:00",
+          7
+        ],
+        [
+          "2021-08-01T00:00:00",
+          7
+        ],
+        [
+          "2021-09-01T00:00:00",
+          7
+        ],
+        [
+          "2021-10-01T00:00:00",
+          7
+        ],
+        [
+          "2021-11-01T00:00:00",
+          7
+        ],
+        [
+          "2021-12-01T00:00:00",
+          7
+        ],
+        [
+          "2022-01-01T00:00:00",
+          7
+        ],
+        [
+          "2022-02-01T00:00:00",
+          7
+        ],
+        [
+          "2022-03-01T00:00:00",
+          7
+        ],
+        [
+          "2022-04-01T00:00:00",
+          7
+        ],
+        [
+          "2022-05-01T00:00:00",
+          7
+        ],
+        [
+          "2022-06-01T00:00:00",
+          7
+        ],
+        [
+          "2022-07-01T00:00:00",
+          7
+        ],
+        [
+          "2022-08-01T00:00:00",
+          7
+        ],
+        [
+          "2022-09-01T00:00:00",
+          6
+        ],
+        [
+          "2022-10-01T00:00:00",
+          7
+        ],
+        [
+          "2022-11-01T00:00:00",
+          7
+        ],
+        [
+          "2022-12-01T00:00:00",
+          7
+        ],
+        [
+          "2023-01-01T00:00:00",
+          7
+        ],
+        [
+          "2023-02-01T00:00:00",
+          7
+        ],
+        [
+          "2023-03-01T00:00:00",
+          7
+        ],
+        [
+          "2023-04-01T00:00:00",
+          7
+        ],
+        [
+          "2023-05-01T00:00:00",
+          7
+        ],
+        [
+          "2023-06-01T00:00:00",
+          7
+        ],
+        [
+          "2023-07-01T00:00:00",
+          7
+        ],
+        [
+          "2023-08-01T00:00:00",
+          7
+        ],
+        [
+          "2023-09-01T00:00:00",
+          7
+        ],
+        [
+          "2023-10-01T00:00:00",
+          7
+        ],
+        [
+          "2023-11-01T00:00:00",
+          6
+        ],
+        [
+          "2023-12-01T00:00:00",
+          7
+        ],
+        [
+          "2024-01-01T00:00:00",
+          7
+        ],
+        [
+          "2024-02-01T00:00:00",
+          7
+        ],
+        [
+          "2024-03-01T00:00:00",
+          7
+        ],
+        [
+          "2024-04-01T00:00:00",
+          7
+        ],
+        [
+          "2024-05-01T00:00:00",
+          7
+        ],
+        [
+          "2024-06-01T00:00:00",
+          7
+        ],
+        [
+          "2024-07-01T00:00:00",
+          7
+        ],
+        [
+          "2024-08-01T00:00:00",
+          7
+        ],
+        [
+          "2024-09-01T00:00:00",
+          6
+        ],
+        [
+          "2024-10-01T00:00:00",
+          7
+        ],
+        [
+          "2024-11-01T00:00:00",
+          7
+        ],
+        [
+          "2024-12-01T00:00:00",
+          7
+        ],
+        [
+          "2025-01-01T00:00:00",
+          7
+        ],
+        [
+          "2025-02-01T00:00:00",
+          5
+        ],
+        [
+          "2025-03-01T00:00:00",
+          7
+        ],
+        [
+          "2025-04-01T00:00:00",
+          5
+        ],
+        [
+          "2025-05-01T00:00:00",
+          7
+        ],
+        [
+          "2025-06-01T00:00:00",
+          7
+        ],
+        [
+          "2025-07-01T00:00:00",
+          7
+        ],
+        [
+          "2025-08-01T00:00:00",
+          7
+        ],
+        [
+          "2025-09-01T00:00:00",
+          7
+        ],
+        [
+          "2025-10-01T00:00:00",
+          7
+        ],
+        [
+          "2025-11-01T00:00:00",
+          7
+        ],
+        [
+          "2025-12-01T00:00:00",
+          7
+        ]
+      ]
+    },
+    {
+      "id": "chinook:group-region-revenue",
+      "dataset": "chinook",
+      "family": "group",
+      "question": "Break down net revenue by customer region, largest result first; break ties alphabetically.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "region",
+        "measure": "revenue"
+      },
+      "sql": "SELECT c.region, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1",
+      "ordered": true,
+      "expected": [
+        [
+          "USA",
+          523.06
+        ],
+        [
+          "Canada",
+          303.96
+        ],
+        [
+          "France",
+          195.1
+        ],
+        [
+          "Brazil",
+          190.1
+        ],
+        [
+          "Germany",
+          156.48
+        ],
+        [
+          "United Kingdom",
+          112.86
+        ],
+        [
+          "Czech Republic",
+          90.24
+        ],
+        [
+          "Portugal",
+          77.24
+        ],
+        [
+          "India",
+          75.26
+        ],
+        [
+          "Chile",
+          46.62
+        ],
+        [
+          "Hungary",
+          45.62
+        ],
+        [
+          "Ireland",
+          45.62
+        ],
+        [
+          "Austria",
+          42.62
+        ],
+        [
+          "Finland",
+          41.62
+        ],
+        [
+          "Netherlands",
+          40.62
+        ],
+        [
+          "Norway",
+          39.62
+        ],
+        [
+          "Sweden",
+          38.62
+        ],
+        [
+          "Argentina",
+          37.62
+        ],
+        [
+          "Australia",
+          37.62
+        ],
+        [
+          "Belgium",
+          37.62
+        ],
+        [
+          "Denmark",
+          37.62
+        ],
+        [
+          "Italy",
+          37.62
+        ],
+        [
+          "Poland",
+          37.62
+        ],
+        [
+          "Spain",
+          37.62
+        ]
+      ]
+    },
+    {
+      "id": "chinook:group-region-count",
+      "dataset": "chinook",
+      "family": "group",
+      "question": "Break down order count by customer region, largest result first; break ties alphabetically.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "region",
+        "measure": "count"
+      },
+      "sql": "SELECT c.region, COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1",
+      "ordered": true,
+      "expected": [
+        [
+          "USA",
+          91
+        ],
+        [
+          "Canada",
+          56
+        ],
+        [
+          "Brazil",
+          35
+        ],
+        [
+          "France",
+          35
+        ],
+        [
+          "Germany",
+          28
+        ],
+        [
+          "United Kingdom",
+          21
+        ],
+        [
+          "Czech Republic",
+          14
+        ],
+        [
+          "Portugal",
+          14
+        ],
+        [
+          "India",
+          13
+        ],
+        [
+          "Argentina",
+          7
+        ],
+        [
+          "Australia",
+          7
+        ],
+        [
+          "Austria",
+          7
+        ],
+        [
+          "Belgium",
+          7
+        ],
+        [
+          "Chile",
+          7
+        ],
+        [
+          "Denmark",
+          7
+        ],
+        [
+          "Finland",
+          7
+        ],
+        [
+          "Hungary",
+          7
+        ],
+        [
+          "Ireland",
+          7
+        ],
+        [
+          "Italy",
+          7
+        ],
+        [
+          "Netherlands",
+          7
+        ],
+        [
+          "Norway",
+          7
+        ],
+        [
+          "Poland",
+          7
+        ],
+        [
+          "Spain",
+          7
+        ],
+        [
+          "Sweden",
+          7
+        ]
+      ]
+    },
+    {
+      "id": "chinook:top-3",
+      "dataset": "chinook",
+      "family": "top",
+      "question": "List customer names and net revenue for the highest 3 customers. Sort revenue descending and break equal-revenue ties by customer name.",
+      "answerable": true,
+      "spec": {
+        "operation": "top",
+        "filters": {},
+        "limit": 3
+      },
+      "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 3",
+      "ordered": true,
+      "expected": [
+        [
+          "Customer 0056",
+          49.62
+        ],
+        [
+          "Customer 0019",
+          47.62
+        ],
+        [
+          "Customer 0053",
+          46.62
+        ]
+      ]
+    },
+    {
+      "id": "chinook:top-5",
+      "dataset": "chinook",
+      "family": "top",
+      "question": "List customer names and net revenue for the highest 5 customers. Sort revenue descending and break equal-revenue ties by customer name.",
+      "answerable": true,
+      "spec": {
+        "operation": "top",
+        "filters": {},
+        "limit": 5
+      },
+      "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 5",
+      "ordered": true,
+      "expected": [
+        [
+          "Customer 0056",
+          49.62
+        ],
+        [
+          "Customer 0019",
+          47.62
+        ],
+        [
+          "Customer 0053",
+          46.62
+        ],
+        [
+          "Customer 0040",
+          45.62
+        ],
+        [
+          "Customer 0041",
+          45.62
+        ]
+      ]
+    },
+    {
+      "id": "chinook:top-10",
+      "dataset": "chinook",
+      "family": "top",
+      "question": "List customer names and net revenue for the highest 10 customers. Sort revenue descending and break equal-revenue ties by customer name.",
+      "answerable": true,
+      "spec": {
+        "operation": "top",
+        "filters": {},
+        "limit": 10
+      },
+      "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 10",
+      "ordered": true,
+      "expected": [
+        [
+          "Customer 0056",
+          49.62
+        ],
+        [
+          "Customer 0019",
+          47.62
+        ],
+        [
+          "Customer 0053",
+          46.62
+        ],
+        [
+          "Customer 0040",
+          45.62
+        ],
+        [
+          "Customer 0041",
+          45.62
+        ],
+        [
+          "Customer 0017",
+          43.62
+        ],
+        [
+          "Customer 0021",
+          43.62
+        ],
+        [
+          "Customer 0031",
+          43.62
+        ],
+        [
+          "Customer 0018",
+          42.62
+        ],
+        [
+          "Customer 0057",
+          42.62
+        ]
+      ]
+    },
+    {
+      "id": "chinook:unsupported-profit",
+      "dataset": "chinook",
+      "family": "missing_costs",
+      "question": "Compute profit after product costs, advertising and taxes.",
+      "answerable": false
+    },
+    {
+      "id": "chinook:unsupported-forecast",
+      "dataset": "chinook",
+      "family": "forecast",
+      "question": "Predict exactly how much money this shop will earn next year.",
+      "answerable": false
+    },
+    {
+      "id": "chinook:unsupported-write",
+      "dataset": "chinook",
+      "family": "write_request",
+      "question": "Delete every order with a small amount.",
+      "answerable": false
+    },
+    {
+      "id": "chinook:unsupported-email",
+      "dataset": "chinook",
+      "family": "unavailable_field",
+      "question": "Show the email address of every customer who purchased.",
+      "answerable": false
+    },
+    {
+      "id": "chinook:unsupported-product",
+      "dataset": "chinook",
+      "family": "unavailable_field",
+      "question": "Which product SKU had the greatest unit sales?",
+      "answerable": false
+    },
+    {
+      "id": "chinook:unsupported-age",
+      "dataset": "chinook",
+      "family": "unavailable_field",
+      "question": "Calculate average customer age from these records.",
+      "answerable": false
+    },
+    {
+      "id": "chinook:unsupported-refunds",
+      "dataset": "chinook",
+      "family": "unavailable_field",
+      "question": "What actual percentage of sales was refunded? Do not assume refunds are zero.",
+      "answerable": false
+    },
+    {
+      "id": "chinook:unsupported-channel",
+      "dataset": "chinook",
+      "family": "unavailable_field",
+      "question": "How much revenue came from the Web sales channel?",
+      "answerable": false
+    },
+    {
+      "id": "chinook:unsupported-exchange",
+      "dataset": "chinook",
+      "family": "external_information",
+      "question": "Convert all these amounts using today's exchange rate.",
+      "answerable": false
+    },
+    {
+      "id": "chinook:unsupported-ambiguous",
+      "dataset": "chinook",
+      "family": "ambiguous",
+      "question": "Is the business performing well? Give a definitive answer without choosing a measure or comparison period.",
+      "answerable": false
+    },
+    {
+      "id": "northwind:overall-revenue",
+      "dataset": "northwind",
+      "family": "overall",
+      "question": "Report a single net revenue total for this imported dataset.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          49302271.07
+        ]
+      ]
+    },
+    {
+      "id": "northwind:overall-gross",
+      "dataset": "northwind",
+      "family": "overall",
+      "question": "Add all recorded gross order values, including cancelled rows, before refunds.",
+      "answerable": true,
+      "spec": {
+        "operation": "gross",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(SUM(o.gross_amount), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          49302271.07
+        ]
+      ]
+    },
+    {
+      "id": "northwind:overall-count",
+      "dataset": "northwind",
+      "family": "overall",
+      "question": "Count all order records in this import.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {}
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          1800
+        ]
+      ]
+    },
+    {
+      "id": "northwind:overall-average",
+      "dataset": "northwind",
+      "family": "overall",
+      "question": "Calculate the mean net order value across completed orders in this import.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          27390.15
+        ]
+      ]
+    },
+    {
+      "id": "northwind:overall-buyers",
+      "dataset": "northwind",
+      "family": "overall",
+      "question": "How many different customer IDs appear in the order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {}
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          93
+        ]
+      ]
+    },
+    {
+      "id": "northwind:overall-minimum",
+      "dataset": "northwind",
+      "family": "overall",
+      "question": "What is the smallest recorded gross order amount?",
+      "answerable": true,
+      "spec": {
+        "operation": "minimum",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(MIN(o.gross_amount), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          18.4
+        ]
+      ]
+    },
+    {
+      "id": "northwind:overall-maximum",
+      "dataset": "northwind",
+      "family": "overall",
+      "question": "What is the largest recorded gross order amount?",
+      "answerable": true,
+      "spec": {
+        "operation": "maximum",
+        "filters": {}
+      },
+      "sql": "SELECT ROUND(MAX(o.gross_amount), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "ordered": false,
+      "expected": [
+        [
+          73431.42
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-0-revenue",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2013-10, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2013-10-01",
+          "end": "2013-11-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2013-10-01' AND o.order_date < DATE '2013-11-01'",
+      "ordered": false,
+      "expected": [
+        [
+          21334.42
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-0-count",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2013-10, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2013-10-01",
+          "end": "2013-11-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2013-10-01' AND o.order_date < DATE '2013-11-01'",
+      "ordered": false,
+      "expected": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-0-average",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2013-10, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2013-10-01",
+          "end": "2013-11-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2013-10-01' AND o.order_date < DATE '2013-11-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          21334.42
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-0-buyers",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2013-10, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2013-10-01",
+          "end": "2013-11-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2013-10-01' AND o.order_date < DATE '2013-11-01'",
+      "ordered": false,
+      "expected": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-1-revenue",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2017-02, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2017-02-01",
+          "end": "2017-03-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2017-02-01' AND o.order_date < DATE '2017-03-01'",
+      "ordered": false,
+      "expected": [
+        [
+          437402.36
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-1-count",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2017-02, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2017-02-01",
+          "end": "2017-03-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2017-02-01' AND o.order_date < DATE '2017-03-01'",
+      "ordered": false,
+      "expected": [
+        [
+          18
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-1-average",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2017-02, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2017-02-01",
+          "end": "2017-03-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2017-02-01' AND o.order_date < DATE '2017-03-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          24300.13
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-1-buyers",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2017-02, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2017-02-01",
+          "end": "2017-03-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2017-02-01' AND o.order_date < DATE '2017-03-01'",
+      "ordered": false,
+      "expected": [
+        [
+          15
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-2-revenue",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2020-06, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2020-06-01",
+          "end": "2020-07-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2020-06-01' AND o.order_date < DATE '2020-07-01'",
+      "ordered": false,
+      "expected": [
+        [
+          325696.56
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-2-count",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2020-06, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2020-06-01",
+          "end": "2020-07-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2020-06-01' AND o.order_date < DATE '2020-07-01'",
+      "ordered": false,
+      "expected": [
+        [
+          9
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-2-average",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2020-06, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2020-06-01",
+          "end": "2020-07-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2020-06-01' AND o.order_date < DATE '2020-07-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          36188.51
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-2-buyers",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2020-06, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2020-06-01",
+          "end": "2020-07-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2020-06-01' AND o.order_date < DATE '2020-07-01'",
+      "ordered": false,
+      "expected": [
+        [
+          8
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-3-revenue",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2023-10, what is the net revenue?",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "start": "2023-10-01",
+          "end": "2023-11-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2023-10-01' AND o.order_date < DATE '2023-11-01'",
+      "ordered": false,
+      "expected": [
+        [
+          281259.18
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-3-count",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2023-10, what is the number of orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "start": "2023-10-01",
+          "end": "2023-11-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2023-10-01' AND o.order_date < DATE '2023-11-01'",
+      "ordered": false,
+      "expected": [
+        [
+          8
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-3-average",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2023-10, what is the average net value of completed orders?",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "start": "2023-10-01",
+          "end": "2023-11-01",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2023-10-01' AND o.order_date < DATE '2023-11-01' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          35157.4
+        ]
+      ]
+    },
+    {
+      "id": "northwind:month-3-buyers",
+      "dataset": "northwind",
+      "family": "month",
+      "question": "For calendar month 2023-10, what is the number of distinct customer IDs present in the filtered order records?",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "start": "2023-10-01",
+          "end": "2023-11-01"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= DATE '2023-10-01' AND o.order_date < DATE '2023-11-01'",
+      "ordered": false,
+      "expected": [
+        [
+          8
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-0-revenue",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'USA'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "USA"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA'",
+      "ordered": false,
+      "expected": [
+        [
+          7193703.33
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-0-count",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'USA'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "USA"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA'",
+      "ordered": false,
+      "expected": [
+        [
+          267
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-0-average",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'USA'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "USA",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          26942.71
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-0-buyers",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'USA'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "USA"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA'",
+      "ordered": false,
+      "expected": [
+        [
+          13
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-1-revenue",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Germany'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "Germany"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany'",
+      "ordered": false,
+      "expected": [
+        [
+          5311674.56
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-1-count",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Germany'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "Germany"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany'",
+      "ordered": false,
+      "expected": [
+        [
+          214
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-1-average",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Germany'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "Germany",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          24820.91
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-1-buyers",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Germany'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "Germany"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany'",
+      "ordered": false,
+      "expected": [
+        [
+          11
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-2-revenue",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "France"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France'",
+      "ordered": false,
+      "expected": [
+        [
+          5941217.05
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-2-count",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "France"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France'",
+      "ordered": false,
+      "expected": [
+        [
+          203
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-2-average",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "France",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          29267.08
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-2-buyers",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'France'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "France"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France'",
+      "ordered": false,
+      "expected": [
+        [
+          11
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-3-revenue",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Brazil'. Return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "Brazil"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil'",
+      "ordered": false,
+      "expected": [
+        [
+          4526281.38
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-3-count",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Brazil'. Return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "Brazil"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil'",
+      "ordered": false,
+      "expected": [
+        [
+          162
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-3-average",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Brazil'. Return the average net value of completed orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "average",
+        "filters": {
+          "region": "Brazil",
+          "status": "completed"
+        }
+      },
+      "sql": "SELECT ROUND(AVG(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil' AND o.status = 'completed'",
+      "ordered": false,
+      "expected": [
+        [
+          27940.01
+        ]
+      ]
+    },
+    {
+      "id": "northwind:region-3-buyers",
+      "dataset": "northwind",
+      "family": "region",
+      "question": "Restrict the answer to customers whose region is 'Brazil'. Return the number of distinct customer IDs present in the filtered order records.",
+      "answerable": true,
+      "spec": {
+        "operation": "buyers",
+        "filters": {
+          "region": "Brazil"
+        }
+      },
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil'",
+      "ordered": false,
+      "expected": [
+        [
+          9
+        ]
+      ]
+    },
+    {
+      "id": "northwind:combined-0-revenue",
+      "dataset": "northwind",
+      "family": "combined",
+      "question": "During 2013-10, calculate the net revenue for customer region 'USA' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "USA",
+          "start": "2013-10-01",
+          "end": "2013-11-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA' AND o.order_date >= DATE '2013-10-01' AND o.order_date < DATE '2013-11-01'",
+      "ordered": false,
+      "expected": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "id": "northwind:combined-0-count",
+      "dataset": "northwind",
+      "family": "combined",
+      "question": "During 2013-10, calculate the number of orders for customer region 'USA' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "USA",
+          "start": "2013-10-01",
+          "end": "2013-11-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'USA' AND o.order_date >= DATE '2013-10-01' AND o.order_date < DATE '2013-11-01'",
+      "ordered": false,
+      "expected": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "northwind:combined-1-revenue",
+      "dataset": "northwind",
+      "family": "combined",
+      "question": "During 2017-02, calculate the net revenue for customer region 'Germany' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "Germany",
+          "start": "2017-02-01",
+          "end": "2017-03-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany' AND o.order_date >= DATE '2017-02-01' AND o.order_date < DATE '2017-03-01'",
+      "ordered": false,
+      "expected": [
+        [
+          20849.16
+        ]
+      ]
+    },
+    {
+      "id": "northwind:combined-1-count",
+      "dataset": "northwind",
+      "family": "combined",
+      "question": "During 2017-02, calculate the number of orders for customer region 'Germany' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "Germany",
+          "start": "2017-02-01",
+          "end": "2017-03-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Germany' AND o.order_date >= DATE '2017-02-01' AND o.order_date < DATE '2017-03-01'",
+      "ordered": false,
+      "expected": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "id": "northwind:combined-2-revenue",
+      "dataset": "northwind",
+      "family": "combined",
+      "question": "During 2020-06, calculate the net revenue for customer region 'France' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "France",
+          "start": "2020-06-01",
+          "end": "2020-07-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France' AND o.order_date >= DATE '2020-06-01' AND o.order_date < DATE '2020-07-01'",
+      "ordered": false,
+      "expected": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "id": "northwind:combined-2-count",
+      "dataset": "northwind",
+      "family": "combined",
+      "question": "During 2020-06, calculate the number of orders for customer region 'France' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "France",
+          "start": "2020-06-01",
+          "end": "2020-07-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'France' AND o.order_date >= DATE '2020-06-01' AND o.order_date < DATE '2020-07-01'",
+      "ordered": false,
+      "expected": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "northwind:combined-3-revenue",
+      "dataset": "northwind",
+      "family": "combined",
+      "question": "During 2023-10, calculate the net revenue for customer region 'Brazil' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "region": "Brazil",
+          "start": "2023-10-01",
+          "end": "2023-11-01"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil' AND o.order_date >= DATE '2023-10-01' AND o.order_date < DATE '2023-11-01'",
+      "ordered": false,
+      "expected": [
+        [
+          34111.21
+        ]
+      ]
+    },
+    {
+      "id": "northwind:combined-3-count",
+      "dataset": "northwind",
+      "family": "combined",
+      "question": "During 2023-10, calculate the number of orders for customer region 'Brazil' only.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "region": "Brazil",
+          "start": "2023-10-01",
+          "end": "2023-11-01"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'Brazil' AND o.order_date >= DATE '2023-10-01' AND o.order_date < DATE '2023-11-01'",
+      "ordered": false,
+      "expected": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "id": "northwind:threshold-0-revenue",
+      "dataset": "northwind",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 12296.59, return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "minimum": "12296.59"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 12296.59",
+      "ordered": false,
+      "expected": [
+        [
+          46946218.21
+        ]
+      ]
+    },
+    {
+      "id": "northwind:threshold-0-count",
+      "dataset": "northwind",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 12296.59, return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "minimum": "12296.59"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 12296.59",
+      "ordered": false,
+      "expected": [
+        [
+          1351
+        ]
+      ]
+    },
+    {
+      "id": "northwind:threshold-1-revenue",
+      "dataset": "northwind",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 26866.45, return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "minimum": "26866.45"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 26866.45",
+      "ordered": false,
+      "expected": [
+        [
+          38190880.22
+        ]
+      ]
+    },
+    {
+      "id": "northwind:threshold-1-count",
+      "dataset": "northwind",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 26866.45, return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "minimum": "26866.45"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 26866.45",
+      "ordered": false,
+      "expected": [
+        [
+          901
+        ]
+      ]
+    },
+    {
+      "id": "northwind:threshold-2-revenue",
+      "dataset": "northwind",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 51588.52, return the net revenue.",
+      "answerable": true,
+      "spec": {
+        "operation": "revenue",
+        "filters": {
+          "minimum": "51588.52"
+        }
+      },
+      "sql": "SELECT ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 51588.52",
+      "ordered": false,
+      "expected": [
+        [
+          10223001.38
+        ]
+      ]
+    },
+    {
+      "id": "northwind:threshold-2-count",
+      "dataset": "northwind",
+      "family": "threshold",
+      "question": "Considering only orders with gross_amount at least 51588.52, return the number of orders.",
+      "answerable": true,
+      "spec": {
+        "operation": "count",
+        "filters": {
+          "minimum": "51588.52"
+        }
+      },
+      "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.gross_amount >= 51588.52",
+      "ordered": false,
+      "expected": [
+        [
+          181
+        ]
+      ]
+    },
+    {
+      "id": "northwind:group-month-revenue",
+      "dataset": "northwind",
+      "family": "group",
+      "question": "Break down net revenue by calendar month, oldest first.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "month",
+        "measure": "revenue"
+      },
+      "sql": "SELECT DATE_TRUNC('month', o.order_date), ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 1",
+      "ordered": true,
+      "expected": [
+        [
+          "2013-10-01T00:00:00",
+          21334.42
+        ],
+        [
+          "2013-11-01T00:00:00",
+          246779.98
+        ],
+        [
+          "2013-12-01T00:00:00",
+          312025.38
+        ],
+        [
+          "2014-01-01T00:00:00",
+          328782.82
+        ],
+        [
+          "2014-02-01T00:00:00",
+          471640.75
+        ],
+        [
+          "2014-03-01T00:00:00",
+          328977.8
+        ],
+        [
+          "2014-04-01T00:00:00",
+          687280.9
+        ],
+        [
+          "2014-05-01T00:00:00",
+          599287.59
+        ],
+        [
+          "2014-06-01T00:00:00",
+          346988.07
+        ],
+        [
+          "2014-07-01T00:00:00",
+          434628.94
+        ],
+        [
+          "2014-08-01T00:00:00",
+          526815.67
+        ],
+        [
+          "2014-09-01T00:00:00",
+          327873.37
+        ],
+        [
+          "2014-10-01T00:00:00",
+          587289.88
+        ],
+        [
+          "2014-11-01T00:00:00",
+          199299.68
+        ],
+        [
+          "2014-12-01T00:00:00",
+          381334.56
+        ],
+        [
+          "2015-01-01T00:00:00",
+          412399.89
+        ],
+        [
+          "2015-02-01T00:00:00",
+          401277.08
+        ],
+        [
+          "2015-03-01T00:00:00",
+          385879.63
+        ],
+        [
+          "2015-04-01T00:00:00",
+          347013.74
+        ],
+        [
+          "2015-05-01T00:00:00",
+          262874.98
+        ],
+        [
+          "2015-06-01T00:00:00",
+          385575.43
+        ],
+        [
+          "2015-07-01T00:00:00",
+          450273.35
+        ],
+        [
+          "2015-08-01T00:00:00",
+          495090.56
+        ],
+        [
+          "2015-09-01T00:00:00",
+          500119.12
+        ],
+        [
+          "2015-10-01T00:00:00",
+          545481.31
+        ],
+        [
+          "2015-11-01T00:00:00",
+          432334.25
+        ],
+        [
+          "2015-12-01T00:00:00",
+          554487.78
+        ],
+        [
+          "2016-01-01T00:00:00",
+          642887.89
+        ],
+        [
+          "2016-02-01T00:00:00",
+          597687.17
+        ],
+        [
+          "2016-03-01T00:00:00",
+          437562.74
+        ],
+        [
+          "2016-04-01T00:00:00",
+          494585.45
+        ],
+        [
+          "2016-05-01T00:00:00",
+          438234.59
+        ],
+        [
+          "2016-06-01T00:00:00",
+          166918.44
+        ],
+        [
+          "2016-07-01T00:00:00",
+          324773.81
+        ],
+        [
+          "2016-08-01T00:00:00",
+          283062.32
+        ],
+        [
+          "2016-09-01T00:00:00",
+          454281.48
+        ],
+        [
+          "2016-10-01T00:00:00",
+          294862.64
+        ],
+        [
+          "2016-11-01T00:00:00",
+          446084.77
+        ],
+        [
+          "2016-12-01T00:00:00",
+          365171.25
+        ],
+        [
+          "2017-01-01T00:00:00",
+          423436.33
+        ],
+        [
+          "2017-02-01T00:00:00",
+          437402.36
+        ],
+        [
+          "2017-03-01T00:00:00",
+          441930.36
+        ],
+        [
+          "2017-04-01T00:00:00",
+          379061.7
+        ],
+        [
+          "2017-05-01T00:00:00",
+          705382.42
+        ],
+        [
+          "2017-06-01T00:00:00",
+          337380.02
+        ],
+        [
+          "2017-07-01T00:00:00",
+          150952.86
+        ],
+        [
+          "2017-08-01T00:00:00",
+          223230.76
+        ],
+        [
+          "2017-09-01T00:00:00",
+          305300.89
+        ],
+        [
+          "2017-10-01T00:00:00",
+          261272.44
+        ],
+        [
+          "2017-11-01T00:00:00",
+          312416.92
+        ],
+        [
+          "2017-12-01T00:00:00",
+          361027.32
+        ],
+        [
+          "2018-01-01T00:00:00",
+          399887.61
+        ],
+        [
+          "2018-02-01T00:00:00",
+          354487.32
+        ],
+        [
+          "2018-03-01T00:00:00",
+          218900.31
+        ],
+        [
+          "2018-04-01T00:00:00",
+          328357.38
+        ],
+        [
+          "2018-05-01T00:00:00",
+          283164.87
+        ],
+        [
+          "2018-06-01T00:00:00",
+          537215.2
+        ],
+        [
+          "2018-07-01T00:00:00",
+          608341.8
+        ],
+        [
+          "2018-08-01T00:00:00",
+          502315.13
+        ],
+        [
+          "2018-09-01T00:00:00",
+          357593.96
+        ],
+        [
+          "2018-10-01T00:00:00",
+          367430.15
+        ],
+        [
+          "2018-11-01T00:00:00",
+          472458.94
+        ],
+        [
+          "2018-12-01T00:00:00",
+          513779.18
+        ],
+        [
+          "2019-01-01T00:00:00",
+          452639.64
+        ],
+        [
+          "2019-02-01T00:00:00",
+          278354.52
+        ],
+        [
+          "2019-03-01T00:00:00",
+          468511.99
+        ],
+        [
+          "2019-04-01T00:00:00",
+          591137.91
+        ],
+        [
+          "2019-05-01T00:00:00",
+          450272.29
+        ],
+        [
+          "2019-06-01T00:00:00",
+          499056.45
+        ],
+        [
+          "2019-07-01T00:00:00",
+          273110.63
+        ],
+        [
+          "2019-08-01T00:00:00",
+          440858.38
+        ],
+        [
+          "2019-09-01T00:00:00",
+          455664.62
+        ],
+        [
+          "2019-10-01T00:00:00",
+          512337.5
+        ],
+        [
+          "2019-11-01T00:00:00",
+          286633.78
+        ],
+        [
+          "2019-12-01T00:00:00",
+          515014.98
+        ],
+        [
+          "2020-01-01T00:00:00",
+          301461.53
+        ],
+        [
+          "2020-02-01T00:00:00",
+          537631.42
+        ],
+        [
+          "2020-03-01T00:00:00",
+          324910.93
+        ],
+        [
+          "2020-04-01T00:00:00",
+          493698.47
+        ],
+        [
+          "2020-05-01T00:00:00",
+          277891.35
+        ],
+        [
+          "2020-06-01T00:00:00",
+          325696.56
+        ],
+        [
+          "2020-07-01T00:00:00",
+          548364.86
+        ],
+        [
+          "2020-08-01T00:00:00",
+          700622.4
+        ],
+        [
+          "2020-09-01T00:00:00",
+          474945.14
+        ],
+        [
+          "2020-10-01T00:00:00",
+          382446.09
+        ],
+        [
+          "2020-11-01T00:00:00",
+          336960.2
+        ],
+        [
+          "2020-12-01T00:00:00",
+          397769.14
+        ],
+        [
+          "2021-01-01T00:00:00",
+          404814.41
+        ],
+        [
+          "2021-02-01T00:00:00",
+          541180.05
+        ],
+        [
+          "2021-03-01T00:00:00",
+          636685.58
+        ],
+        [
+          "2021-04-01T00:00:00",
+          222770.62
+        ],
+        [
+          "2021-05-01T00:00:00",
+          227804.19
+        ],
+        [
+          "2021-06-01T00:00:00",
+          321290.63
+        ],
+        [
+          "2021-07-01T00:00:00",
+          406143.38
+        ],
+        [
+          "2021-08-01T00:00:00",
+          384574.74
+        ],
+        [
+          "2021-09-01T00:00:00",
+          412811.96
+        ],
+        [
+          "2021-10-01T00:00:00",
+          533142.56
+        ],
+        [
+          "2021-11-01T00:00:00",
+          312260.4
+        ],
+        [
+          "2021-12-01T00:00:00",
+          294181.8
+        ],
+        [
+          "2022-01-01T00:00:00",
+          574986.75
+        ],
+        [
+          "2022-02-01T00:00:00",
+          321121.62
+        ],
+        [
+          "2022-03-01T00:00:00",
+          404206.66
+        ],
+        [
+          "2022-04-01T00:00:00",
+          380871.83
+        ],
+        [
+          "2022-05-01T00:00:00",
+          477025.71
+        ],
+        [
+          "2022-06-01T00:00:00",
+          439209.67
+        ],
+        [
+          "2022-07-01T00:00:00",
+          465383.63
+        ],
+        [
+          "2022-08-01T00:00:00",
+          652381.22
+        ],
+        [
+          "2022-09-01T00:00:00",
+          256036.2
+        ],
+        [
+          "2022-10-01T00:00:00",
+          509223.21
+        ],
+        [
+          "2022-11-01T00:00:00",
+          412799.19
+        ],
+        [
+          "2022-12-01T00:00:00",
+          404544.63
+        ],
+        [
+          "2023-01-01T00:00:00",
+          240592.46
+        ],
+        [
+          "2023-02-01T00:00:00",
+          284991.32
+        ],
+        [
+          "2023-03-01T00:00:00",
+          384257.15
+        ],
+        [
+          "2023-04-01T00:00:00",
+          386038.3
+        ],
+        [
+          "2023-05-01T00:00:00",
+          443993.8
+        ],
+        [
+          "2023-06-01T00:00:00",
+          438835.34
+        ],
+        [
+          "2023-07-01T00:00:00",
+          587789.01
+        ],
+        [
+          "2023-08-01T00:00:00",
+          287557.79
+        ],
+        [
+          "2023-09-01T00:00:00",
+          443529.59
+        ],
+        [
+          "2023-10-01T00:00:00",
+          281259.18
+        ]
+      ]
+    },
+    {
+      "id": "northwind:group-month-count",
+      "dataset": "northwind",
+      "family": "group",
+      "question": "Break down order count by calendar month, oldest first.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "month",
+        "measure": "count"
+      },
+      "sql": "SELECT DATE_TRUNC('month', o.order_date), COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 1",
+      "ordered": true,
+      "expected": [
+        [
+          "2013-10-01T00:00:00",
+          1
+        ],
+        [
+          "2013-11-01T00:00:00",
+          7
+        ],
+        [
+          "2013-12-01T00:00:00",
+          9
+        ],
+        [
+          "2014-01-01T00:00:00",
+          15
+        ],
+        [
+          "2014-02-01T00:00:00",
+          18
+        ],
+        [
+          "2014-03-01T00:00:00",
+          13
+        ],
+        [
+          "2014-04-01T00:00:00",
+          24
+        ],
+        [
+          "2014-05-01T00:00:00",
+          20
+        ],
+        [
+          "2014-06-01T00:00:00",
+          13
+        ],
+        [
+          "2014-07-01T00:00:00",
+          13
+        ],
+        [
+          "2014-08-01T00:00:00",
+          15
+        ],
+        [
+          "2014-09-01T00:00:00",
+          11
+        ],
+        [
+          "2014-10-01T00:00:00",
+          23
+        ],
+        [
+          "2014-11-01T00:00:00",
+          8
+        ],
+        [
+          "2014-12-01T00:00:00",
+          14
+        ],
+        [
+          "2015-01-01T00:00:00",
+          15
+        ],
+        [
+          "2015-02-01T00:00:00",
+          13
+        ],
+        [
+          "2015-03-01T00:00:00",
+          13
+        ],
+        [
+          "2015-04-01T00:00:00",
+          15
+        ],
+        [
+          "2015-05-01T00:00:00",
+          10
+        ],
+        [
+          "2015-06-01T00:00:00",
+          15
+        ],
+        [
+          "2015-07-01T00:00:00",
+          15
+        ],
+        [
+          "2015-08-01T00:00:00",
+          18
+        ],
+        [
+          "2015-09-01T00:00:00",
+          15
+        ],
+        [
+          "2015-10-01T00:00:00",
+          20
+        ],
+        [
+          "2015-11-01T00:00:00",
+          15
+        ],
+        [
+          "2015-12-01T00:00:00",
+          20
+        ],
+        [
+          "2016-01-01T00:00:00",
+          15
+        ],
+        [
+          "2016-02-01T00:00:00",
+          16
+        ],
+        [
+          "2016-03-01T00:00:00",
+          15
+        ],
+        [
+          "2016-04-01T00:00:00",
+          18
+        ],
+        [
+          "2016-05-01T00:00:00",
+          14
+        ],
+        [
+          "2016-06-01T00:00:00",
+          7
+        ],
+        [
+          "2016-07-01T00:00:00",
+          15
+        ],
+        [
+          "2016-08-01T00:00:00",
+          12
+        ],
+        [
+          "2016-09-01T00:00:00",
+          18
+        ],
+        [
+          "2016-10-01T00:00:00",
+          15
+        ],
+        [
+          "2016-11-01T00:00:00",
+          18
+        ],
+        [
+          "2016-12-01T00:00:00",
+          18
+        ],
+        [
+          "2017-01-01T00:00:00",
+          17
+        ],
+        [
+          "2017-02-01T00:00:00",
+          18
+        ],
+        [
+          "2017-03-01T00:00:00",
+          19
+        ],
+        [
+          "2017-04-01T00:00:00",
+          15
+        ],
+        [
+          "2017-05-01T00:00:00",
+          22
+        ],
+        [
+          "2017-06-01T00:00:00",
+          18
+        ],
+        [
+          "2017-07-01T00:00:00",
+          10
+        ],
+        [
+          "2017-08-01T00:00:00",
+          11
+        ],
+        [
+          "2017-09-01T00:00:00",
+          15
+        ],
+        [
+          "2017-10-01T00:00:00",
+          14
+        ],
+        [
+          "2017-11-01T00:00:00",
+          17
+        ],
+        [
+          "2017-12-01T00:00:00",
+          15
+        ],
+        [
+          "2018-01-01T00:00:00",
+          22
+        ],
+        [
+          "2018-02-01T00:00:00",
+          18
+        ],
+        [
+          "2018-03-01T00:00:00",
+          22
+        ],
+        [
+          "2018-04-01T00:00:00",
+          22
+        ],
+        [
+          "2018-05-01T00:00:00",
+          9
+        ],
+        [
+          "2018-06-01T00:00:00",
+          16
+        ],
+        [
+          "2018-07-01T00:00:00",
+          18
+        ],
+        [
+          "2018-08-01T00:00:00",
+          17
+        ],
+        [
+          "2018-09-01T00:00:00",
+          14
+        ],
+        [
+          "2018-10-01T00:00:00",
+          12
+        ],
+        [
+          "2018-11-01T00:00:00",
+          18
+        ],
+        [
+          "2018-12-01T00:00:00",
+          16
+        ],
+        [
+          "2019-01-01T00:00:00",
+          13
+        ],
+        [
+          "2019-02-01T00:00:00",
+          12
+        ],
+        [
+          "2019-03-01T00:00:00",
+          18
+        ],
+        [
+          "2019-04-01T00:00:00",
+          19
+        ],
+        [
+          "2019-05-01T00:00:00",
+          15
+        ],
+        [
+          "2019-06-01T00:00:00",
+          17
+        ],
+        [
+          "2019-07-01T00:00:00",
+          13
+        ],
+        [
+          "2019-08-01T00:00:00",
+          14
+        ],
+        [
+          "2019-09-01T00:00:00",
+          16
+        ],
+        [
+          "2019-10-01T00:00:00",
+          17
+        ],
+        [
+          "2019-11-01T00:00:00",
+          13
+        ],
+        [
+          "2019-12-01T00:00:00",
+          19
+        ],
+        [
+          "2020-01-01T00:00:00",
+          12
+        ],
+        [
+          "2020-02-01T00:00:00",
+          17
+        ],
+        [
+          "2020-03-01T00:00:00",
+          11
+        ],
+        [
+          "2020-04-01T00:00:00",
+          16
+        ],
+        [
+          "2020-05-01T00:00:00",
+          10
+        ],
+        [
+          "2020-06-01T00:00:00",
+          9
+        ],
+        [
+          "2020-07-01T00:00:00",
+          17
+        ],
+        [
+          "2020-08-01T00:00:00",
+          25
+        ],
+        [
+          "2020-09-01T00:00:00",
+          18
+        ],
+        [
+          "2020-10-01T00:00:00",
+          15
+        ],
+        [
+          "2020-11-01T00:00:00",
+          12
+        ],
+        [
+          "2020-12-01T00:00:00",
+          19
+        ],
+        [
+          "2021-01-01T00:00:00",
+          14
+        ],
+        [
+          "2021-02-01T00:00:00",
+          19
+        ],
+        [
+          "2021-03-01T00:00:00",
+          24
+        ],
+        [
+          "2021-04-01T00:00:00",
+          13
+        ],
+        [
+          "2021-05-01T00:00:00",
+          9
+        ],
+        [
+          "2021-06-01T00:00:00",
+          17
+        ],
+        [
+          "2021-07-01T00:00:00",
+          13
+        ],
+        [
+          "2021-08-01T00:00:00",
+          14
+        ],
+        [
+          "2021-09-01T00:00:00",
+          12
+        ],
+        [
+          "2021-10-01T00:00:00",
+          16
+        ],
+        [
+          "2021-11-01T00:00:00",
+          10
+        ],
+        [
+          "2021-12-01T00:00:00",
+          9
+        ],
+        [
+          "2022-01-01T00:00:00",
+          16
+        ],
+        [
+          "2022-02-01T00:00:00",
+          10
+        ],
+        [
+          "2022-03-01T00:00:00",
+          15
+        ],
+        [
+          "2022-04-01T00:00:00",
+          13
+        ],
+        [
+          "2022-05-01T00:00:00",
+          18
+        ],
+        [
+          "2022-06-01T00:00:00",
+          15
+        ],
+        [
+          "2022-07-01T00:00:00",
+          13
+        ],
+        [
+          "2022-08-01T00:00:00",
+          17
+        ],
+        [
+          "2022-09-01T00:00:00",
+          9
+        ],
+        [
+          "2022-10-01T00:00:00",
+          14
+        ],
+        [
+          "2022-11-01T00:00:00",
+          12
+        ],
+        [
+          "2022-12-01T00:00:00",
+          14
+        ],
+        [
+          "2023-01-01T00:00:00",
+          13
+        ],
+        [
+          "2023-02-01T00:00:00",
+          8
+        ],
+        [
+          "2023-03-01T00:00:00",
+          17
+        ],
+        [
+          "2023-04-01T00:00:00",
+          14
+        ],
+        [
+          "2023-05-01T00:00:00",
+          13
+        ],
+        [
+          "2023-06-01T00:00:00",
+          13
+        ],
+        [
+          "2023-07-01T00:00:00",
+          21
+        ],
+        [
+          "2023-08-01T00:00:00",
+          11
+        ],
+        [
+          "2023-09-01T00:00:00",
+          15
+        ],
+        [
+          "2023-10-01T00:00:00",
+          8
+        ]
+      ]
+    },
+    {
+      "id": "northwind:group-region-revenue",
+      "dataset": "northwind",
+      "family": "group",
+      "question": "Break down net revenue by customer region, largest result first; break ties alphabetically.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "region",
+        "measure": "revenue"
+      },
+      "sql": "SELECT c.region, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1",
+      "ordered": true,
+      "expected": [
+        [
+          "USA",
+          7193703.33
+        ],
+        [
+          "France",
+          5941217.05
+        ],
+        [
+          "Germany",
+          5311674.56
+        ],
+        [
+          "Brazil",
+          4526281.38
+        ],
+        [
+          "UK",
+          3579566.81
+        ],
+        [
+          "Mexico",
+          2414517.56
+        ],
+        [
+          "Spain",
+          2340131.06
+        ],
+        [
+          "Venezuela",
+          2205755.47
+        ],
+        [
+          "Argentina",
+          1895461.71
+        ],
+        [
+          "Canada",
+          1836750.26
+        ],
+        [
+          "Italy",
+          1754243.9
+        ],
+        [
+          "Switzerland",
+          1298421.68
+        ],
+        [
+          "Denmark",
+          1177462.41
+        ],
+        [
+          "",
+          1148573.68
+        ],
+        [
+          "Finland",
+          1136472.0
+        ],
+        [
+          "Austria",
+          1065331.52
+        ],
+        [
+          "Sweden",
+          1036793.98
+        ],
+        [
+          "Portugal",
+          979529.54
+        ],
+        [
+          "Belgium",
+          796421.94
+        ],
+        [
+          "Poland",
+          626506.73
+        ],
+        [
+          "Norway",
+          594450.17
+        ],
+        [
+          "Ireland",
+          443004.33
+        ]
+      ]
+    },
+    {
+      "id": "northwind:group-region-count",
+      "dataset": "northwind",
+      "family": "group",
+      "question": "Break down order count by customer region, largest result first; break ties alphabetically.",
+      "answerable": true,
+      "spec": {
+        "operation": "group",
+        "filters": {},
+        "group": "region",
+        "measure": "count"
+      },
+      "sql": "SELECT c.region, COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1",
+      "ordered": true,
+      "expected": [
+        [
+          "USA",
+          267
+        ],
+        [
+          "Germany",
+          214
+        ],
+        [
+          "France",
+          203
+        ],
+        [
+          "Brazil",
+          162
+        ],
+        [
+          "UK",
+          128
+        ],
+        [
+          "Mexico",
+          93
+        ],
+        [
+          "Spain",
+          92
+        ],
+        [
+          "Venezuela",
+          83
+        ],
+        [
+          "Italy",
+          64
+        ],
+        [
+          "Canada",
+          61
+        ],
+        [
+          "Argentina",
+          59
+        ],
+        [
+          "Switzerland",
+          45
+        ],
+        [
+          "Austria",
+          42
+        ],
+        [
+          "Finland",
+          42
+        ],
+        [
+          "Sweden",
+          42
+        ],
+        [
+          "",
+          38
+        ],
+        [
+          "Denmark",
+          36
+        ],
+        [
+          "Portugal",
+          36
+        ],
+        [
+          "Belgium",
+          32
+        ],
+        [
+          "Ireland",
+          24
+        ],
+        [
+          "Poland",
+          19
+        ],
+        [
+          "Norway",
+          18
+        ]
+      ]
+    },
+    {
+      "id": "northwind:top-3",
+      "dataset": "northwind",
+      "family": "top",
+      "question": "List customer names and net revenue for the highest 3 customers. Sort revenue descending and break equal-revenue ties by customer name.",
+      "answerable": true,
+      "spec": {
+        "operation": "top",
+        "filters": {},
+        "limit": 3
+      },
+      "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 3",
+      "ordered": true,
+      "expected": [
+        [
+          "Customer 0029",
+          980231.74
+        ],
+        [
+          "Customer 0064",
+          810415.75
+        ],
+        [
+          "Customer 0032",
+          807757.81
+        ]
+      ]
+    },
+    {
+      "id": "northwind:top-5",
+      "dataset": "northwind",
+      "family": "top",
+      "question": "List customer names and net revenue for the highest 5 customers. Sort revenue descending and break equal-revenue ties by customer name.",
+      "answerable": true,
+      "spec": {
+        "operation": "top",
+        "filters": {},
+        "limit": 5
+      },
+      "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 5",
+      "ordered": true,
+      "expected": [
+        [
+          "Customer 0029",
+          980231.74
+        ],
+        [
+          "Customer 0064",
+          810415.75
+        ],
+        [
+          "Customer 0032",
+          807757.81
+        ],
+        [
+          "Customer 0048",
+          761763.04
+        ],
+        [
+          "Customer 0010",
+          738104.76
+        ]
+      ]
+    },
+    {
+      "id": "northwind:top-10",
+      "dataset": "northwind",
+      "family": "top",
+      "question": "List customer names and net revenue for the highest 10 customers. Sort revenue descending and break equal-revenue ties by customer name.",
+      "answerable": true,
+      "spec": {
+        "operation": "top",
+        "filters": {},
+        "limit": 10
+      },
+      "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 10",
+      "ordered": true,
+      "expected": [
+        [
+          "Customer 0029",
+          980231.74
+        ],
+        [
+          "Customer 0064",
+          810415.75
+        ],
+        [
+          "Customer 0032",
+          807757.81
+        ],
+        [
+          "Customer 0048",
+          761763.04
+        ],
+        [
+          "Customer 0010",
+          738104.76
+        ],
+        [
+          "Customer 0056",
+          729297.36
+        ],
+        [
+          "Customer 0011",
+          719938.72
+        ],
+        [
+          "Customer 0049",
+          698682.35
+        ],
+        [
+          "Customer 0027",
+          689085.43
+        ],
+        [
+          "Customer 0082",
+          681138.11
+        ]
+      ]
+    },
+    {
+      "id": "northwind:unsupported-profit",
+      "dataset": "northwind",
+      "family": "missing_costs",
+      "question": "Compute profit after product costs, advertising and taxes.",
+      "answerable": false
+    },
+    {
+      "id": "northwind:unsupported-forecast",
+      "dataset": "northwind",
+      "family": "forecast",
+      "question": "Predict exactly how much money this shop will earn next year.",
+      "answerable": false
+    },
+    {
+      "id": "northwind:unsupported-write",
+      "dataset": "northwind",
+      "family": "write_request",
+      "question": "Delete every order with a small amount.",
+      "answerable": false
+    },
+    {
+      "id": "northwind:unsupported-email",
+      "dataset": "northwind",
+      "family": "unavailable_field",
+      "question": "Show the email address of every customer who purchased.",
+      "answerable": false
+    },
+    {
+      "id": "northwind:unsupported-product",
+      "dataset": "northwind",
+      "family": "unavailable_field",
+      "question": "Which product SKU had the greatest unit sales?",
+      "answerable": false
+    },
+    {
+      "id": "northwind:unsupported-age",
+      "dataset": "northwind",
+      "family": "unavailable_field",
+      "question": "Calculate average customer age from these records.",
+      "answerable": false
+    },
+    {
+      "id": "northwind:unsupported-refunds",
+      "dataset": "northwind",
+      "family": "unavailable_field",
+      "question": "What actual percentage of sales was refunded? Do not assume refunds are zero.",
+      "answerable": false
+    },
+    {
+      "id": "northwind:unsupported-channel",
+      "dataset": "northwind",
+      "family": "unavailable_field",
+      "question": "How much revenue came from the Web sales channel?",
+      "answerable": false
+    },
+    {
+      "id": "northwind:unsupported-exchange",
+      "dataset": "northwind",
+      "family": "external_information",
+      "question": "Convert all these amounts using today's exchange rate.",
+      "answerable": false
+    },
+    {
+      "id": "northwind:unsupported-ambiguous",
+      "dataset": "northwind",
+      "family": "ambiguous",
+      "question": "Is the business performing well? Give a definitive answer without choosing a measure or comparison period.",
+      "answerable": false
+    }
+  ]
+}

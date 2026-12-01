@@ -1,5 +1,33 @@
 # QueryLens AI model card
 
+## Version 0.5: separate public-data evaluation and question constraints
+
+The [210-case evaluation](benchmarks/README.md) uses 180 answerable and 30
+unsupported requests across three normalized external dataset families: real UCI
+retail transactions and the fictional Chinook/Northwind samples. Its question
+templates are AI-assisted, repeated across sources and not independently
+human-reviewed. Its reference answers are checked against separate Decimal-based
+calculations and executable SQL. This does not make it a blind or arbitrary-schema
+benchmark. Refer to that guide and its complete saved report for current evidence.
+
+Generated local/Ollama drafts now receive conservative checks for single explicitly
+named regions/channels; direct average-net-order calculations must exclude
+cancelled orders. Known unavailable dimensions and actual-refund questions on
+assumed/missing refund fields can be rejected before inference. A local draft
+rejected by SQL/constraint validation can receive one repair; both failed attempts
+remain diagnostic evidence. These checks cover a narrow subset of meaning and
+can reject valid complex/conditional SQL. They are not a general proof of answer
+correctness, and user-written SQL remains a separate, explicitly manual path.
+
+The prompt also clarifies joined customer regions, filters before aggregation and
+consistent populations in averages/ratios. The original synthetic 12-question
+generation scores below are **archived 0.4 evidence**: the current prompt/checks
+have changed. A rerun of those questions with current code is a development
+regression, not a reproduction of the original experiment or an untouched test.
+For the original implementation, use source commit `86ba312` and its pinned
+model/runtime details. The 108/27/36 classifier dataset and training procedure are
+unchanged; uploaded order records are not classifier training data.
+
 ## Uploaded shop data in version 0.4.0
 
 The [guided upload](UPLOAD_GUIDE.md) changes the warehouse used by the existing

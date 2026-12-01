@@ -1,0 +1,1801 @@
+order_id,customer_id,customer_name,order_date,channel,status,gross_amount,refund_amount,region
+1,Customer 0161,Customer 0161,2010-12-01,Unspecified,completed,278.73,0.00,United Kingdom
+2,Customer 0285,Customer 0285,2010-12-01,Unspecified,completed,204.00,0.00,United Kingdom
+3,Customer 1114,Customer 1114,2010-12-01,Unspecified,completed,259.86,0.00,United Kingdom
+4,Customer 0784,Customer 0784,2010-12-01,Unspecified,completed,226.14,0.00,United Kingdom
+5,Customer 0284,Customer 0284,2010-12-01,Unspecified,completed,79.60,0.00,United Kingdom
+6,Customer 0405,Customer 0405,2010-12-01,Unspecified,completed,783.11,0.00,United Kingdom
+7,Customer 1130,Customer 1130,2010-12-01,Unspecified,completed,514.41,0.00,United Kingdom
+8,Customer 0290,Customer 0290,2010-12-01,Unspecified,completed,362.45,0.00,United Kingdom
+9,Customer 1141,Customer 1141,2010-12-01,Unspecified,completed,277.35,0.00,United Kingdom
+10,Customer 1125,Customer 1125,2010-12-01,Unspecified,completed,165.89,0.00,United Kingdom
+11,Customer 0492,Customer 0492,2010-12-01,Unspecified,completed,313.49,0.00,United Kingdom
+12,Customer 0342,Customer 0342,2010-12-01,Unspecified,completed,301.24,0.00,United Kingdom
+13,Customer 1127,Customer 1127,2010-12-01,Unspecified,completed,201.75,0.00,United Kingdom
+14,Customer 0573,Customer 0573,2010-12-01,Unspecified,completed,487.75,0.00,United Kingdom
+15,Customer 1123,Customer 1123,2010-12-01,Unspecified,completed,215.15,0.00,United Kingdom
+16,Customer 0293,Customer 0293,2010-12-01,Unspecified,completed,330.00,0.00,United Kingdom
+17,Customer 1193,Customer 1193,2010-12-01,Unspecified,completed,344.20,0.00,United Kingdom
+18,Customer 0605,Customer 0605,2010-12-01,Unspecified,cancelled,4.65,0.00,United Kingdom
+19,Customer 0278,Customer 0278,2010-12-02,Unspecified,completed,272.65,0.00,United Kingdom
+20,Customer 0662,Customer 0662,2010-12-02,Unspecified,completed,306.20,0.00,United Kingdom
+21,Customer 0209,Customer 0209,2010-12-02,Unspecified,completed,136.20,0.00,United Kingdom
+22,Customer 0711,Customer 0711,2010-12-02,Unspecified,completed,127.08,0.00,United Kingdom
+23,Customer 0638,Customer 0638,2010-12-02,Unspecified,completed,354.54,0.00,United Kingdom
+24,Customer 0659,Customer 0659,2010-12-02,Unspecified,completed,189.80,0.00,United Kingdom
+25,Customer 0224,Customer 0224,2010-12-02,Unspecified,completed,308.28,0.00,United Kingdom
+26,Customer 1095,Customer 1095,2010-12-02,Unspecified,completed,143.45,0.00,United Kingdom
+27,Customer 0733,Customer 0733,2010-12-02,Unspecified,cancelled,24.95,0.00,United Kingdom
+28,Customer 0325,Customer 0325,2010-12-02,Unspecified,cancelled,102.45,0.00,United Kingdom
+29,Customer 0019,Customer 0019,2010-12-03,Unspecified,completed,303.50,0.00,Germany
+30,Customer 0368,Customer 0368,2010-12-03,Unspecified,completed,322.20,0.00,EIRE
+31,Customer 0050,Customer 0050,2010-12-03,Unspecified,completed,620.00,0.00,Spain
+32,Customer 0825,Customer 0825,2010-12-03,Unspecified,completed,225.65,0.00,United Kingdom
+33,Customer 0109,Customer 0109,2010-12-03,Unspecified,completed,131.80,0.00,Portugal
+34,Customer 1111,Customer 1111,2010-12-03,Unspecified,cancelled,5.70,0.00,United Kingdom
+35,Customer 0760,Customer 0760,2010-12-05,Unspecified,completed,275.80,0.00,United Kingdom
+36,Customer 0610,Customer 0610,2010-12-05,Unspecified,completed,274.67,0.00,United Kingdom
+37,Customer 0099,Customer 0099,2010-12-05,Unspecified,completed,70.42,0.00,United Kingdom
+38,Customer 0753,Customer 0753,2010-12-05,Unspecified,completed,355.75,0.00,United Kingdom
+39,Customer 0632,Customer 0632,2010-12-05,Unspecified,completed,167.20,0.00,United Kingdom
+40,Customer 0723,Customer 0723,2010-12-06,Unspecified,completed,113.48,0.00,United Kingdom
+41,Customer 1073,Customer 1073,2010-12-06,Unspecified,completed,922.40,0.00,United Kingdom
+42,Customer 1014,Customer 1014,2010-12-06,Unspecified,completed,2567.64,0.00,United Kingdom
+43,Customer 0911,Customer 0911,2010-12-06,Unspecified,completed,375.69,0.00,United Kingdom
+44,Customer 0759,Customer 0759,2010-12-06,Unspecified,completed,164.20,0.00,United Kingdom
+45,Customer 0169,Customer 0169,2010-12-06,Unspecified,completed,223.68,0.00,United Kingdom
+46,Customer 1076,Customer 1076,2010-12-06,Unspecified,completed,142.50,0.00,United Kingdom
+47,Customer 0378,Customer 0378,2010-12-06,Unspecified,completed,311.24,0.00,United Kingdom
+48,Customer 0604,Customer 0604,2010-12-06,Unspecified,completed,123.15,0.00,United Kingdom
+49,Customer 0922,Customer 0922,2010-12-06,Unspecified,completed,198.35,0.00,United Kingdom
+50,Customer 0990,Customer 0990,2010-12-06,Unspecified,completed,381.64,0.00,United Kingdom
+51,Customer 1074,Customer 1074,2010-12-06,Unspecified,completed,391.50,0.00,United Kingdom
+52,Customer 1095,Customer 1095,2010-12-06,Unspecified,completed,149.00,0.00,United Kingdom
+53,Customer 0955,Customer 0955,2010-12-06,Unspecified,completed,166.15,0.00,United Kingdom
+54,Customer 0976,Customer 0976,2010-12-06,Unspecified,completed,422.81,0.00,United Kingdom
+55,Customer 1000,Customer 1000,2010-12-06,Unspecified,completed,450.92,0.00,United Kingdom
+56,Customer 0759,Customer 0759,2010-12-06,Unspecified,cancelled,39.00,0.00,United Kingdom
+57,Customer 1057,Customer 1057,2010-12-07,Unspecified,completed,326.40,0.00,United Kingdom
+58,Customer 1086,Customer 1086,2010-12-07,Unspecified,completed,102.00,0.00,United Kingdom
+59,Customer 0494,Customer 0494,2010-12-07,Unspecified,completed,1830.02,0.00,United Kingdom
+60,Customer 0258,Customer 0258,2010-12-07,Unspecified,completed,118.32,0.00,United Kingdom
+61,Customer 0993,Customer 0993,2010-12-07,Unspecified,completed,108.78,0.00,United Kingdom
+62,Customer 0920,Customer 0920,2010-12-07,Unspecified,completed,15.90,0.00,United Kingdom
+63,Customer 0187,Customer 0187,2010-12-07,Unspecified,completed,165.94,0.00,United Kingdom
+64,Customer 1051,Customer 1051,2010-12-07,Unspecified,completed,406.60,0.00,United Kingdom
+65,Customer 1125,Customer 1125,2010-12-07,Unspecified,completed,268.73,0.00,United Kingdom
+66,Customer 0264,Customer 0264,2010-12-08,Unspecified,completed,99.60,0.00,United Kingdom
+67,Customer 1084,Customer 1084,2010-12-08,Unspecified,completed,38.80,0.00,United Kingdom
+68,Customer 0737,Customer 0737,2010-12-08,Unspecified,completed,157.60,0.00,United Kingdom
+69,Customer 0557,Customer 0557,2010-12-08,Unspecified,completed,350.40,0.00,United Kingdom
+70,Customer 0631,Customer 0631,2010-12-08,Unspecified,completed,450.92,0.00,United Kingdom
+71,Customer 1151,Customer 1151,2010-12-08,Unspecified,completed,316.46,0.00,United Kingdom
+72,Customer 0350,Customer 0350,2010-12-08,Unspecified,completed,623.42,0.00,United Kingdom
+73,Customer 0543,Customer 0543,2010-12-08,Unspecified,completed,23.85,0.00,United Kingdom
+74,Customer 0866,Customer 0866,2010-12-08,Unspecified,completed,129.75,0.00,United Kingdom
+75,Customer 0668,Customer 0668,2010-12-08,Unspecified,completed,171.15,0.00,United Kingdom
+76,Customer 0117,Customer 0117,2010-12-08,Unspecified,cancelled,14.90,0.00,United Kingdom
+77,Customer 0134,Customer 0134,2010-12-09,Unspecified,completed,258.75,0.00,United Kingdom
+78,Customer 0032,Customer 0032,2010-12-09,Unspecified,completed,159.38,0.00,Germany
+79,Customer 0892,Customer 0892,2010-12-09,Unspecified,completed,371.70,0.00,United Kingdom
+80,Customer 0099,Customer 0099,2010-12-09,Unspecified,completed,18.40,0.00,United Kingdom
+81,Customer 0099,Customer 0099,2010-12-09,Unspecified,completed,15.90,0.00,United Kingdom
+82,Customer 0597,Customer 0597,2010-12-09,Unspecified,completed,165.65,0.00,United Kingdom
+83,Customer 0785,Customer 0785,2010-12-09,Unspecified,completed,374.25,0.00,United Kingdom
+84,Customer 1043,Customer 1043,2010-12-09,Unspecified,completed,300.64,0.00,United Kingdom
+85,Customer 0918,Customer 0918,2010-12-09,Unspecified,cancelled,64.35,0.00,United Kingdom
+86,Customer 0348,Customer 0348,2010-12-09,Unspecified,cancelled,9.30,0.00,United Kingdom
+87,Customer 1027,Customer 1027,2010-12-09,Unspecified,cancelled,17.00,0.00,United Kingdom
+88,Customer 0147,Customer 0147,2010-12-10,Unspecified,completed,201.75,0.00,United Kingdom
+89,Customer 0099,Customer 0099,2010-12-10,Unspecified,completed,185.06,0.00,United Kingdom
+90,Customer 1181,Customer 1181,2010-12-10,Unspecified,completed,300.65,0.00,United Kingdom
+91,Customer 0480,Customer 0480,2010-12-10,Unspecified,completed,213.26,0.00,United Kingdom
+92,Customer 1120,Customer 1120,2010-12-10,Unspecified,completed,756.45,0.00,United Kingdom
+93,Customer 1095,Customer 1095,2010-12-10,Unspecified,completed,158.00,0.00,United Kingdom
+94,Customer 0923,Customer 0923,2010-12-12,Unspecified,completed,550.50,0.00,United Kingdom
+95,Customer 0370,Customer 0370,2010-12-12,Unspecified,completed,193.22,0.00,United Kingdom
+96,Customer 1107,Customer 1107,2010-12-12,Unspecified,completed,388.65,0.00,United Kingdom
+97,Customer 0706,Customer 0706,2010-12-13,Unspecified,completed,40.80,0.00,United Kingdom
+98,Customer 0341,Customer 0341,2010-12-13,Unspecified,completed,302.10,0.00,United Kingdom
+99,Customer 0872,Customer 0872,2010-12-13,Unspecified,completed,476.76,0.00,United Kingdom
+100,Customer 0974,Customer 0974,2010-12-13,Unspecified,completed,243.00,0.00,United Kingdom
+101,Customer 0994,Customer 0994,2010-12-13,Unspecified,completed,346.14,0.00,United Kingdom
+102,Customer 1135,Customer 1135,2010-12-13,Unspecified,completed,760.32,0.00,United Kingdom
+103,Customer 1142,Customer 1142,2010-12-13,Unspecified,completed,125.20,0.00,United Kingdom
+104,Customer 0688,Customer 0688,2010-12-13,Unspecified,cancelled,10.20,0.00,United Kingdom
+105,Customer 0605,Customer 0605,2010-12-13,Unspecified,cancelled,16.15,0.00,United Kingdom
+106,Customer 0524,Customer 0524,2010-12-14,Unspecified,completed,17.40,0.00,United Kingdom
+107,Customer 0834,Customer 0834,2010-12-14,Unspecified,completed,92.82,0.00,United Kingdom
+108,Customer 0828,Customer 0828,2010-12-14,Unspecified,completed,488.09,0.00,United Kingdom
+109,Customer 0170,Customer 0170,2010-12-14,Unspecified,completed,304.90,0.00,United Kingdom
+110,Customer 0215,Customer 0215,2010-12-14,Unspecified,cancelled,13.20,0.00,United Kingdom
+111,Customer 0827,Customer 0827,2010-12-14,Unspecified,cancelled,25.50,0.00,United Kingdom
+112,Customer 1041,Customer 1041,2010-12-14,Unspecified,cancelled,15.00,0.00,United Kingdom
+113,Customer 0524,Customer 0524,2010-12-14,Unspecified,cancelled,1.25,0.00,United Kingdom
+114,Customer 0827,Customer 0827,2010-12-14,Unspecified,cancelled,2.95,0.00,United Kingdom
+115,Customer 0778,Customer 0778,2010-12-14,Unspecified,cancelled,92.65,0.00,United Kingdom
+116,Customer 0902,Customer 0902,2010-12-15,Unspecified,completed,123.10,0.00,United Kingdom
+117,Customer 1028,Customer 1028,2010-12-15,Unspecified,completed,684.26,0.00,United Kingdom
+118,Customer 0854,Customer 0854,2010-12-15,Unspecified,completed,20.40,0.00,United Kingdom
+119,Customer 0540,Customer 0540,2010-12-15,Unspecified,completed,247.91,0.00,United Kingdom
+120,Customer 1117,Customer 1117,2010-12-15,Unspecified,completed,1305.60,0.00,United Kingdom
+121,Customer 0560,Customer 0560,2010-12-15,Unspecified,cancelled,63.34,0.00,United Kingdom
+122,Customer 1128,Customer 1128,2010-12-15,Unspecified,cancelled,15.40,0.00,United Kingdom
+123,Customer 0135,Customer 0135,2010-12-15,Unspecified,cancelled,29.85,0.00,United Kingdom
+124,Customer 0225,Customer 0225,2010-12-16,Unspecified,completed,379.68,0.00,United Kingdom
+125,Customer 0289,Customer 0289,2010-12-16,Unspecified,completed,163.80,0.00,United Kingdom
+126,Customer 0643,Customer 0643,2010-12-16,Unspecified,completed,270.19,0.00,United Kingdom
+127,Customer 0099,Customer 0099,2010-12-16,Unspecified,completed,16.15,0.00,United Kingdom
+128,Customer 0955,Customer 0955,2010-12-16,Unspecified,completed,131.30,0.00,United Kingdom
+129,Customer 0247,Customer 0247,2010-12-16,Unspecified,completed,253.50,0.00,United Kingdom
+130,Customer 0416,Customer 0416,2010-12-16,Unspecified,completed,76.55,0.00,United Kingdom
+131,Customer 0354,Customer 0354,2010-12-16,Unspecified,completed,250.65,0.00,United Kingdom
+132,Customer 1190,Customer 1190,2010-12-16,Unspecified,completed,501.69,0.00,United Kingdom
+133,Customer 0901,Customer 0901,2010-12-16,Unspecified,completed,75.78,0.00,United Kingdom
+134,Customer 0001,Customer 0001,2010-12-16,Unspecified,completed,892.80,0.00,Finland
+135,Customer 0502,Customer 0502,2010-12-17,Unspecified,completed,347.01,0.00,United Kingdom
+136,Customer 0090,Customer 0090,2010-12-17,Unspecified,completed,792.99,0.00,Germany
+137,Customer 0690,Customer 0690,2010-12-17,Unspecified,completed,148.95,0.00,United Kingdom
+138,Customer 0845,Customer 0845,2010-12-17,Unspecified,cancelled,295.00,0.00,United Kingdom
+139,Customer 0525,Customer 0525,2010-12-19,Unspecified,completed,411.10,0.00,EIRE
+140,Customer 0008,Customer 0008,2010-12-20,Unspecified,completed,1001.52,0.00,Switzerland
+141,Customer 0868,Customer 0868,2010-12-20,Unspecified,completed,311.70,0.00,United Kingdom
+142,Customer 1163,Customer 1163,2010-12-20,Unspecified,completed,182.52,0.00,United Kingdom
+143,Customer 0983,Customer 0983,2010-12-20,Unspecified,completed,144.50,0.00,United Kingdom
+144,Customer 0257,Customer 0257,2010-12-20,Unspecified,completed,658.38,0.00,United Kingdom
+145,Customer 0605,Customer 0605,2010-12-20,Unspecified,cancelled,20.27,0.00,United Kingdom
+146,Customer 0167,Customer 0167,2010-12-20,Unspecified,cancelled,34.80,0.00,United Kingdom
+147,Customer 1140,Customer 1140,2010-12-21,Unspecified,completed,396.85,0.00,United Kingdom
+148,Customer 0997,Customer 0997,2010-12-21,Unspecified,completed,324.00,0.00,United Kingdom
+149,Customer 0496,Customer 0496,2010-12-21,Unspecified,completed,434.00,0.00,United Kingdom
+150,Customer 0158,Customer 0158,2010-12-21,Unspecified,completed,382.50,0.00,United Kingdom
+151,Customer 0942,Customer 0942,2010-12-21,Unspecified,completed,29.70,0.00,United Kingdom
+152,Customer 0037,Customer 0037,2010-12-21,Unspecified,completed,383.70,0.00,Italy
+153,Customer 1140,Customer 1140,2010-12-21,Unspecified,completed,45.35,0.00,United Kingdom
+154,Customer 0469,Customer 0469,2010-12-21,Unspecified,cancelled,25.20,0.00,United Kingdom
+155,Customer 0056,Customer 0056,2010-12-23,Unspecified,completed,1262.85,0.00,Germany
+156,Customer 0199,Customer 0199,2011-01-04,Unspecified,completed,476.48,0.00,United Kingdom
+157,Customer 1072,Customer 1072,2011-01-05,Unspecified,completed,969.36,0.00,United Kingdom
+158,Customer 0378,Customer 0378,2011-01-05,Unspecified,completed,364.80,0.00,United Kingdom
+159,Customer 0127,Customer 0127,2011-01-05,Unspecified,completed,481.70,0.00,United Kingdom
+160,Customer 0544,Customer 0544,2011-01-05,Unspecified,completed,583.45,0.00,United Kingdom
+161,Customer 0027,Customer 0027,2011-01-05,Unspecified,cancelled,92.50,0.00,Germany
+162,Customer 0165,Customer 0165,2011-01-06,Unspecified,completed,3527.64,0.00,United Kingdom
+163,Customer 0813,Customer 0813,2011-01-06,Unspecified,completed,406.77,0.00,United Kingdom
+164,Customer 0550,Customer 0550,2011-01-06,Unspecified,cancelled,21.60,0.00,United Kingdom
+165,Customer 0139,Customer 0139,2011-01-06,Unspecified,cancelled,6.65,0.00,United Kingdom
+166,Customer 0017,Customer 0017,2011-01-06,Unspecified,cancelled,31.95,0.00,Belgium
+167,Customer 0768,Customer 0768,2011-01-07,Unspecified,completed,368.52,0.00,United Kingdom
+168,Customer 1185,Customer 1185,2011-01-07,Unspecified,completed,300.54,0.00,United Kingdom
+169,Customer 0273,Customer 0273,2011-01-07,Unspecified,cancelled,1520.11,0.00,United Kingdom
+170,Customer 0959,Customer 0959,2011-01-09,Unspecified,completed,313.15,0.00,United Kingdom
+171,Customer 0420,Customer 0420,2011-01-09,Unspecified,completed,380.68,0.00,United Kingdom
+172,Customer 0041,Customer 0041,2011-01-10,Unspecified,completed,337.39,0.00,Germany
+173,Customer 0550,Customer 0550,2011-01-10,Unspecified,completed,969.87,0.00,United Kingdom
+174,Customer 1091,Customer 1091,2011-01-11,Unspecified,completed,302.57,0.00,United Kingdom
+175,Customer 0071,Customer 0071,2011-01-11,Unspecified,completed,871.20,0.00,France
+176,Customer 0672,Customer 0672,2011-01-11,Unspecified,completed,7837.50,0.00,United Kingdom
+177,Customer 0634,Customer 0634,2011-01-11,Unspecified,cancelled,2.95,0.00,United Kingdom
+178,Customer 1166,Customer 1166,2011-01-12,Unspecified,completed,214.18,0.00,United Kingdom
+179,Customer 0837,Customer 0837,2011-01-12,Unspecified,completed,0.85,0.00,United Kingdom
+180,Customer 0490,Customer 0490,2011-01-12,Unspecified,completed,137.95,0.00,United Kingdom
+181,Customer 0605,Customer 0605,2011-01-12,Unspecified,completed,342.46,0.00,United Kingdom
+182,Customer 0574,Customer 0574,2011-01-12,Unspecified,completed,1289.50,0.00,United Kingdom
+183,Customer 1011,Customer 1011,2011-01-13,Unspecified,completed,130.85,0.00,United Kingdom
+184,Customer 0695,Customer 0695,2011-01-13,Unspecified,completed,301.11,0.00,United Kingdom
+185,Customer 1112,Customer 1112,2011-01-13,Unspecified,completed,72.26,0.00,United Kingdom
+186,Customer 0360,Customer 0360,2011-01-13,Unspecified,completed,195.13,0.00,United Kingdom
+187,Customer 0710,Customer 0710,2011-01-13,Unspecified,completed,342.61,0.00,United Kingdom
+188,Customer 0890,Customer 0890,2011-01-13,Unspecified,completed,174.15,0.00,United Kingdom
+189,Customer 0238,Customer 0238,2011-01-13,Unspecified,cancelled,5.10,0.00,United Kingdom
+190,Customer 0074,Customer 0074,2011-01-14,Unspecified,completed,225.90,0.00,France
+191,Customer 1140,Customer 1140,2011-01-14,Unspecified,completed,3.35,0.00,United Kingdom
+192,Customer 0861,Customer 0861,2011-01-14,Unspecified,cancelled,5.90,0.00,United Kingdom
+193,Customer 0549,Customer 0549,2011-01-16,Unspecified,completed,258.25,0.00,United Kingdom
+194,Customer 0267,Customer 0267,2011-01-16,Unspecified,completed,362.00,0.00,United Kingdom
+195,Customer 0375,Customer 0375,2011-01-17,Unspecified,completed,121.20,0.00,United Kingdom
+196,Customer 0600,Customer 0600,2011-01-17,Unspecified,completed,1199.33,0.00,United Kingdom
+197,Customer 0292,Customer 0292,2011-01-17,Unspecified,completed,304.02,0.00,United Kingdom
+198,Customer 0476,Customer 0476,2011-01-17,Unspecified,completed,416.08,0.00,United Kingdom
+199,Customer 0462,Customer 0462,2011-01-17,Unspecified,cancelled,2.95,0.00,United Kingdom
+200,Customer 0318,Customer 0318,2011-01-18,Unspecified,completed,155.93,0.00,United Kingdom
+201,Customer 0599,Customer 0599,2011-01-18,Unspecified,completed,315.00,0.00,United Kingdom
+202,Customer 0550,Customer 0550,2011-01-18,Unspecified,completed,780.50,0.00,United Kingdom
+203,Customer 0023,Customer 0023,2011-01-19,Unspecified,completed,2919.51,0.00,Switzerland
+204,Customer 0920,Customer 0920,2011-01-19,Unspecified,completed,192.26,0.00,United Kingdom
+205,Customer 0526,Customer 0526,2011-01-19,Unspecified,completed,295.05,0.00,United Kingdom
+206,Customer 0984,Customer 0984,2011-01-19,Unspecified,completed,166.68,0.00,United Kingdom
+207,Customer 0731,Customer 0731,2011-01-20,Unspecified,completed,528.48,0.00,United Kingdom
+208,Customer 0623,Customer 0623,2011-01-20,Unspecified,completed,55.50,0.00,United Kingdom
+209,Customer 0352,Customer 0352,2011-01-20,Unspecified,completed,1652.27,0.00,United Kingdom
+210,Customer 0921,Customer 0921,2011-01-20,Unspecified,completed,377.30,0.00,United Kingdom
+211,Customer 0605,Customer 0605,2011-01-21,Unspecified,completed,387.87,0.00,United Kingdom
+212,Customer 0406,Customer 0406,2011-01-21,Unspecified,cancelled,134.68,0.00,United Kingdom
+213,Customer 0595,Customer 0595,2011-01-21,Unspecified,cancelled,38.50,0.00,United Kingdom
+214,Customer 1190,Customer 1190,2011-01-21,Unspecified,cancelled,4.95,0.00,United Kingdom
+215,Customer 1111,Customer 1111,2011-01-23,Unspecified,completed,105.34,0.00,United Kingdom
+216,Customer 0505,Customer 0505,2011-01-24,Unspecified,completed,293.74,0.00,United Kingdom
+217,Customer 0411,Customer 0411,2011-01-25,Unspecified,completed,224.48,0.00,United Kingdom
+218,Customer 0084,Customer 0084,2011-01-25,Unspecified,completed,36.00,0.00,France
+219,Customer 1203,Customer 1203,2011-01-25,Unspecified,cancelled,12.75,0.00,United Kingdom
+220,Customer 0079,Customer 0079,2011-01-25,Unspecified,cancelled,12.75,0.00,France
+221,Customer 0142,Customer 0142,2011-01-26,Unspecified,completed,174.60,0.00,United Kingdom
+222,Customer 0538,Customer 0538,2011-01-26,Unspecified,completed,379.28,0.00,United Kingdom
+223,Customer 0463,Customer 0463,2011-01-26,Unspecified,completed,237.60,0.00,United Kingdom
+224,Customer 1018,Customer 1018,2011-01-26,Unspecified,completed,227.40,0.00,United Kingdom
+225,Customer 1111,Customer 1111,2011-01-26,Unspecified,completed,181.65,0.00,United Kingdom
+226,Customer 0588,Customer 0588,2011-01-26,Unspecified,completed,318.23,0.00,United Kingdom
+227,Customer 0349,Customer 0349,2011-01-26,Unspecified,cancelled,12.02,0.00,United Kingdom
+228,Customer 0462,Customer 0462,2011-01-26,Unspecified,cancelled,4.15,0.00,United Kingdom
+229,Customer 0171,Customer 0171,2011-01-26,Unspecified,cancelled,55.60,0.00,United Kingdom
+230,Customer 0857,Customer 0857,2011-01-26,Unspecified,cancelled,8.50,0.00,United Kingdom
+231,Customer 0612,Customer 0612,2011-01-27,Unspecified,completed,490.88,0.00,United Kingdom
+232,Customer 0045,Customer 0045,2011-01-27,Unspecified,completed,1715.85,0.00,Spain
+233,Customer 0633,Customer 0633,2011-01-27,Unspecified,completed,328.74,0.00,United Kingdom
+234,Customer 0448,Customer 0448,2011-01-27,Unspecified,completed,316.21,0.00,United Kingdom
+235,Customer 0647,Customer 0647,2011-01-27,Unspecified,cancelled,2.95,0.00,United Kingdom
+236,Customer 0795,Customer 0795,2011-01-28,Unspecified,completed,622.62,0.00,United Kingdom
+237,Customer 1001,Customer 1001,2011-01-28,Unspecified,completed,243.36,0.00,United Kingdom
+238,Customer 1100,Customer 1100,2011-01-30,Unspecified,completed,225.10,0.00,United Kingdom
+239,Customer 0185,Customer 0185,2011-01-30,Unspecified,completed,112.75,0.00,United Kingdom
+240,Customer 0030,Customer 0030,2011-01-31,Unspecified,completed,549.58,0.00,Germany
+241,Customer 0671,Customer 0671,2011-01-31,Unspecified,completed,305.07,0.00,United Kingdom
+242,Customer 0809,Customer 0809,2011-01-31,Unspecified,completed,263.24,0.00,United Kingdom
+243,Customer 1058,Customer 1058,2011-01-31,Unspecified,completed,218.52,0.00,United Kingdom
+244,Customer 0079,Customer 0079,2011-01-31,Unspecified,completed,417.54,0.00,France
+245,Customer 0768,Customer 0768,2011-01-31,Unspecified,completed,14.75,0.00,United Kingdom
+246,Customer 0693,Customer 0693,2011-01-31,Unspecified,cancelled,33.60,0.00,United Kingdom
+247,Customer 0376,Customer 0376,2011-01-31,Unspecified,cancelled,12.75,0.00,United Kingdom
+248,Customer 0841,Customer 0841,2011-02-01,Unspecified,completed,450.06,0.00,United Kingdom
+249,Customer 0547,Customer 0547,2011-02-01,Unspecified,completed,439.30,0.00,United Kingdom
+250,Customer 0881,Customer 0881,2011-02-01,Unspecified,completed,239.30,0.00,United Kingdom
+251,Customer 0703,Customer 0703,2011-02-01,Unspecified,cancelled,13.90,0.00,United Kingdom
+252,Customer 0715,Customer 0715,2011-02-01,Unspecified,cancelled,4.00,0.00,United Kingdom
+253,Customer 0167,Customer 0167,2011-02-02,Unspecified,completed,1341.96,0.00,United Kingdom
+254,Customer 0426,Customer 0426,2011-02-02,Unspecified,completed,1063.00,0.00,United Kingdom
+255,Customer 1140,Customer 1140,2011-02-02,Unspecified,completed,7.20,0.00,United Kingdom
+256,Customer 0027,Customer 0027,2011-02-03,Unspecified,completed,947.40,0.00,Germany
+257,Customer 0900,Customer 0900,2011-02-03,Unspecified,completed,170.70,0.00,United Kingdom
+258,Customer 0300,Customer 0300,2011-02-03,Unspecified,completed,307.00,0.00,United Kingdom
+259,Customer 0832,Customer 0832,2011-02-04,Unspecified,completed,303.58,0.00,United Kingdom
+260,Customer 0181,Customer 0181,2011-02-04,Unspecified,completed,217.93,0.00,United Kingdom
+261,Customer 0731,Customer 0731,2011-02-04,Unspecified,completed,791.52,0.00,United Kingdom
+262,Customer 0994,Customer 0994,2011-02-04,Unspecified,completed,123.21,0.00,United Kingdom
+263,Customer 1113,Customer 1113,2011-02-07,Unspecified,completed,127.35,0.00,United Kingdom
+264,Customer 0732,Customer 0732,2011-02-07,Unspecified,completed,208.76,0.00,United Kingdom
+265,Customer 1164,Customer 1164,2011-02-07,Unspecified,completed,6155.72,0.00,United Kingdom
+266,Customer 0247,Customer 0247,2011-02-08,Unspecified,completed,15.90,0.00,United Kingdom
+267,Customer 1117,Customer 1117,2011-02-08,Unspecified,completed,326.40,0.00,United Kingdom
+268,Customer 0073,Customer 0073,2011-02-08,Unspecified,cancelled,32.70,0.00,Germany
+269,Customer 0311,Customer 0311,2011-02-08,Unspecified,cancelled,7.90,0.00,United Kingdom
+270,Customer 0839,Customer 0839,2011-02-10,Unspecified,completed,264.03,0.00,United Kingdom
+271,Customer 0814,Customer 0814,2011-02-10,Unspecified,completed,302.70,0.00,United Kingdom
+272,Customer 0054,Customer 0054,2011-02-10,Unspecified,completed,321.56,0.00,France
+273,Customer 0808,Customer 0808,2011-02-10,Unspecified,cancelled,16.45,0.00,United Kingdom
+274,Customer 0567,Customer 0567,2011-02-11,Unspecified,completed,333.20,0.00,United Kingdom
+275,Customer 1170,Customer 1170,2011-02-11,Unspecified,completed,133.00,0.00,United Kingdom
+276,Customer 0768,Customer 0768,2011-02-11,Unspecified,completed,514.56,0.00,United Kingdom
+277,Customer 0605,Customer 0605,2011-02-11,Unspecified,completed,350.82,0.00,United Kingdom
+278,Customer 0431,Customer 0431,2011-02-11,Unspecified,cancelled,54.75,0.00,United Kingdom
+279,Customer 0036,Customer 0036,2011-02-11,Unspecified,cancelled,4.50,0.00,Italy
+280,Customer 0167,Customer 0167,2011-02-11,Unspecified,cancelled,54.60,0.00,United Kingdom
+281,Customer 0947,Customer 0947,2011-02-11,Unspecified,cancelled,45.20,0.00,United Kingdom
+282,Customer 0291,Customer 0291,2011-02-11,Unspecified,cancelled,7.50,0.00,United Kingdom
+283,Customer 1029,Customer 1029,2011-02-11,Unspecified,cancelled,1132.08,0.00,United Kingdom
+284,Customer 0957,Customer 0957,2011-02-11,Unspecified,cancelled,8.80,0.00,United Kingdom
+285,Customer 1033,Customer 1033,2011-02-13,Unspecified,completed,252.51,0.00,United Kingdom
+286,Customer 0738,Customer 0738,2011-02-13,Unspecified,completed,436.18,0.00,United Kingdom
+287,Customer 0741,Customer 0741,2011-02-14,Unspecified,completed,421.80,0.00,United Kingdom
+288,Customer 1005,Customer 1005,2011-02-14,Unspecified,completed,105.57,0.00,United Kingdom
+289,Customer 0470,Customer 0470,2011-02-14,Unspecified,completed,187.50,0.00,United Kingdom
+290,Customer 0959,Customer 0959,2011-02-14,Unspecified,cancelled,208.16,0.00,United Kingdom
+291,Customer 0131,Customer 0131,2011-02-15,Unspecified,completed,1696.40,0.00,United Kingdom
+292,Customer 0317,Customer 0317,2011-02-15,Unspecified,completed,821.10,0.00,United Kingdom
+293,Customer 0605,Customer 0605,2011-02-15,Unspecified,completed,784.74,0.00,United Kingdom
+294,Customer 0510,Customer 0510,2011-02-15,Unspecified,completed,241.34,0.00,United Kingdom
+295,Customer 0830,Customer 0830,2011-02-16,Unspecified,completed,363.70,0.00,United Kingdom
+296,Customer 0479,Customer 0479,2011-02-16,Unspecified,completed,255.66,0.00,United Kingdom
+297,Customer 0547,Customer 0547,2011-02-16,Unspecified,completed,375.78,0.00,United Kingdom
+298,Customer 0095,Customer 0095,2011-02-16,Unspecified,completed,919.66,0.00,France
+299,Customer 0148,Customer 0148,2011-02-16,Unspecified,completed,1853.52,0.00,United Kingdom
+300,Customer 0907,Customer 0907,2011-02-17,Unspecified,completed,597.58,0.00,United Kingdom
+301,Customer 0497,Customer 0497,2011-02-17,Unspecified,completed,228.27,0.00,United Kingdom
+302,Customer 0649,Customer 0649,2011-02-17,Unspecified,completed,570.88,0.00,United Kingdom
+303,Customer 0049,Customer 0049,2011-02-18,Unspecified,completed,6.30,0.00,France
+304,Customer 0026,Customer 0026,2011-02-18,Unspecified,cancelled,20.80,0.00,Spain
+305,Customer 0009,Customer 0009,2011-02-18,Unspecified,cancelled,14.85,0.00,Belgium
+306,Customer 1179,Customer 1179,2011-02-18,Unspecified,cancelled,11.25,0.00,United Kingdom
+307,Customer 0823,Customer 0823,2011-02-20,Unspecified,completed,111.67,0.00,United Kingdom
+308,Customer 0745,Customer 0745,2011-02-20,Unspecified,completed,138.83,0.00,United Kingdom
+309,Customer 0480,Customer 0480,2011-02-20,Unspecified,cancelled,4.05,0.00,United Kingdom
+310,Customer 1009,Customer 1009,2011-02-21,Unspecified,completed,45.00,0.00,United Kingdom
+311,Customer 1152,Customer 1152,2011-02-21,Unspecified,completed,306.00,0.00,United Kingdom
+312,Customer 0483,Customer 0483,2011-02-22,Unspecified,completed,325.42,0.00,United Kingdom
+313,Customer 1105,Customer 1105,2011-02-22,Unspecified,completed,139.80,0.00,United Kingdom
+314,Customer 0909,Customer 0909,2011-02-22,Unspecified,completed,1240.40,0.00,United Kingdom
+315,Customer 1167,Customer 1167,2011-02-22,Unspecified,completed,220.10,0.00,United Kingdom
+316,Customer 0727,Customer 0727,2011-02-22,Unspecified,completed,116.09,0.00,United Kingdom
+317,Customer 1184,Customer 1184,2011-02-22,Unspecified,completed,450.78,0.00,United Kingdom
+318,Customer 0207,Customer 0207,2011-02-22,Unspecified,completed,666.89,0.00,United Kingdom
+319,Customer 1174,Customer 1174,2011-02-23,Unspecified,completed,312.55,0.00,United Kingdom
+320,Customer 0309,Customer 0309,2011-02-23,Unspecified,completed,123.30,0.00,United Kingdom
+321,Customer 0306,Customer 0306,2011-02-23,Unspecified,completed,385.46,0.00,United Kingdom
+322,Customer 0666,Customer 0666,2011-02-23,Unspecified,completed,299.95,0.00,United Kingdom
+323,Customer 0722,Customer 0722,2011-02-23,Unspecified,completed,104.95,0.00,United Kingdom
+324,Customer 0973,Customer 0973,2011-02-23,Unspecified,completed,224.91,0.00,United Kingdom
+325,Customer 0343,Customer 0343,2011-02-24,Unspecified,completed,900.02,0.00,United Kingdom
+326,Customer 0391,Customer 0391,2011-02-24,Unspecified,completed,339.40,0.00,United Kingdom
+327,Customer 1010,Customer 1010,2011-02-24,Unspecified,completed,504.56,0.00,United Kingdom
+328,Customer 0518,Customer 0518,2011-02-24,Unspecified,completed,129.20,0.00,United Kingdom
+329,Customer 0155,Customer 0155,2011-02-24,Unspecified,completed,311.25,0.00,United Kingdom
+330,Customer 0963,Customer 0963,2011-02-24,Unspecified,completed,116.20,0.00,United Kingdom
+331,Customer 1153,Customer 1153,2011-02-24,Unspecified,completed,363.65,0.00,United Kingdom
+332,Customer 0637,Customer 0637,2011-02-24,Unspecified,completed,127.86,0.00,United Kingdom
+333,Customer 0165,Customer 0165,2011-02-24,Unspecified,completed,836.24,0.00,United Kingdom
+334,Customer 0237,Customer 0237,2011-02-24,Unspecified,completed,105.20,0.00,United Kingdom
+335,Customer 0968,Customer 0968,2011-02-24,Unspecified,cancelled,16.50,0.00,United Kingdom
+336,Customer 0698,Customer 0698,2011-02-25,Unspecified,completed,929.22,0.00,United Kingdom
+337,Customer 0329,Customer 0329,2011-02-25,Unspecified,completed,264.70,0.00,United Kingdom
+338,Customer 0448,Customer 0448,2011-02-25,Unspecified,completed,69.00,0.00,United Kingdom
+339,Customer 0549,Customer 0549,2011-02-27,Unspecified,completed,109.85,0.00,United Kingdom
+340,Customer 0266,Customer 0266,2011-02-27,Unspecified,completed,299.14,0.00,United Kingdom
+341,Customer 0268,Customer 0268,2011-02-27,Unspecified,completed,154.50,0.00,United Kingdom
+342,Customer 0149,Customer 0149,2011-02-28,Unspecified,completed,301.91,0.00,United Kingdom
+343,Customer 0389,Customer 0389,2011-02-28,Unspecified,completed,736.70,0.00,United Kingdom
+344,Customer 0444,Customer 0444,2011-02-28,Unspecified,completed,122.00,0.00,United Kingdom
+345,Customer 0243,Customer 0243,2011-02-28,Unspecified,completed,209.32,0.00,United Kingdom
+346,Customer 0099,Customer 0099,2011-02-28,Unspecified,completed,13.05,0.00,United Kingdom
+347,Customer 0351,Customer 0351,2011-02-28,Unspecified,completed,598.96,0.00,United Kingdom
+348,Customer 0661,Customer 0661,2011-02-28,Unspecified,completed,242.95,0.00,United Kingdom
+349,Customer 0464,Customer 0464,2011-03-01,Unspecified,completed,235.35,0.00,United Kingdom
+350,Customer 0132,Customer 0132,2011-03-01,Unspecified,completed,110.75,0.00,United Kingdom
+351,Customer 0720,Customer 0720,2011-03-01,Unspecified,completed,117.00,0.00,United Kingdom
+352,Customer 0555,Customer 0555,2011-03-01,Unspecified,completed,323.16,0.00,United Kingdom
+353,Customer 0264,Customer 0264,2011-03-01,Unspecified,completed,580.57,0.00,United Kingdom
+354,Customer 0186,Customer 0186,2011-03-01,Unspecified,completed,417.20,0.00,United Kingdom
+355,Customer 1140,Customer 1140,2011-03-01,Unspecified,completed,2.50,0.00,United Kingdom
+356,Customer 0114,Customer 0114,2011-03-02,Unspecified,completed,312.38,0.00,United Kingdom
+357,Customer 0462,Customer 0462,2011-03-02,Unspecified,completed,122.07,0.00,United Kingdom
+358,Customer 0527,Customer 0527,2011-03-02,Unspecified,completed,828.84,0.00,Channel Islands
+359,Customer 0550,Customer 0550,2011-03-02,Unspecified,completed,255.00,0.00,United Kingdom
+360,Customer 0143,Customer 0143,2011-03-02,Unspecified,completed,838.80,0.00,United Kingdom
+361,Customer 1097,Customer 1097,2011-03-02,Unspecified,completed,603.17,0.00,United Kingdom
+362,Customer 0100,Customer 0100,2011-03-02,Unspecified,completed,15.30,0.00,Japan
+363,Customer 0168,Customer 0168,2011-03-02,Unspecified,cancelled,10.95,0.00,United Kingdom
+364,Customer 1047,Customer 1047,2011-03-03,Unspecified,completed,535.38,0.00,United Kingdom
+365,Customer 0669,Customer 0669,2011-03-03,Unspecified,completed,183.65,0.00,United Kingdom
+366,Customer 0041,Customer 0041,2011-03-03,Unspecified,completed,475.44,0.00,Germany
+367,Customer 1067,Customer 1067,2011-03-03,Unspecified,completed,222.30,0.00,United Kingdom
+368,Customer 0540,Customer 0540,2011-03-03,Unspecified,completed,288.47,0.00,United Kingdom
+369,Customer 0153,Customer 0153,2011-03-03,Unspecified,completed,515.38,0.00,United Kingdom
+370,Customer 0396,Customer 0396,2011-03-03,Unspecified,cancelled,76.30,0.00,United Kingdom
+371,Customer 0275,Customer 0275,2011-03-04,Unspecified,completed,3547.34,0.00,United Kingdom
+372,Customer 0254,Customer 0254,2011-03-04,Unspecified,completed,240.68,0.00,United Kingdom
+373,Customer 0752,Customer 0752,2011-03-07,Unspecified,completed,159.30,0.00,United Kingdom
+374,Customer 0798,Customer 0798,2011-03-07,Unspecified,completed,102.00,0.00,United Kingdom
+375,Customer 0776,Customer 0776,2011-03-07,Unspecified,completed,89.70,0.00,United Kingdom
+376,Customer 0673,Customer 0673,2011-03-07,Unspecified,completed,381.75,0.00,United Kingdom
+377,Customer 0906,Customer 0906,2011-03-07,Unspecified,cancelled,5.95,0.00,United Kingdom
+378,Customer 0102,Customer 0102,2011-03-07,Unspecified,cancelled,17.55,0.00,Japan
+379,Customer 0451,Customer 0451,2011-03-08,Unspecified,completed,301.40,0.00,United Kingdom
+380,Customer 0067,Customer 0067,2011-03-08,Unspecified,completed,305.10,0.00,Germany
+381,Customer 0471,Customer 0471,2011-03-09,Unspecified,completed,240.10,0.00,United Kingdom
+382,Customer 0775,Customer 0775,2011-03-09,Unspecified,completed,148.63,0.00,United Kingdom
+383,Customer 0142,Customer 0142,2011-03-09,Unspecified,completed,221.40,0.00,United Kingdom
+384,Customer 0832,Customer 0832,2011-03-09,Unspecified,completed,660.34,0.00,United Kingdom
+385,Customer 0645,Customer 0645,2011-03-09,Unspecified,completed,91.54,0.00,United Kingdom
+386,Customer 0537,Customer 0537,2011-03-10,Unspecified,completed,115.57,0.00,United Kingdom
+387,Customer 0414,Customer 0414,2011-03-10,Unspecified,completed,282.93,0.00,United Kingdom
+388,Customer 0671,Customer 0671,2011-03-10,Unspecified,cancelled,7.50,0.00,United Kingdom
+389,Customer 0099,Customer 0099,2011-03-11,Unspecified,completed,19.74,0.00,United Kingdom
+390,Customer 0887,Customer 0887,2011-03-11,Unspecified,completed,572.80,0.00,United Kingdom
+391,Customer 1102,Customer 1102,2011-03-11,Unspecified,completed,103.65,0.00,United Kingdom
+392,Customer 0971,Customer 0971,2011-03-11,Unspecified,completed,627.13,0.00,United Kingdom
+393,Customer 1143,Customer 1143,2011-03-13,Unspecified,completed,488.06,0.00,United Kingdom
+394,Customer 0935,Customer 0935,2011-03-14,Unspecified,completed,414.30,0.00,United Kingdom
+395,Customer 0376,Customer 0376,2011-03-14,Unspecified,completed,227.00,0.00,United Kingdom
+396,Customer 0564,Customer 0564,2011-03-14,Unspecified,completed,3840.88,0.00,United Kingdom
+397,Customer 0080,Customer 0080,2011-03-14,Unspecified,completed,479.40,0.00,France
+398,Customer 1105,Customer 1105,2011-03-14,Unspecified,completed,110.84,0.00,United Kingdom
+399,Customer 0632,Customer 0632,2011-03-14,Unspecified,cancelled,30.90,0.00,United Kingdom
+400,Customer 0328,Customer 0328,2011-03-15,Unspecified,completed,309.34,0.00,United Kingdom
+401,Customer 0354,Customer 0354,2011-03-15,Unspecified,completed,238.20,0.00,United Kingdom
+402,Customer 0712,Customer 0712,2011-03-15,Unspecified,completed,339.34,0.00,United Kingdom
+403,Customer 0495,Customer 0495,2011-03-15,Unspecified,completed,236.10,0.00,United Kingdom
+404,Customer 0449,Customer 0449,2011-03-16,Unspecified,completed,328.60,0.00,United Kingdom
+405,Customer 0002,Customer 0002,2011-03-17,Unspecified,completed,120.33,0.00,Norway
+406,Customer 0401,Customer 0401,2011-03-17,Unspecified,completed,946.20,0.00,United Kingdom
+407,Customer 0213,Customer 0213,2011-03-17,Unspecified,cancelled,23.40,0.00,United Kingdom
+408,Customer 0868,Customer 0868,2011-03-18,Unspecified,completed,152.64,0.00,United Kingdom
+409,Customer 0099,Customer 0099,2011-03-18,Unspecified,cancelled,167.43,0.00,United Kingdom
+410,Customer 1193,Customer 1193,2011-03-20,Unspecified,completed,361.40,0.00,United Kingdom
+411,Customer 0713,Customer 0713,2011-03-20,Unspecified,completed,62.70,0.00,United Kingdom
+412,Customer 1115,Customer 1115,2011-03-20,Unspecified,completed,585.12,0.00,United Kingdom
+413,Customer 0879,Customer 0879,2011-03-20,Unspecified,completed,224.49,0.00,United Kingdom
+414,Customer 0094,Customer 0094,2011-03-20,Unspecified,completed,316.02,0.00,France
+415,Customer 0999,Customer 0999,2011-03-21,Unspecified,completed,174.16,0.00,United Kingdom
+416,Customer 0483,Customer 0483,2011-03-21,Unspecified,completed,164.34,0.00,United Kingdom
+417,Customer 0602,Customer 0602,2011-03-21,Unspecified,completed,600.00,0.00,United Kingdom
+418,Customer 0226,Customer 0226,2011-03-21,Unspecified,completed,154.40,0.00,United Kingdom
+419,Customer 0599,Customer 0599,2011-03-21,Unspecified,cancelled,17.90,0.00,United Kingdom
+420,Customer 0065,Customer 0065,2011-03-22,Unspecified,completed,803.66,0.00,Germany
+421,Customer 0045,Customer 0045,2011-03-22,Unspecified,completed,1085.99,0.00,Spain
+422,Customer 0241,Customer 0241,2011-03-24,Unspecified,completed,713.95,0.00,United Kingdom
+423,Customer 0871,Customer 0871,2011-03-24,Unspecified,completed,483.30,0.00,United Kingdom
+424,Customer 0353,Customer 0353,2011-03-24,Unspecified,completed,131.41,0.00,United Kingdom
+425,Customer 0633,Customer 0633,2011-03-24,Unspecified,completed,310.40,0.00,United Kingdom
+426,Customer 1095,Customer 1095,2011-03-24,Unspecified,completed,166.75,0.00,United Kingdom
+427,Customer 0351,Customer 0351,2011-03-24,Unspecified,completed,229.49,0.00,United Kingdom
+428,Customer 0517,Customer 0517,2011-03-24,Unspecified,cancelled,3.90,0.00,United Kingdom
+429,Customer 0039,Customer 0039,2011-03-25,Unspecified,completed,246.54,0.00,Germany
+430,Customer 0905,Customer 0905,2011-03-25,Unspecified,completed,344.41,0.00,United Kingdom
+431,Customer 0505,Customer 0505,2011-03-25,Unspecified,completed,349.51,0.00,United Kingdom
+432,Customer 0499,Customer 0499,2011-03-25,Unspecified,completed,654.75,0.00,United Kingdom
+433,Customer 0357,Customer 0357,2011-03-25,Unspecified,completed,554.18,0.00,United Kingdom
+434,Customer 0214,Customer 0214,2011-03-25,Unspecified,completed,474.05,0.00,United Kingdom
+435,Customer 1137,Customer 1137,2011-03-25,Unspecified,completed,17.55,0.00,United Kingdom
+436,Customer 0283,Customer 0283,2011-03-25,Unspecified,completed,141.72,0.00,United Kingdom
+437,Customer 1135,Customer 1135,2011-03-27,Unspecified,completed,633.60,0.00,United Kingdom
+438,Customer 0125,Customer 0125,2011-03-27,Unspecified,completed,649.78,0.00,United Kingdom
+439,Customer 1060,Customer 1060,2011-03-27,Unspecified,completed,549.68,0.00,United Kingdom
+440,Customer 0854,Customer 0854,2011-03-27,Unspecified,completed,254.00,0.00,United Kingdom
+441,Customer 0119,Customer 0119,2011-03-27,Unspecified,completed,83.16,0.00,United Kingdom
+442,Customer 0127,Customer 0127,2011-03-27,Unspecified,cancelled,1.95,0.00,United Kingdom
+443,Customer 0652,Customer 0652,2011-03-27,Unspecified,cancelled,13.75,0.00,United Kingdom
+444,Customer 0163,Customer 0163,2011-03-27,Unspecified,cancelled,18.85,0.00,United Kingdom
+445,Customer 0240,Customer 0240,2011-03-28,Unspecified,completed,665.28,0.00,United Kingdom
+446,Customer 0220,Customer 0220,2011-03-28,Unspecified,completed,588.00,0.00,United Kingdom
+447,Customer 0982,Customer 0982,2011-03-28,Unspecified,completed,223.90,0.00,United Kingdom
+448,Customer 0500,Customer 0500,2011-03-28,Unspecified,completed,628.66,0.00,United Kingdom
+449,Customer 0900,Customer 0900,2011-03-28,Unspecified,completed,460.23,0.00,United Kingdom
+450,Customer 0658,Customer 0658,2011-03-28,Unspecified,completed,184.57,0.00,United Kingdom
+451,Customer 0689,Customer 0689,2011-03-28,Unspecified,completed,63.42,0.00,United Kingdom
+452,Customer 0988,Customer 0988,2011-03-28,Unspecified,completed,4.95,0.00,United Kingdom
+453,Customer 0472,Customer 0472,2011-03-29,Unspecified,completed,15719.56,0.00,Netherlands
+454,Customer 1019,Customer 1019,2011-03-29,Unspecified,completed,305.68,0.00,United Kingdom
+455,Customer 0727,Customer 0727,2011-03-29,Unspecified,completed,118.55,0.00,United Kingdom
+456,Customer 0472,Customer 0472,2011-03-30,Unspecified,completed,1807.04,0.00,Netherlands
+457,Customer 0997,Customer 0997,2011-03-30,Unspecified,completed,396.60,0.00,United Kingdom
+458,Customer 0615,Customer 0615,2011-03-30,Unspecified,completed,176.21,0.00,United Kingdom
+459,Customer 0735,Customer 0735,2011-03-30,Unspecified,completed,384.45,0.00,United Kingdom
+460,Customer 0894,Customer 0894,2011-03-30,Unspecified,completed,297.17,0.00,United Kingdom
+461,Customer 1185,Customer 1185,2011-03-30,Unspecified,completed,284.67,0.00,United Kingdom
+462,Customer 0691,Customer 0691,2011-03-30,Unspecified,completed,519.96,0.00,United Kingdom
+463,Customer 1073,Customer 1073,2011-03-30,Unspecified,completed,70.92,0.00,United Kingdom
+464,Customer 0161,Customer 0161,2011-03-30,Unspecified,cancelled,15.05,0.00,United Kingdom
+465,Customer 0241,Customer 0241,2011-03-30,Unspecified,cancelled,2.95,0.00,United Kingdom
+466,Customer 0807,Customer 0807,2011-03-31,Unspecified,completed,306.60,0.00,United Kingdom
+467,Customer 1026,Customer 1026,2011-03-31,Unspecified,completed,388.45,0.00,United Kingdom
+468,Customer 0105,Customer 0105,2011-03-31,Unspecified,completed,415.52,0.00,Portugal
+469,Customer 1179,Customer 1179,2011-03-31,Unspecified,completed,269.62,0.00,United Kingdom
+470,Customer 0321,Customer 0321,2011-03-31,Unspecified,completed,198.20,0.00,United Kingdom
+471,Customer 0443,Customer 0443,2011-03-31,Unspecified,completed,353.45,0.00,United Kingdom
+472,Customer 0979,Customer 0979,2011-03-31,Unspecified,completed,226.85,0.00,United Kingdom
+473,Customer 0237,Customer 0237,2011-04-01,Unspecified,completed,297.12,0.00,United Kingdom
+474,Customer 0936,Customer 0936,2011-04-01,Unspecified,completed,201.53,0.00,United Kingdom
+475,Customer 1081,Customer 1081,2011-04-01,Unspecified,completed,417.95,0.00,United Kingdom
+476,Customer 0649,Customer 0649,2011-04-01,Unspecified,completed,266.85,0.00,United Kingdom
+477,Customer 0599,Customer 0599,2011-04-01,Unspecified,completed,396.00,0.00,United Kingdom
+478,Customer 1031,Customer 1031,2011-04-01,Unspecified,completed,313.38,0.00,United Kingdom
+479,Customer 0533,Customer 0533,2011-04-01,Unspecified,completed,444.75,0.00,United Kingdom
+480,Customer 0099,Customer 0099,2011-04-01,Unspecified,completed,8.80,0.00,United Kingdom
+481,Customer 0611,Customer 0611,2011-04-01,Unspecified,completed,212.13,0.00,United Kingdom
+482,Customer 0871,Customer 0871,2011-04-01,Unspecified,cancelled,2.55,0.00,United Kingdom
+483,Customer 1092,Customer 1092,2011-04-03,Unspecified,completed,280.56,0.00,United Kingdom
+484,Customer 0368,Customer 0368,2011-04-04,Unspecified,completed,2183.82,0.00,EIRE
+485,Customer 0291,Customer 0291,2011-04-04,Unspecified,completed,367.74,0.00,United Kingdom
+486,Customer 0334,Customer 0334,2011-04-04,Unspecified,completed,432.48,0.00,United Kingdom
+487,Customer 0586,Customer 0586,2011-04-04,Unspecified,completed,300.85,0.00,United Kingdom
+488,Customer 0525,Customer 0525,2011-04-04,Unspecified,completed,264.30,0.00,EIRE
+489,Customer 0154,Customer 0154,2011-04-04,Unspecified,completed,556.77,0.00,United Kingdom
+490,Customer 0462,Customer 0462,2011-04-04,Unspecified,cancelled,6.20,0.00,United Kingdom
+491,Customer 0580,Customer 0580,2011-04-05,Unspecified,completed,335.07,0.00,United Kingdom
+492,Customer 0570,Customer 0570,2011-04-05,Unspecified,completed,422.23,0.00,United Kingdom
+493,Customer 1165,Customer 1165,2011-04-05,Unspecified,cancelled,6.35,0.00,United Kingdom
+494,Customer 0599,Customer 0599,2011-04-06,Unspecified,completed,303.40,0.00,United Kingdom
+495,Customer 0462,Customer 0462,2011-04-06,Unspecified,completed,146.92,0.00,United Kingdom
+496,Customer 0242,Customer 0242,2011-04-06,Unspecified,completed,136.92,0.00,United Kingdom
+497,Customer 0863,Customer 0863,2011-04-06,Unspecified,completed,480.90,0.00,United Kingdom
+498,Customer 0390,Customer 0390,2011-04-07,Unspecified,completed,144.95,0.00,United Kingdom
+499,Customer 0525,Customer 0525,2011-04-07,Unspecified,completed,356.23,0.00,EIRE
+500,Customer 0323,Customer 0323,2011-04-07,Unspecified,completed,179.31,0.00,United Kingdom
+501,Customer 0173,Customer 0173,2011-04-07,Unspecified,completed,245.46,0.00,United Kingdom
+502,Customer 0150,Customer 0150,2011-04-07,Unspecified,completed,321.65,0.00,United Kingdom
+503,Customer 0137,Customer 0137,2011-04-07,Unspecified,cancelled,15.00,0.00,United Kingdom
+504,Customer 0872,Customer 0872,2011-04-07,Unspecified,cancelled,28.90,0.00,United Kingdom
+505,Customer 0444,Customer 0444,2011-04-07,Unspecified,cancelled,11.60,0.00,United Kingdom
+506,Customer 0391,Customer 0391,2011-04-08,Unspecified,completed,373.27,0.00,United Kingdom
+507,Customer 1150,Customer 1150,2011-04-08,Unspecified,completed,113.89,0.00,United Kingdom
+508,Customer 1104,Customer 1104,2011-04-08,Unspecified,completed,270.00,0.00,United Kingdom
+509,Customer 0838,Customer 0838,2011-04-08,Unspecified,completed,318.07,0.00,United Kingdom
+510,Customer 0913,Customer 0913,2011-04-08,Unspecified,completed,528.93,0.00,United Kingdom
+511,Customer 1136,Customer 1136,2011-04-08,Unspecified,cancelled,1867.86,0.00,United Kingdom
+512,Customer 0774,Customer 0774,2011-04-08,Unspecified,cancelled,7.06,0.00,United Kingdom
+513,Customer 0718,Customer 0718,2011-04-10,Unspecified,completed,491.79,0.00,United Kingdom
+514,Customer 1045,Customer 1045,2011-04-10,Unspecified,completed,156.22,0.00,United Kingdom
+515,Customer 0670,Customer 0670,2011-04-11,Unspecified,completed,475.88,0.00,United Kingdom
+516,Customer 0093,Customer 0093,2011-04-11,Unspecified,completed,293.24,0.00,Germany
+517,Customer 0086,Customer 0086,2011-04-11,Unspecified,completed,337.08,0.00,Germany
+518,Customer 0395,Customer 0395,2011-04-11,Unspecified,completed,112.80,0.00,United Kingdom
+519,Customer 0006,Customer 0006,2011-04-11,Unspecified,completed,299.10,0.00,Unspecified
+520,Customer 0525,Customer 0525,2011-04-11,Unspecified,completed,254.12,0.00,EIRE
+521,Customer 1101,Customer 1101,2011-04-11,Unspecified,completed,112.86,0.00,United Kingdom
+522,Customer 0765,Customer 0765,2011-04-12,Unspecified,completed,392.41,0.00,United Kingdom
+523,Customer 1023,Customer 1023,2011-04-12,Unspecified,completed,497.82,0.00,United Kingdom
+524,Customer 0205,Customer 0205,2011-04-12,Unspecified,completed,180.43,0.00,United Kingdom
+525,Customer 0736,Customer 0736,2011-04-12,Unspecified,completed,330.62,0.00,United Kingdom
+526,Customer 0397,Customer 0397,2011-04-12,Unspecified,completed,147.30,0.00,United Kingdom
+527,Customer 0249,Customer 0249,2011-04-13,Unspecified,completed,122.91,0.00,United Kingdom
+528,Customer 0394,Customer 0394,2011-04-13,Unspecified,completed,240.00,0.00,United Kingdom
+529,Customer 0521,Customer 0521,2011-04-13,Unspecified,completed,186.88,0.00,United Kingdom
+530,Customer 0856,Customer 0856,2011-04-13,Unspecified,completed,25.50,0.00,United Kingdom
+531,Customer 0194,Customer 0194,2011-04-13,Unspecified,completed,349.25,0.00,United Kingdom
+532,Customer 0167,Customer 0167,2011-04-14,Unspecified,completed,140.25,0.00,United Kingdom
+533,Customer 0967,Customer 0967,2011-04-14,Unspecified,completed,579.00,0.00,United Kingdom
+534,Customer 0813,Customer 0813,2011-04-14,Unspecified,cancelled,57.60,0.00,United Kingdom
+535,Customer 0409,Customer 0409,2011-04-14,Unspecified,cancelled,5.00,0.00,United Kingdom
+536,Customer 0928,Customer 0928,2011-04-14,Unspecified,cancelled,11.75,0.00,United Kingdom
+537,Customer 0103,Customer 0103,2011-04-15,Unspecified,completed,1143.60,0.00,Brazil
+538,Customer 0424,Customer 0424,2011-04-15,Unspecified,completed,354.84,0.00,United Kingdom
+539,Customer 0590,Customer 0590,2011-04-15,Unspecified,completed,328.15,0.00,United Kingdom
+540,Customer 0279,Customer 0279,2011-04-15,Unspecified,completed,165.90,0.00,United Kingdom
+541,Customer 0099,Customer 0099,2011-04-17,Unspecified,completed,625.27,0.00,United Kingdom
+542,Customer 0641,Customer 0641,2011-04-17,Unspecified,completed,290.52,0.00,United Kingdom
+543,Customer 0276,Customer 0276,2011-04-17,Unspecified,completed,71.42,0.00,United Kingdom
+544,Customer 0101,Customer 0101,2011-04-18,Unspecified,completed,2949.12,0.00,Japan
+545,Customer 0931,Customer 0931,2011-04-18,Unspecified,completed,406.48,0.00,United Kingdom
+546,Customer 0166,Customer 0166,2011-04-18,Unspecified,completed,34.00,0.00,United Kingdom
+547,Customer 0777,Customer 0777,2011-04-18,Unspecified,completed,130.80,0.00,United Kingdom
+548,Customer 0672,Customer 0672,2011-04-18,Unspecified,completed,21535.90,0.00,United Kingdom
+549,Customer 0236,Customer 0236,2011-04-18,Unspecified,cancelled,9.35,0.00,United Kingdom
+550,Customer 0732,Customer 0732,2011-04-18,Unspecified,cancelled,7.95,0.00,United Kingdom
+551,Customer 0422,Customer 0422,2011-04-18,Unspecified,cancelled,49.50,0.00,United Kingdom
+552,Customer 0294,Customer 0294,2011-04-19,Unspecified,completed,169.36,0.00,United Kingdom
+553,Customer 0587,Customer 0587,2011-04-19,Unspecified,completed,409.40,0.00,United Kingdom
+554,Customer 0401,Customer 0401,2011-04-19,Unspecified,completed,27.30,0.00,United Kingdom
+555,Customer 1168,Customer 1168,2011-04-19,Unspecified,completed,35.96,0.00,United Kingdom
+556,Customer 1067,Customer 1067,2011-04-20,Unspecified,completed,409.94,0.00,United Kingdom
+557,Customer 0572,Customer 0572,2011-04-20,Unspecified,completed,850.70,0.00,United Kingdom
+558,Customer 0170,Customer 0170,2011-04-20,Unspecified,completed,460.94,0.00,United Kingdom
+559,Customer 0863,Customer 0863,2011-04-20,Unspecified,completed,60.00,0.00,United Kingdom
+560,Customer 0122,Customer 0122,2011-04-20,Unspecified,completed,54.72,0.00,United Kingdom
+561,Customer 0864,Customer 0864,2011-04-20,Unspecified,completed,329.24,0.00,United Kingdom
+562,Customer 0285,Customer 0285,2011-04-21,Unspecified,completed,147.45,0.00,United Kingdom
+563,Customer 1147,Customer 1147,2011-04-21,Unspecified,completed,615.00,0.00,United Kingdom
+564,Customer 1143,Customer 1143,2011-04-26,Unspecified,completed,765.85,0.00,United Kingdom
+565,Customer 1160,Customer 1160,2011-04-26,Unspecified,completed,884.40,0.00,United Kingdom
+566,Customer 0603,Customer 0603,2011-04-26,Unspecified,completed,501.22,0.00,United Kingdom
+567,Customer 0386,Customer 0386,2011-04-26,Unspecified,completed,305.46,0.00,United Kingdom
+568,Customer 0954,Customer 0954,2011-04-26,Unspecified,cancelled,116.10,0.00,United Kingdom
+569,Customer 0813,Customer 0813,2011-04-26,Unspecified,cancelled,3.60,0.00,United Kingdom
+570,Customer 1077,Customer 1077,2011-04-27,Unspecified,completed,169.50,0.00,United Kingdom
+571,Customer 0870,Customer 0870,2011-04-27,Unspecified,completed,816.00,0.00,United Kingdom
+572,Customer 0207,Customer 0207,2011-04-27,Unspecified,completed,506.38,0.00,United Kingdom
+573,Customer 0401,Customer 0401,2011-04-27,Unspecified,completed,431.74,0.00,United Kingdom
+574,Customer 0535,Customer 0535,2011-04-28,Unspecified,completed,654.60,0.00,United Kingdom
+575,Customer 1124,Customer 1124,2011-04-28,Unspecified,completed,23.80,0.00,United Kingdom
+576,Customer 1200,Customer 1200,2011-04-28,Unspecified,completed,340.72,0.00,United Kingdom
+577,Customer 0813,Customer 0813,2011-04-28,Unspecified,cancelled,1.01,0.00,United Kingdom
+578,Customer 0698,Customer 0698,2011-04-28,Unspecified,cancelled,51.00,0.00,United Kingdom
+579,Customer 0345,Customer 0345,2011-04-28,Unspecified,cancelled,24.96,0.00,United Kingdom
+580,Customer 0927,Customer 0927,2011-05-01,Unspecified,completed,204.24,0.00,United Kingdom
+581,Customer 0618,Customer 0618,2011-05-01,Unspecified,completed,164.86,0.00,United Kingdom
+582,Customer 0081,Customer 0081,2011-05-03,Unspecified,completed,24.90,0.00,France
+583,Customer 1039,Customer 1039,2011-05-03,Unspecified,completed,248.25,0.00,United Kingdom
+584,Customer 0167,Customer 0167,2011-05-03,Unspecified,completed,62.28,0.00,United Kingdom
+585,Customer 0525,Customer 0525,2011-05-03,Unspecified,completed,545.01,0.00,EIRE
+586,Customer 0201,Customer 0201,2011-05-03,Unspecified,completed,257.86,0.00,United Kingdom
+587,Customer 1170,Customer 1170,2011-05-04,Unspecified,completed,141.94,0.00,United Kingdom
+588,Customer 1156,Customer 1156,2011-05-04,Unspecified,completed,77.10,0.00,United Kingdom
+589,Customer 0891,Customer 0891,2011-05-04,Unspecified,completed,500.09,0.00,United Kingdom
+590,Customer 0281,Customer 0281,2011-05-04,Unspecified,completed,302.47,0.00,United Kingdom
+591,Customer 0410,Customer 0410,2011-05-05,Unspecified,completed,134.70,0.00,United Kingdom
+592,Customer 1024,Customer 1024,2011-05-05,Unspecified,completed,186.86,0.00,United Kingdom
+593,Customer 1072,Customer 1072,2011-05-05,Unspecified,completed,464.30,0.00,United Kingdom
+594,Customer 1193,Customer 1193,2011-05-05,Unspecified,completed,307.00,0.00,United Kingdom
+595,Customer 1162,Customer 1162,2011-05-05,Unspecified,completed,633.00,0.00,United Kingdom
+596,Customer 0191,Customer 0191,2011-05-05,Unspecified,completed,321.48,0.00,United Kingdom
+597,Customer 0203,Customer 0203,2011-05-05,Unspecified,completed,305.90,0.00,United Kingdom
+598,Customer 0489,Customer 0489,2011-05-05,Unspecified,completed,292.42,0.00,United Kingdom
+599,Customer 0327,Customer 0327,2011-05-05,Unspecified,completed,64.06,0.00,United Kingdom
+600,Customer 0252,Customer 0252,2011-05-05,Unspecified,cancelled,22.50,0.00,United Kingdom
+601,Customer 0532,Customer 0532,2011-05-05,Unspecified,cancelled,9.90,0.00,United Kingdom
+602,Customer 1196,Customer 1196,2011-05-06,Unspecified,completed,365.83,0.00,United Kingdom
+603,Customer 0585,Customer 0585,2011-05-06,Unspecified,completed,647.75,0.00,United Kingdom
+604,Customer 0663,Customer 0663,2011-05-06,Unspecified,completed,76.32,0.00,United Kingdom
+605,Customer 1054,Customer 1054,2011-05-06,Unspecified,completed,173.12,0.00,United Kingdom
+606,Customer 0015,Customer 0015,2011-05-06,Unspecified,completed,165.85,0.00,Austria
+607,Customer 0099,Customer 0099,2011-05-06,Unspecified,completed,21.39,0.00,United Kingdom
+608,Customer 0099,Customer 0099,2011-05-06,Unspecified,cancelled,10.08,0.00,United Kingdom
+609,Customer 1022,Customer 1022,2011-05-06,Unspecified,cancelled,19.80,0.00,United Kingdom
+610,Customer 0683,Customer 0683,2011-05-08,Unspecified,completed,253.47,0.00,United Kingdom
+611,Customer 0642,Customer 0642,2011-05-08,Unspecified,completed,265.75,0.00,United Kingdom
+612,Customer 0925,Customer 0925,2011-05-08,Unspecified,completed,105.55,0.00,United Kingdom
+613,Customer 0164,Customer 0164,2011-05-08,Unspecified,completed,150.35,0.00,United Kingdom
+614,Customer 1173,Customer 1173,2011-05-08,Unspecified,completed,321.90,0.00,United Kingdom
+615,Customer 0411,Customer 0411,2011-05-08,Unspecified,completed,119.75,0.00,United Kingdom
+616,Customer 0085,Customer 0085,2011-05-08,Unspecified,completed,1092.43,0.00,France
+617,Customer 0136,Customer 0136,2011-05-09,Unspecified,completed,357.30,0.00,United Kingdom
+618,Customer 1138,Customer 1138,2011-05-09,Unspecified,completed,816.00,0.00,United Kingdom
+619,Customer 0223,Customer 0223,2011-05-09,Unspecified,completed,301.15,0.00,United Kingdom
+620,Customer 0880,Customer 0880,2011-05-09,Unspecified,completed,37.50,0.00,United Kingdom
+621,Customer 0287,Customer 0287,2011-05-09,Unspecified,completed,148.08,0.00,United Kingdom
+622,Customer 0236,Customer 0236,2011-05-09,Unspecified,completed,443.66,0.00,United Kingdom
+623,Customer 0591,Customer 0591,2011-05-09,Unspecified,completed,485.76,0.00,United Kingdom
+624,Customer 0980,Customer 0980,2011-05-09,Unspecified,completed,172.95,0.00,United Kingdom
+625,Customer 0081,Customer 0081,2011-05-09,Unspecified,cancelled,17.00,0.00,France
+626,Customer 0444,Customer 0444,2011-05-09,Unspecified,cancelled,11.84,0.00,United Kingdom
+627,Customer 0291,Customer 0291,2011-05-10,Unspecified,completed,456.55,0.00,United Kingdom
+628,Customer 0011,Customer 0011,2011-05-10,Unspecified,completed,480.90,0.00,Belgium
+629,Customer 0483,Customer 0483,2011-05-10,Unspecified,completed,340.05,0.00,United Kingdom
+630,Customer 0457,Customer 0457,2011-05-10,Unspecified,completed,250.22,0.00,United Kingdom
+631,Customer 0654,Customer 0654,2011-05-10,Unspecified,cancelled,5.95,0.00,United Kingdom
+632,Customer 0171,Customer 0171,2011-05-11,Unspecified,completed,1974.06,0.00,United Kingdom
+633,Customer 0033,Customer 0033,2011-05-11,Unspecified,completed,8.50,0.00,Sweden
+634,Customer 0167,Customer 0167,2011-05-11,Unspecified,completed,765.40,0.00,United Kingdom
+635,Customer 0167,Customer 0167,2011-05-11,Unspecified,completed,39.60,0.00,United Kingdom
+636,Customer 0731,Customer 0731,2011-05-11,Unspecified,completed,1024.80,0.00,United Kingdom
+637,Customer 0731,Customer 0731,2011-05-11,Unspecified,completed,237.60,0.00,United Kingdom
+638,Customer 0472,Customer 0472,2011-05-11,Unspecified,completed,536.40,0.00,Netherlands
+639,Customer 0171,Customer 0171,2011-05-11,Unspecified,cancelled,25.50,0.00,United Kingdom
+640,Customer 0693,Customer 0693,2011-05-11,Unspecified,cancelled,80.75,0.00,United Kingdom
+641,Customer 0782,Customer 0782,2011-05-12,Unspecified,completed,466.12,0.00,United Kingdom
+642,Customer 0764,Customer 0764,2011-05-12,Unspecified,completed,148.22,0.00,United Kingdom
+643,Customer 0382,Customer 0382,2011-05-12,Unspecified,cancelled,29.70,0.00,United Kingdom
+644,Customer 0027,Customer 0027,2011-05-13,Unspecified,completed,774.60,0.00,Germany
+645,Customer 0847,Customer 0847,2011-05-13,Unspecified,completed,16.95,0.00,United Kingdom
+646,Customer 0167,Customer 0167,2011-05-13,Unspecified,completed,34.00,0.00,United Kingdom
+647,Customer 0197,Customer 0197,2011-05-15,Unspecified,completed,314.26,0.00,United Kingdom
+648,Customer 0607,Customer 0607,2011-05-15,Unspecified,completed,1028.56,0.00,United Kingdom
+649,Customer 0225,Customer 0225,2011-05-16,Unspecified,completed,464.10,0.00,United Kingdom
+650,Customer 0146,Customer 0146,2011-05-16,Unspecified,completed,72.40,0.00,United Kingdom
+651,Customer 0921,Customer 0921,2011-05-16,Unspecified,completed,283.32,0.00,United Kingdom
+652,Customer 0548,Customer 0548,2011-05-16,Unspecified,completed,474.85,0.00,United Kingdom
+653,Customer 0530,Customer 0530,2011-05-17,Unspecified,completed,392.88,0.00,United Kingdom
+654,Customer 0413,Customer 0413,2011-05-17,Unspecified,completed,61.50,0.00,United Kingdom
+655,Customer 1185,Customer 1185,2011-05-17,Unspecified,completed,422.28,0.00,United Kingdom
+656,Customer 0388,Customer 0388,2011-05-17,Unspecified,completed,551.03,0.00,United Kingdom
+657,Customer 0210,Customer 0210,2011-05-17,Unspecified,completed,407.47,0.00,United Kingdom
+658,Customer 0699,Customer 0699,2011-05-17,Unspecified,completed,140.31,0.00,United Kingdom
+659,Customer 0016,Customer 0016,2011-05-17,Unspecified,completed,11924.80,0.00,Australia
+660,Customer 0675,Customer 0675,2011-05-17,Unspecified,cancelled,40.00,0.00,United Kingdom
+661,Customer 0247,Customer 0247,2011-05-17,Unspecified,cancelled,2.08,0.00,United Kingdom
+662,Customer 0993,Customer 0993,2011-05-18,Unspecified,completed,132.40,0.00,United Kingdom
+663,Customer 0903,Customer 0903,2011-05-18,Unspecified,completed,554.42,0.00,United Kingdom
+664,Customer 0291,Customer 0291,2011-05-18,Unspecified,completed,454.34,0.00,United Kingdom
+665,Customer 1003,Customer 1003,2011-05-18,Unspecified,completed,300.05,0.00,United Kingdom
+666,Customer 0252,Customer 0252,2011-05-18,Unspecified,completed,538.18,0.00,United Kingdom
+667,Customer 0032,Customer 0032,2011-05-19,Unspecified,completed,134.82,0.00,Germany
+668,Customer 0520,Customer 0520,2011-05-19,Unspecified,completed,211.55,0.00,United Kingdom
+669,Customer 1120,Customer 1120,2011-05-19,Unspecified,completed,862.89,0.00,United Kingdom
+670,Customer 0139,Customer 0139,2011-05-19,Unspecified,completed,384.58,0.00,United Kingdom
+671,Customer 0163,Customer 0163,2011-05-19,Unspecified,completed,343.08,0.00,United Kingdom
+672,Customer 0314,Customer 0314,2011-05-19,Unspecified,completed,349.55,0.00,United Kingdom
+673,Customer 0213,Customer 0213,2011-05-19,Unspecified,cancelled,13.45,0.00,United Kingdom
+674,Customer 0655,Customer 0655,2011-05-19,Unspecified,cancelled,49.95,0.00,United Kingdom
+675,Customer 0203,Customer 0203,2011-05-20,Unspecified,completed,279.02,0.00,United Kingdom
+676,Customer 0131,Customer 0131,2011-05-20,Unspecified,completed,104.40,0.00,United Kingdom
+677,Customer 0675,Customer 0675,2011-05-20,Unspecified,completed,124.80,0.00,United Kingdom
+678,Customer 1051,Customer 1051,2011-05-20,Unspecified,completed,455.82,0.00,United Kingdom
+679,Customer 0594,Customer 0594,2011-05-20,Unspecified,completed,194.40,0.00,United Kingdom
+680,Customer 0104,Customer 0104,2011-05-20,Unspecified,completed,294.72,0.00,Netherlands
+681,Customer 0182,Customer 0182,2011-05-20,Unspecified,cancelled,7.50,0.00,United Kingdom
+682,Customer 0564,Customer 0564,2011-05-20,Unspecified,cancelled,18.40,0.00,United Kingdom
+683,Customer 0270,Customer 0270,2011-05-22,Unspecified,completed,374.60,0.00,United Kingdom
+684,Customer 0930,Customer 0930,2011-05-22,Unspecified,completed,182.60,0.00,United Kingdom
+685,Customer 0513,Customer 0513,2011-05-22,Unspecified,completed,492.26,0.00,United Kingdom
+686,Customer 0271,Customer 0271,2011-05-22,Unspecified,completed,318.51,0.00,United Kingdom
+687,Customer 0378,Customer 0378,2011-05-23,Unspecified,completed,306.34,0.00,United Kingdom
+688,Customer 1138,Customer 1138,2011-05-23,Unspecified,completed,204.00,0.00,United Kingdom
+689,Customer 0522,Customer 0522,2011-05-23,Unspecified,completed,686.47,0.00,United Kingdom
+690,Customer 1087,Customer 1087,2011-05-23,Unspecified,completed,415.00,0.00,United Kingdom
+691,Customer 0739,Customer 0739,2011-05-23,Unspecified,completed,308.61,0.00,United Kingdom
+692,Customer 1130,Customer 1130,2011-05-23,Unspecified,completed,259.90,0.00,United Kingdom
+693,Customer 0149,Customer 0149,2011-05-23,Unspecified,cancelled,15.80,0.00,United Kingdom
+694,Customer 0454,Customer 0454,2011-05-23,Unspecified,cancelled,1.95,0.00,United Kingdom
+695,Customer 0831,Customer 0831,2011-05-23,Unspecified,cancelled,29.90,0.00,United Kingdom
+696,Customer 0344,Customer 0344,2011-05-23,Unspecified,cancelled,9.68,0.00,United Kingdom
+697,Customer 0566,Customer 0566,2011-05-24,Unspecified,completed,176.10,0.00,United Kingdom
+698,Customer 0941,Customer 0941,2011-05-24,Unspecified,completed,249.55,0.00,United Kingdom
+699,Customer 1186,Customer 1186,2011-05-24,Unspecified,completed,164.02,0.00,United Kingdom
+700,Customer 0525,Customer 0525,2011-05-24,Unspecified,cancelled,20.30,0.00,EIRE
+701,Customer 0564,Customer 0564,2011-05-24,Unspecified,cancelled,42.57,0.00,United Kingdom
+702,Customer 0098,Customer 0098,2011-05-25,Unspecified,completed,328.35,0.00,United Kingdom
+703,Customer 0459,Customer 0459,2011-05-25,Unspecified,completed,119.82,0.00,United Kingdom
+704,Customer 0885,Customer 0885,2011-05-25,Unspecified,completed,611.85,0.00,United Kingdom
+705,Customer 1139,Customer 1139,2011-05-25,Unspecified,completed,163.20,0.00,United Kingdom
+706,Customer 1097,Customer 1097,2011-05-25,Unspecified,completed,123.30,0.00,United Kingdom
+707,Customer 0129,Customer 0129,2011-05-25,Unspecified,completed,367.28,0.00,United Kingdom
+708,Customer 0525,Customer 0525,2011-05-26,Unspecified,completed,5.80,0.00,EIRE
+709,Customer 0953,Customer 0953,2011-05-26,Unspecified,completed,329.01,0.00,United Kingdom
+710,Customer 0133,Customer 0133,2011-05-26,Unspecified,completed,210.80,0.00,United Kingdom
+711,Customer 0351,Customer 0351,2011-05-26,Unspecified,completed,374.29,0.00,United Kingdom
+712,Customer 0320,Customer 0320,2011-05-26,Unspecified,completed,330.42,0.00,United Kingdom
+713,Customer 0069,Customer 0069,2011-05-27,Unspecified,completed,716.73,0.00,Germany
+714,Customer 0832,Customer 0832,2011-05-27,Unspecified,completed,338.28,0.00,United Kingdom
+715,Customer 0118,Customer 0118,2011-05-27,Unspecified,completed,726.43,0.00,Belgium
+716,Customer 1111,Customer 1111,2011-05-27,Unspecified,completed,157.58,0.00,United Kingdom
+717,Customer 0389,Customer 0389,2011-05-27,Unspecified,completed,17.40,0.00,United Kingdom
+718,Customer 1166,Customer 1166,2011-05-29,Unspecified,completed,161.71,0.00,United Kingdom
+719,Customer 0251,Customer 0251,2011-05-31,Unspecified,completed,105.35,0.00,United Kingdom
+720,Customer 0896,Customer 0896,2011-05-31,Unspecified,completed,213.05,0.00,United Kingdom
+721,Customer 1030,Customer 1030,2011-05-31,Unspecified,completed,104.00,0.00,United Kingdom
+722,Customer 1138,Customer 1138,2011-05-31,Unspecified,completed,816.00,0.00,United Kingdom
+723,Customer 0108,Customer 0108,2011-05-31,Unspecified,completed,324.92,0.00,Netherlands
+724,Customer 0021,Customer 0021,2011-05-31,Unspecified,cancelled,9.90,0.00,Australia
+725,Customer 0462,Customer 0462,2011-06-01,Unspecified,completed,109.37,0.00,United Kingdom
+726,Customer 0913,Customer 0913,2011-06-01,Unspecified,cancelled,1.65,0.00,United Kingdom
+727,Customer 0401,Customer 0401,2011-06-02,Unspecified,completed,362.70,0.00,United Kingdom
+728,Customer 0552,Customer 0552,2011-06-02,Unspecified,completed,345.70,0.00,United Kingdom
+729,Customer 0826,Customer 0826,2011-06-02,Unspecified,completed,285.70,0.00,United Kingdom
+730,Customer 1067,Customer 1067,2011-06-02,Unspecified,completed,811.36,0.00,United Kingdom
+731,Customer 0149,Customer 0149,2011-06-02,Unspecified,cancelled,15.80,0.00,United Kingdom
+732,Customer 0625,Customer 0625,2011-06-05,Unspecified,completed,197.09,0.00,United Kingdom
+733,Customer 0079,Customer 0079,2011-06-05,Unspecified,completed,709.91,0.00,France
+734,Customer 0951,Customer 0951,2011-06-05,Unspecified,completed,459.75,0.00,United Kingdom
+735,Customer 0571,Customer 0571,2011-06-05,Unspecified,completed,756.10,0.00,United Kingdom
+736,Customer 0017,Customer 0017,2011-06-05,Unspecified,completed,437.19,0.00,Belgium
+737,Customer 0923,Customer 0923,2011-06-05,Unspecified,cancelled,70.80,0.00,United Kingdom
+738,Customer 0792,Customer 0792,2011-06-06,Unspecified,completed,114.30,0.00,United Kingdom
+739,Customer 0846,Customer 0846,2011-06-06,Unspecified,completed,428.85,0.00,United Kingdom
+740,Customer 0445,Customer 0445,2011-06-06,Unspecified,completed,144.97,0.00,United Kingdom
+741,Customer 0465,Customer 0465,2011-06-06,Unspecified,completed,205.18,0.00,United Kingdom
+742,Customer 0449,Customer 0449,2011-06-06,Unspecified,cancelled,15.00,0.00,United Kingdom
+743,Customer 0813,Customer 0813,2011-06-07,Unspecified,completed,1121.13,0.00,United Kingdom
+744,Customer 0120,Customer 0120,2011-06-07,Unspecified,completed,85.00,0.00,United Kingdom
+745,Customer 0488,Customer 0488,2011-06-07,Unspecified,completed,160.15,0.00,United Kingdom
+746,Customer 0163,Customer 0163,2011-06-07,Unspecified,completed,585.17,0.00,United Kingdom
+747,Customer 1024,Customer 1024,2011-06-07,Unspecified,completed,189.28,0.00,United Kingdom
+748,Customer 0417,Customer 0417,2011-06-07,Unspecified,completed,257.68,0.00,United Kingdom
+749,Customer 1164,Customer 1164,2011-06-07,Unspecified,completed,10999.52,0.00,United Kingdom
+750,Customer 0308,Customer 0308,2011-06-07,Unspecified,cancelled,12.45,0.00,United Kingdom
+751,Customer 0550,Customer 0550,2011-06-08,Unspecified,completed,557.70,0.00,United Kingdom
+752,Customer 1069,Customer 1069,2011-06-08,Unspecified,completed,57.78,0.00,United Kingdom
+753,Customer 0379,Customer 0379,2011-06-08,Unspecified,completed,357.60,0.00,United Kingdom
+754,Customer 0110,Customer 0110,2011-06-08,Unspecified,completed,151.95,0.00,Portugal
+755,Customer 0572,Customer 0572,2011-06-08,Unspecified,completed,542.22,0.00,United Kingdom
+756,Customer 0335,Customer 0335,2011-06-08,Unspecified,completed,524.50,0.00,United Kingdom
+757,Customer 0266,Customer 0266,2011-06-08,Unspecified,completed,320.92,0.00,United Kingdom
+758,Customer 0456,Customer 0456,2011-06-08,Unspecified,completed,193.20,0.00,United Kingdom
+759,Customer 0511,Customer 0511,2011-06-08,Unspecified,completed,146.30,0.00,United Kingdom
+760,Customer 1008,Customer 1008,2011-06-08,Unspecified,completed,330.95,0.00,United Kingdom
+761,Customer 0244,Customer 0244,2011-06-09,Unspecified,completed,585.32,0.00,United Kingdom
+762,Customer 0699,Customer 0699,2011-06-09,Unspecified,completed,132.18,0.00,United Kingdom
+763,Customer 0289,Customer 0289,2011-06-09,Unspecified,completed,308.20,0.00,United Kingdom
+764,Customer 1156,Customer 1156,2011-06-09,Unspecified,completed,62.04,0.00,United Kingdom
+765,Customer 0327,Customer 0327,2011-06-09,Unspecified,completed,491.38,0.00,United Kingdom
+766,Customer 0602,Customer 0602,2011-06-09,Unspecified,cancelled,600.00,0.00,United Kingdom
+767,Customer 0143,Customer 0143,2011-06-09,Unspecified,cancelled,73.29,0.00,United Kingdom
+768,Customer 0116,Customer 0116,2011-06-10,Unspecified,completed,572.80,0.00,United Kingdom
+769,Customer 0986,Customer 0986,2011-06-10,Unspecified,completed,149.89,0.00,United Kingdom
+770,Customer 0804,Customer 0804,2011-06-10,Unspecified,completed,271.04,0.00,United Kingdom
+771,Customer 1155,Customer 1155,2011-06-10,Unspecified,completed,147.75,0.00,United Kingdom
+772,Customer 0853,Customer 0853,2011-06-12,Unspecified,completed,255.80,0.00,United Kingdom
+773,Customer 0454,Customer 0454,2011-06-13,Unspecified,completed,116.76,0.00,United Kingdom
+774,Customer 0629,Customer 0629,2011-06-13,Unspecified,completed,765.03,0.00,United Kingdom
+775,Customer 0480,Customer 0480,2011-06-13,Unspecified,completed,480.98,0.00,United Kingdom
+776,Customer 0987,Customer 0987,2011-06-13,Unspecified,completed,133.91,0.00,United Kingdom
+777,Customer 0895,Customer 0895,2011-06-13,Unspecified,cancelled,12.70,0.00,United Kingdom
+778,Customer 1072,Customer 1072,2011-06-13,Unspecified,cancelled,7.50,0.00,United Kingdom
+779,Customer 1065,Customer 1065,2011-06-14,Unspecified,completed,32.55,0.00,United Kingdom
+780,Customer 0516,Customer 0516,2011-06-14,Unspecified,completed,106.15,0.00,United Kingdom
+781,Customer 0225,Customer 0225,2011-06-14,Unspecified,completed,109.20,0.00,United Kingdom
+782,Customer 0661,Customer 0661,2011-06-14,Unspecified,completed,256.77,0.00,United Kingdom
+783,Customer 0949,Customer 0949,2011-06-14,Unspecified,completed,150.37,0.00,United Kingdom
+784,Customer 0709,Customer 0709,2011-06-14,Unspecified,completed,123.13,0.00,United Kingdom
+785,Customer 1093,Customer 1093,2011-06-14,Unspecified,completed,305.51,0.00,United Kingdom
+786,Customer 1049,Customer 1049,2011-06-15,Unspecified,completed,120.94,0.00,United Kingdom
+787,Customer 0863,Customer 0863,2011-06-16,Unspecified,completed,305.40,0.00,United Kingdom
+788,Customer 0909,Customer 0909,2011-06-16,Unspecified,completed,69.30,0.00,United Kingdom
+789,Customer 0799,Customer 0799,2011-06-16,Unspecified,completed,230.57,0.00,United Kingdom
+790,Customer 0891,Customer 0891,2011-06-17,Unspecified,completed,387.66,0.00,United Kingdom
+791,Customer 0528,Customer 0528,2011-06-17,Unspecified,completed,2060.03,0.00,Channel Islands
+792,Customer 0898,Customer 0898,2011-06-19,Unspecified,completed,245.82,0.00,United Kingdom
+793,Customer 0343,Customer 0343,2011-06-19,Unspecified,completed,580.34,0.00,United Kingdom
+794,Customer 1046,Customer 1046,2011-06-19,Unspecified,completed,300.10,0.00,United Kingdom
+795,Customer 0380,Customer 0380,2011-06-20,Unspecified,completed,81.84,0.00,United Kingdom
+796,Customer 0619,Customer 0619,2011-06-20,Unspecified,completed,561.04,0.00,United Kingdom
+797,Customer 0020,Customer 0020,2011-06-20,Unspecified,completed,1125.40,0.00,Denmark
+798,Customer 0508,Customer 0508,2011-06-20,Unspecified,completed,679.62,0.00,United Kingdom
+799,Customer 0295,Customer 0295,2011-06-20,Unspecified,completed,589.44,0.00,United Kingdom
+800,Customer 0071,Customer 0071,2011-06-20,Unspecified,completed,250.50,0.00,France
+801,Customer 0794,Customer 0794,2011-06-20,Unspecified,completed,185.78,0.00,Unspecified
+802,Customer 0969,Customer 0969,2011-06-20,Unspecified,cancelled,12.45,0.00,United Kingdom
+803,Customer 0505,Customer 0505,2011-06-20,Unspecified,cancelled,23.75,0.00,United Kingdom
+804,Customer 0599,Customer 0599,2011-06-20,Unspecified,cancelled,8.70,0.00,United Kingdom
+805,Customer 0434,Customer 0434,2011-06-21,Unspecified,completed,246.54,0.00,United Kingdom
+806,Customer 0341,Customer 0341,2011-06-21,Unspecified,cancelled,8.40,0.00,United Kingdom
+807,Customer 0075,Customer 0075,2011-06-22,Unspecified,completed,390.06,0.00,France
+808,Customer 0435,Customer 0435,2011-06-22,Unspecified,completed,193.50,0.00,United Kingdom
+809,Customer 1176,Customer 1176,2011-06-22,Unspecified,completed,152.63,0.00,United Kingdom
+810,Customer 0265,Customer 0265,2011-06-22,Unspecified,completed,333.57,0.00,United Kingdom
+811,Customer 0462,Customer 0462,2011-06-22,Unspecified,completed,100.67,0.00,United Kingdom
+812,Customer 0849,Customer 0849,2011-06-22,Unspecified,completed,195.16,0.00,United Kingdom
+813,Customer 0276,Customer 0276,2011-06-22,Unspecified,completed,123.62,0.00,United Kingdom
+814,Customer 0697,Customer 0697,2011-06-22,Unspecified,cancelled,9.90,0.00,United Kingdom
+815,Customer 1066,Customer 1066,2011-06-23,Unspecified,completed,344.10,0.00,United Kingdom
+816,Customer 1062,Customer 1062,2011-06-23,Unspecified,completed,168.10,0.00,United Kingdom
+817,Customer 0233,Customer 0233,2011-06-23,Unspecified,completed,220.83,0.00,United Kingdom
+818,Customer 0762,Customer 0762,2011-06-23,Unspecified,completed,269.91,0.00,United Kingdom
+819,Customer 1204,Customer 1204,2011-06-23,Unspecified,completed,203.81,0.00,United Kingdom
+820,Customer 1082,Customer 1082,2011-06-24,Unspecified,completed,497.90,0.00,United Kingdom
+821,Customer 0307,Customer 0307,2011-06-24,Unspecified,completed,169.50,0.00,United Kingdom
+822,Customer 0812,Customer 0812,2011-06-24,Unspecified,completed,170.51,0.00,United Kingdom
+823,Customer 0376,Customer 0376,2011-06-24,Unspecified,completed,168.55,0.00,United Kingdom
+824,Customer 0228,Customer 0228,2011-06-24,Unspecified,completed,773.08,0.00,United Kingdom
+825,Customer 0577,Customer 0577,2011-06-24,Unspecified,completed,229.26,0.00,United Kingdom
+826,Customer 1020,Customer 1020,2011-06-26,Unspecified,completed,151.66,0.00,United Kingdom
+827,Customer 0513,Customer 0513,2011-06-26,Unspecified,completed,465.18,0.00,United Kingdom
+828,Customer 0029,Customer 0029,2011-06-26,Unspecified,completed,44.25,0.00,Germany
+829,Customer 1179,Customer 1179,2011-06-26,Unspecified,cancelled,44.85,0.00,United Kingdom
+830,Customer 0696,Customer 0696,2011-06-27,Unspecified,completed,318.20,0.00,United Kingdom
+831,Customer 1111,Customer 1111,2011-06-27,Unspecified,completed,447.60,0.00,United Kingdom
+832,Customer 1157,Customer 1157,2011-06-27,Unspecified,completed,65.40,0.00,United Kingdom
+833,Customer 0295,Customer 0295,2011-06-27,Unspecified,completed,576.08,0.00,United Kingdom
+834,Customer 0861,Customer 0861,2011-06-27,Unspecified,cancelled,15.90,0.00,United Kingdom
+835,Customer 0632,Customer 0632,2011-06-28,Unspecified,cancelled,18.29,0.00,United Kingdom
+836,Customer 0201,Customer 0201,2011-06-29,Unspecified,completed,185.85,0.00,United Kingdom
+837,Customer 0055,Customer 0055,2011-06-29,Unspecified,cancelled,39.80,0.00,Italy
+838,Customer 0332,Customer 0332,2011-06-29,Unspecified,cancelled,10.70,0.00,United Kingdom
+839,Customer 1178,Customer 1178,2011-06-30,Unspecified,completed,219.83,0.00,United Kingdom
+840,Customer 1138,Customer 1138,2011-06-30,Unspecified,completed,13355.40,0.00,United Kingdom
+841,Customer 1138,Customer 1138,2011-06-30,Unspecified,completed,812.00,0.00,United Kingdom
+842,Customer 0807,Customer 0807,2011-06-30,Unspecified,completed,309.90,0.00,United Kingdom
+843,Customer 1071,Customer 1071,2011-06-30,Unspecified,completed,142.52,0.00,United Kingdom
+844,Customer 0041,Customer 0041,2011-06-30,Unspecified,completed,289.10,0.00,Germany
+845,Customer 0364,Customer 0364,2011-06-30,Unspecified,completed,301.06,0.00,United Kingdom
+846,Customer 0652,Customer 0652,2011-06-30,Unspecified,completed,32.40,0.00,United Kingdom
+847,Customer 1131,Customer 1131,2011-06-30,Unspecified,completed,161.89,0.00,United Kingdom
+848,Customer 0485,Customer 0485,2011-06-30,Unspecified,completed,165.50,0.00,United Kingdom
+849,Customer 0788,Customer 0788,2011-07-04,Unspecified,completed,750.90,0.00,United Kingdom
+850,Customer 0204,Customer 0204,2011-07-04,Unspecified,completed,227.95,0.00,United Kingdom
+851,Customer 1049,Customer 1049,2011-07-04,Unspecified,completed,62.60,0.00,United Kingdom
+852,Customer 0408,Customer 0408,2011-07-04,Unspecified,cancelled,5.95,0.00,United Kingdom
+853,Customer 0680,Customer 0680,2011-07-05,Unspecified,completed,17.40,0.00,United Kingdom
+854,Customer 1195,Customer 1195,2011-07-05,Unspecified,completed,129.64,0.00,United Kingdom
+855,Customer 0171,Customer 0171,2011-07-05,Unspecified,completed,396.90,0.00,United Kingdom
+856,Customer 0832,Customer 0832,2011-07-05,Unspecified,completed,532.94,0.00,United Kingdom
+857,Customer 0793,Customer 0793,2011-07-05,Unspecified,completed,19.92,0.00,United Kingdom
+858,Customer 0346,Customer 0346,2011-07-05,Unspecified,cancelled,139.80,0.00,United Kingdom
+859,Customer 0707,Customer 0707,2011-07-06,Unspecified,completed,148.95,0.00,United Kingdom
+860,Customer 0669,Customer 0669,2011-07-07,Unspecified,completed,433.25,0.00,United Kingdom
+861,Customer 1055,Customer 1055,2011-07-07,Unspecified,completed,285.83,0.00,United Kingdom
+862,Customer 0908,Customer 0908,2011-07-07,Unspecified,completed,346.38,0.00,United Kingdom
+863,Customer 0576,Customer 0576,2011-07-08,Unspecified,completed,252.37,0.00,United Kingdom
+864,Customer 0523,Customer 0523,2011-07-08,Unspecified,cancelled,16.25,0.00,United Kingdom
+865,Customer 0371,Customer 0371,2011-07-10,Unspecified,completed,909.60,0.00,United Kingdom
+866,Customer 0842,Customer 0842,2011-07-11,Unspecified,completed,299.70,0.00,United Kingdom
+867,Customer 0195,Customer 0195,2011-07-11,Unspecified,completed,1212.26,0.00,United Kingdom
+868,Customer 0415,Customer 0415,2011-07-11,Unspecified,completed,373.40,0.00,United Kingdom
+869,Customer 0062,Customer 0062,2011-07-11,Unspecified,completed,78.60,0.00,France
+870,Customer 0732,Customer 0732,2011-07-11,Unspecified,cancelled,7.50,0.00,United Kingdom
+871,Customer 0251,Customer 0251,2011-07-12,Unspecified,completed,116.55,0.00,United Kingdom
+872,Customer 0225,Customer 0225,2011-07-12,Unspecified,completed,515.30,0.00,United Kingdom
+873,Customer 1014,Customer 1014,2011-07-12,Unspecified,cancelled,3.18,0.00,United Kingdom
+874,Customer 0152,Customer 0152,2011-07-12,Unspecified,cancelled,5.20,0.00,United Kingdom
+875,Customer 0283,Customer 0283,2011-07-12,Unspecified,cancelled,1.45,0.00,United Kingdom
+876,Customer 0243,Customer 0243,2011-07-13,Unspecified,completed,15.00,0.00,United Kingdom
+877,Customer 0526,Customer 0526,2011-07-13,Unspecified,completed,406.23,0.00,United Kingdom
+878,Customer 0673,Customer 0673,2011-07-13,Unspecified,completed,243.25,0.00,United Kingdom
+879,Customer 1197,Customer 1197,2011-07-13,Unspecified,completed,35.60,0.00,United Kingdom
+880,Customer 0016,Customer 0016,2011-07-13,Unspecified,completed,61.20,0.00,Australia
+881,Customer 0213,Customer 0213,2011-07-14,Unspecified,completed,521.49,0.00,United Kingdom
+882,Customer 1112,Customer 1112,2011-07-14,Unspecified,completed,30.50,0.00,United Kingdom
+883,Customer 0444,Customer 0444,2011-07-14,Unspecified,cancelled,13.99,0.00,United Kingdom
+884,Customer 0242,Customer 0242,2011-07-15,Unspecified,completed,56.82,0.00,United Kingdom
+885,Customer 1170,Customer 1170,2011-07-15,Unspecified,completed,136.68,0.00,United Kingdom
+886,Customer 0142,Customer 0142,2011-07-15,Unspecified,completed,254.35,0.00,United Kingdom
+887,Customer 0770,Customer 0770,2011-07-15,Unspecified,completed,60.00,0.00,United Kingdom
+888,Customer 0603,Customer 0603,2011-07-15,Unspecified,completed,410.85,0.00,United Kingdom
+889,Customer 0797,Customer 0797,2011-07-17,Unspecified,completed,89.26,0.00,United Kingdom
+890,Customer 1119,Customer 1119,2011-07-17,Unspecified,completed,413.38,0.00,United Kingdom
+891,Customer 0519,Customer 0519,2011-07-17,Unspecified,completed,15.00,0.00,United Kingdom
+892,Customer 0525,Customer 0525,2011-07-18,Unspecified,completed,800.46,0.00,EIRE
+893,Customer 0370,Customer 0370,2011-07-18,Unspecified,completed,337.43,0.00,United Kingdom
+894,Customer 0419,Customer 0419,2011-07-18,Unspecified,completed,556.58,0.00,United Kingdom
+895,Customer 0806,Customer 0806,2011-07-18,Unspecified,cancelled,54.75,0.00,United Kingdom
+896,Customer 0419,Customer 0419,2011-07-18,Unspecified,cancelled,16.20,0.00,United Kingdom
+897,Customer 0564,Customer 0564,2011-07-18,Unspecified,cancelled,55.34,0.00,United Kingdom
+898,Customer 0614,Customer 0614,2011-07-18,Unspecified,cancelled,1592.49,0.00,United Kingdom
+899,Customer 0183,Customer 0183,2011-07-18,Unspecified,cancelled,611.86,0.00,United Kingdom
+900,Customer 1121,Customer 1121,2011-07-19,Unspecified,completed,232.05,0.00,United Kingdom
+901,Customer 0073,Customer 0073,2011-07-19,Unspecified,completed,431.66,0.00,Germany
+902,Customer 0857,Customer 0857,2011-07-19,Unspecified,completed,814.48,0.00,United Kingdom
+903,Customer 0167,Customer 0167,2011-07-19,Unspecified,cancelled,27.60,0.00,United Kingdom
+904,Customer 0430,Customer 0430,2011-07-19,Unspecified,cancelled,106.40,0.00,United Kingdom
+905,Customer 1072,Customer 1072,2011-07-20,Unspecified,completed,1532.76,0.00,United Kingdom
+906,Customer 0765,Customer 0765,2011-07-20,Unspecified,completed,534.34,0.00,United Kingdom
+907,Customer 0039,Customer 0039,2011-07-20,Unspecified,completed,348.29,0.00,Germany
+908,Customer 0755,Customer 0755,2011-07-20,Unspecified,completed,163.68,0.00,United Kingdom
+909,Customer 0785,Customer 0785,2011-07-20,Unspecified,cancelled,5.61,0.00,United Kingdom
+910,Customer 0502,Customer 0502,2011-07-21,Unspecified,completed,337.93,0.00,United Kingdom
+911,Customer 0350,Customer 0350,2011-07-21,Unspecified,completed,902.40,0.00,United Kingdom
+912,Customer 1078,Customer 1078,2011-07-21,Unspecified,completed,283.12,0.00,United Kingdom
+913,Customer 0401,Customer 0401,2011-07-21,Unspecified,completed,74.88,0.00,United Kingdom
+914,Customer 0171,Customer 0171,2011-07-21,Unspecified,completed,473.10,0.00,United Kingdom
+915,Customer 0767,Customer 0767,2011-07-21,Unspecified,completed,189.26,0.00,United Kingdom
+916,Customer 0559,Customer 0559,2011-07-21,Unspecified,completed,254.38,0.00,United Kingdom
+917,Customer 0296,Customer 0296,2011-07-21,Unspecified,completed,310.34,0.00,United Kingdom
+918,Customer 0525,Customer 0525,2011-07-21,Unspecified,completed,751.75,0.00,EIRE
+919,Customer 0211,Customer 0211,2011-07-21,Unspecified,completed,308.60,0.00,United Kingdom
+920,Customer 0720,Customer 0720,2011-07-21,Unspecified,completed,430.00,0.00,United Kingdom
+921,Customer 0444,Customer 0444,2011-07-21,Unspecified,cancelled,12.15,0.00,United Kingdom
+922,Customer 0271,Customer 0271,2011-07-21,Unspecified,cancelled,16.95,0.00,United Kingdom
+923,Customer 0237,Customer 0237,2011-07-21,Unspecified,cancelled,9.87,0.00,United Kingdom
+924,Customer 0514,Customer 0514,2011-07-22,Unspecified,completed,425.96,0.00,United Kingdom
+925,Customer 0907,Customer 0907,2011-07-22,Unspecified,completed,422.40,0.00,United Kingdom
+926,Customer 0744,Customer 0744,2011-07-22,Unspecified,completed,318.80,0.00,United Kingdom
+927,Customer 0657,Customer 0657,2011-07-22,Unspecified,completed,649.46,0.00,United Kingdom
+928,Customer 0912,Customer 0912,2011-07-22,Unspecified,cancelled,4.25,0.00,United Kingdom
+929,Customer 0351,Customer 0351,2011-07-22,Unspecified,cancelled,0.39,0.00,United Kingdom
+930,Customer 0626,Customer 0626,2011-07-24,Unspecified,completed,320.71,0.00,United Kingdom
+931,Customer 0432,Customer 0432,2011-07-24,Unspecified,completed,383.12,0.00,United Kingdom
+932,Customer 1088,Customer 1088,2011-07-24,Unspecified,completed,373.10,0.00,United Kingdom
+933,Customer 1079,Customer 1079,2011-07-24,Unspecified,completed,402.08,0.00,United Kingdom
+934,Customer 0412,Customer 0412,2011-07-25,Unspecified,completed,110.14,0.00,United Kingdom
+935,Customer 0115,Customer 0115,2011-07-25,Unspecified,completed,451.13,0.00,United Kingdom
+936,Customer 1052,Customer 1052,2011-07-26,Unspecified,completed,449.87,0.00,United Kingdom
+937,Customer 0515,Customer 0515,2011-07-26,Unspecified,completed,36.50,0.00,United Kingdom
+938,Customer 1118,Customer 1118,2011-07-26,Unspecified,completed,134.38,0.00,United Kingdom
+939,Customer 0021,Customer 0021,2011-07-26,Unspecified,cancelled,38.16,0.00,Australia
+940,Customer 0751,Customer 0751,2011-07-26,Unspecified,cancelled,15.60,0.00,United Kingdom
+941,Customer 0214,Customer 0214,2011-07-26,Unspecified,cancelled,10.20,0.00,United Kingdom
+942,Customer 0291,Customer 0291,2011-07-26,Unspecified,cancelled,6.70,0.00,United Kingdom
+943,Customer 0236,Customer 0236,2011-07-27,Unspecified,completed,794.58,0.00,United Kingdom
+944,Customer 0010,Customer 0010,2011-07-27,Unspecified,completed,1214.81,0.00,Belgium
+945,Customer 0451,Customer 0451,2011-07-28,Unspecified,completed,73.80,0.00,United Kingdom
+946,Customer 0921,Customer 0921,2011-07-28,Unspecified,completed,65.40,0.00,United Kingdom
+947,Customer 0714,Customer 0714,2011-07-28,Unspecified,completed,212.18,0.00,United Kingdom
+948,Customer 0217,Customer 0217,2011-07-28,Unspecified,completed,3301.38,0.00,United Kingdom
+949,Customer 1029,Customer 1029,2011-07-28,Unspecified,completed,3453.72,0.00,United Kingdom
+950,Customer 1012,Customer 1012,2011-07-28,Unspecified,completed,142.05,0.00,United Kingdom
+951,Customer 1132,Customer 1132,2011-07-28,Unspecified,completed,111.16,0.00,United Kingdom
+952,Customer 0677,Customer 0677,2011-07-28,Unspecified,cancelled,11.90,0.00,United Kingdom
+953,Customer 0173,Customer 0173,2011-07-29,Unspecified,completed,308.02,0.00,United Kingdom
+954,Customer 0149,Customer 0149,2011-07-29,Unspecified,completed,308.44,0.00,United Kingdom
+955,Customer 0644,Customer 0644,2011-07-31,Unspecified,completed,244.80,0.00,United Kingdom
+956,Customer 0134,Customer 0134,2011-07-31,Unspecified,completed,287.38,0.00,United Kingdom
+957,Customer 1111,Customer 1111,2011-07-31,Unspecified,completed,220.20,0.00,United Kingdom
+958,Customer 0024,Customer 0024,2011-07-31,Unspecified,completed,1325.23,0.00,Switzerland
+959,Customer 0529,Customer 0529,2011-08-01,Unspecified,completed,178.50,0.00,United Kingdom
+960,Customer 0952,Customer 0952,2011-08-01,Unspecified,completed,498.48,0.00,United Kingdom
+961,Customer 0043,Customer 0043,2011-08-01,Unspecified,completed,1089.18,0.00,Germany
+962,Customer 0992,Customer 0992,2011-08-01,Unspecified,completed,687.00,0.00,United Kingdom
+963,Customer 0872,Customer 0872,2011-08-02,Unspecified,completed,376.02,0.00,United Kingdom
+964,Customer 0295,Customer 0295,2011-08-02,Unspecified,completed,465.56,0.00,United Kingdom
+965,Customer 0756,Customer 0756,2011-08-03,Unspecified,completed,444.22,0.00,United Kingdom
+966,Customer 0743,Customer 0743,2011-08-03,Unspecified,completed,839.76,0.00,United Kingdom
+967,Customer 1157,Customer 1157,2011-08-03,Unspecified,completed,832.50,0.00,United Kingdom
+968,Customer 0571,Customer 0571,2011-08-03,Unspecified,completed,399.60,0.00,United Kingdom
+969,Customer 0579,Customer 0579,2011-08-03,Unspecified,cancelled,14.56,0.00,United Kingdom
+970,Customer 1014,Customer 1014,2011-08-04,Unspecified,completed,376.32,0.00,United Kingdom
+971,Customer 0501,Customer 0501,2011-08-04,Unspecified,completed,133.20,0.00,United Kingdom
+972,Customer 1050,Customer 1050,2011-08-04,Unspecified,completed,749.45,0.00,United Kingdom
+973,Customer 0068,Customer 0068,2011-08-04,Unspecified,completed,1062.84,0.00,Germany
+974,Customer 0224,Customer 0224,2011-08-04,Unspecified,completed,312.95,0.00,United Kingdom
+975,Customer 0925,Customer 0925,2011-08-05,Unspecified,completed,125.00,0.00,United Kingdom
+976,Customer 0294,Customer 0294,2011-08-07,Unspecified,completed,126.63,0.00,United Kingdom
+977,Customer 0933,Customer 0933,2011-08-07,Unspecified,completed,606.41,0.00,United Kingdom
+978,Customer 0657,Customer 0657,2011-08-07,Unspecified,completed,1444.66,0.00,United Kingdom
+979,Customer 0227,Customer 0227,2011-08-07,Unspecified,completed,263.19,0.00,United Kingdom
+980,Customer 0393,Customer 0393,2011-08-08,Unspecified,completed,1388.92,0.00,United Kingdom
+981,Customer 0785,Customer 0785,2011-08-08,Unspecified,cancelled,5.00,0.00,United Kingdom
+982,Customer 0934,Customer 0934,2011-08-08,Unspecified,cancelled,15.00,0.00,United Kingdom
+983,Customer 0292,Customer 0292,2011-08-09,Unspecified,completed,282.23,0.00,United Kingdom
+984,Customer 0425,Customer 0425,2011-08-09,Unspecified,completed,190.80,0.00,United Kingdom
+985,Customer 0890,Customer 0890,2011-08-09,Unspecified,completed,109.63,0.00,United Kingdom
+986,Customer 0807,Customer 0807,2011-08-09,Unspecified,cancelled,8.05,0.00,United Kingdom
+987,Customer 0418,Customer 0418,2011-08-10,Unspecified,completed,335.15,0.00,United Kingdom
+988,Customer 0948,Customer 0948,2011-08-10,Unspecified,completed,241.92,0.00,United Kingdom
+989,Customer 0652,Customer 0652,2011-08-10,Unspecified,completed,15.00,0.00,United Kingdom
+990,Customer 0522,Customer 0522,2011-08-10,Unspecified,cancelled,5.95,0.00,United Kingdom
+991,Customer 0190,Customer 0190,2011-08-11,Unspecified,completed,489.86,0.00,United Kingdom
+992,Customer 1098,Customer 1098,2011-08-11,Unspecified,completed,205.22,0.00,United Kingdom
+993,Customer 0189,Customer 0189,2011-08-11,Unspecified,cancelled,15.15,0.00,United Kingdom
+994,Customer 0403,Customer 0403,2011-08-11,Unspecified,cancelled,48.85,0.00,United Kingdom
+995,Customer 0728,Customer 0728,2011-08-12,Unspecified,completed,339.26,0.00,United Kingdom
+996,Customer 0728,Customer 0728,2011-08-12,Unspecified,completed,1069.20,0.00,United Kingdom
+997,Customer 0882,Customer 0882,2011-08-12,Unspecified,completed,337.00,0.00,United Kingdom
+998,Customer 0616,Customer 0616,2011-08-14,Unspecified,completed,334.85,0.00,United Kingdom
+999,Customer 0937,Customer 0937,2011-08-15,Unspecified,completed,234.17,0.00,United Kingdom
+1000,Customer 0368,Customer 0368,2011-08-15,Unspecified,completed,467.42,0.00,EIRE
+1001,Customer 0562,Customer 0562,2011-08-15,Unspecified,completed,191.14,0.00,United Kingdom
+1002,Customer 0436,Customer 0436,2011-08-16,Unspecified,completed,234.75,0.00,United Kingdom
+1003,Customer 0340,Customer 0340,2011-08-16,Unspecified,completed,153.20,0.00,United Kingdom
+1004,Customer 0423,Customer 0423,2011-08-16,Unspecified,completed,15.00,0.00,United Kingdom
+1005,Customer 1064,Customer 1064,2011-08-16,Unspecified,completed,338.95,0.00,United Kingdom
+1006,Customer 0374,Customer 0374,2011-08-16,Unspecified,cancelled,18.50,0.00,United Kingdom
+1007,Customer 1019,Customer 1019,2011-08-17,Unspecified,completed,124.93,0.00,United Kingdom
+1008,Customer 0636,Customer 0636,2011-08-17,Unspecified,completed,85.13,0.00,United Kingdom
+1009,Customer 0873,Customer 0873,2011-08-17,Unspecified,completed,291.53,0.00,United Kingdom
+1010,Customer 0766,Customer 0766,2011-08-18,Unspecified,completed,702.88,0.00,United Kingdom
+1011,Customer 0888,Customer 0888,2011-08-18,Unspecified,completed,567.62,0.00,United Kingdom
+1012,Customer 1090,Customer 1090,2011-08-18,Unspecified,completed,307.49,0.00,United Kingdom
+1013,Customer 0213,Customer 0213,2011-08-18,Unspecified,completed,346.20,0.00,United Kingdom
+1014,Customer 0787,Customer 0787,2011-08-18,Unspecified,completed,163.42,0.00,United Kingdom
+1015,Customer 0292,Customer 0292,2011-08-18,Unspecified,cancelled,11.75,0.00,United Kingdom
+1016,Customer 0525,Customer 0525,2011-08-18,Unspecified,cancelled,81.92,0.00,EIRE
+1017,Customer 0359,Customer 0359,2011-08-18,Unspecified,cancelled,2.95,0.00,United Kingdom
+1018,Customer 1004,Customer 1004,2011-08-18,Unspecified,cancelled,5.60,0.00,United Kingdom
+1019,Customer 0617,Customer 0617,2011-08-19,Unspecified,completed,288.18,0.00,United Kingdom
+1020,Customer 0462,Customer 0462,2011-08-19,Unspecified,completed,113.05,0.00,United Kingdom
+1021,Customer 0764,Customer 0764,2011-08-19,Unspecified,completed,315.98,0.00,United Kingdom
+1022,Customer 0198,Customer 0198,2011-08-19,Unspecified,completed,166.40,0.00,United Kingdom
+1023,Customer 0713,Customer 0713,2011-08-19,Unspecified,completed,69.28,0.00,United Kingdom
+1024,Customer 0042,Customer 0042,2011-08-19,Unspecified,cancelled,5.00,0.00,Germany
+1025,Customer 0005,Customer 0005,2011-08-19,Unspecified,cancelled,17.90,0.00,Belgium
+1026,Customer 0162,Customer 0162,2011-08-19,Unspecified,cancelled,30.00,0.00,United Kingdom
+1027,Customer 0954,Customer 0954,2011-08-21,Unspecified,completed,407.40,0.00,United Kingdom
+1028,Customer 1166,Customer 1166,2011-08-21,Unspecified,completed,399.59,0.00,United Kingdom
+1029,Customer 0542,Customer 0542,2011-08-21,Unspecified,completed,110.96,0.00,United Kingdom
+1030,Customer 0684,Customer 0684,2011-08-22,Unspecified,completed,137.22,0.00,United Kingdom
+1031,Customer 0856,Customer 0856,2011-08-22,Unspecified,completed,1388.27,0.00,United Kingdom
+1032,Customer 0377,Customer 0377,2011-08-22,Unspecified,completed,293.10,0.00,United Kingdom
+1033,Customer 0600,Customer 0600,2011-08-22,Unspecified,completed,508.00,0.00,United Kingdom
+1034,Customer 1069,Customer 1069,2011-08-22,Unspecified,completed,89.44,0.00,United Kingdom
+1035,Customer 0343,Customer 0343,2011-08-23,Unspecified,completed,765.90,0.00,United Kingdom
+1036,Customer 0874,Customer 0874,2011-08-23,Unspecified,completed,250.86,0.00,United Kingdom
+1037,Customer 0751,Customer 0751,2011-08-23,Unspecified,completed,308.66,0.00,United Kingdom
+1038,Customer 0070,Customer 0070,2011-08-24,Unspecified,completed,366.45,0.00,Germany
+1039,Customer 0283,Customer 0283,2011-08-24,Unspecified,completed,116.88,0.00,United Kingdom
+1040,Customer 0676,Customer 0676,2011-08-24,Unspecified,completed,1611.00,0.00,United Kingdom
+1041,Customer 0335,Customer 0335,2011-08-24,Unspecified,completed,391.68,0.00,United Kingdom
+1042,Customer 0052,Customer 0052,2011-08-24,Unspecified,completed,96.75,0.00,Germany
+1043,Customer 0691,Customer 0691,2011-08-24,Unspecified,completed,213.90,0.00,United Kingdom
+1044,Customer 1122,Customer 1122,2011-08-24,Unspecified,completed,22.50,0.00,United Kingdom
+1045,Customer 1083,Customer 1083,2011-08-25,Unspecified,completed,308.20,0.00,United Kingdom
+1046,Customer 0091,Customer 0091,2011-08-25,Unspecified,completed,1114.52,0.00,France
+1047,Customer 0854,Customer 0854,2011-08-25,Unspecified,completed,75.36,0.00,United Kingdom
+1048,Customer 0034,Customer 0034,2011-08-25,Unspecified,completed,378.00,0.00,Germany
+1049,Customer 0306,Customer 0306,2011-08-25,Unspecified,completed,322.32,0.00,United Kingdom
+1050,Customer 0092,Customer 0092,2011-08-25,Unspecified,completed,353.86,0.00,Sweden
+1051,Customer 0820,Customer 0820,2011-08-25,Unspecified,completed,184.00,0.00,United Kingdom
+1052,Customer 1187,Customer 1187,2011-08-25,Unspecified,cancelled,14.40,0.00,United Kingdom
+1053,Customer 0339,Customer 0339,2011-08-26,Unspecified,completed,130.99,0.00,United Kingdom
+1054,Customer 0298,Customer 0298,2011-08-26,Unspecified,completed,278.74,0.00,Germany
+1055,Customer 0611,Customer 0611,2011-08-26,Unspecified,completed,301.92,0.00,United Kingdom
+1056,Customer 0650,Customer 0650,2011-08-26,Unspecified,completed,15.00,0.00,United Kingdom
+1057,Customer 0462,Customer 0462,2011-08-26,Unspecified,cancelled,4.95,0.00,United Kingdom
+1058,Customer 0225,Customer 0225,2011-08-26,Unspecified,cancelled,13.16,0.00,United Kingdom
+1059,Customer 0650,Customer 0650,2011-08-28,Unspecified,completed,385.47,0.00,United Kingdom
+1060,Customer 0556,Customer 0556,2011-08-28,Unspecified,completed,312.98,0.00,United Kingdom
+1061,Customer 0641,Customer 0641,2011-08-28,Unspecified,completed,264.73,0.00,United Kingdom
+1062,Customer 1158,Customer 1158,2011-08-28,Unspecified,completed,301.93,0.00,United Kingdom
+1063,Customer 0089,Customer 0089,2011-08-30,Unspecified,completed,403.83,0.00,Germany
+1064,Customer 0629,Customer 0629,2011-08-31,Unspecified,completed,390.98,0.00,United Kingdom
+1065,Customer 0077,Customer 0077,2011-08-31,Unspecified,completed,1330.44,0.00,France
+1066,Customer 0995,Customer 0995,2011-08-31,Unspecified,completed,116.56,0.00,United Kingdom
+1067,Customer 0136,Customer 0136,2011-08-31,Unspecified,cancelled,11.25,0.00,United Kingdom
+1068,Customer 1029,Customer 1029,2011-08-31,Unspecified,cancelled,167.08,0.00,United Kingdom
+1069,Customer 1083,Customer 1083,2011-08-31,Unspecified,cancelled,42.40,0.00,United Kingdom
+1070,Customer 0751,Customer 0751,2011-08-31,Unspecified,cancelled,3.75,0.00,United Kingdom
+1071,Customer 0051,Customer 0051,2011-08-31,Unspecified,cancelled,32.62,0.00,Germany
+1072,Customer 0131,Customer 0131,2011-08-31,Unspecified,cancelled,3491.02,0.00,United Kingdom
+1073,Customer 0681,Customer 0681,2011-08-31,Unspecified,cancelled,67.20,0.00,United Kingdom
+1074,Customer 0754,Customer 0754,2011-09-01,Unspecified,completed,318.01,0.00,United Kingdom
+1075,Customer 0981,Customer 0981,2011-09-01,Unspecified,completed,111.03,0.00,United Kingdom
+1076,Customer 0172,Customer 0172,2011-09-01,Unspecified,completed,207.36,0.00,United Kingdom
+1077,Customer 0619,Customer 0619,2011-09-01,Unspecified,completed,386.74,0.00,United Kingdom
+1078,Customer 0489,Customer 0489,2011-09-01,Unspecified,completed,207.73,0.00,United Kingdom
+1079,Customer 0702,Customer 0702,2011-09-02,Unspecified,completed,112.86,0.00,United Kingdom
+1080,Customer 0771,Customer 0771,2011-09-02,Unspecified,completed,344.88,0.00,United Kingdom
+1081,Customer 0958,Customer 0958,2011-09-02,Unspecified,completed,162.72,0.00,United Kingdom
+1082,Customer 0869,Customer 0869,2011-09-02,Unspecified,completed,414.19,0.00,United Kingdom
+1083,Customer 0428,Customer 0428,2011-09-02,Unspecified,cancelled,7.03,0.00,United Kingdom
+1084,Customer 0899,Customer 0899,2011-09-04,Unspecified,completed,125.46,0.00,United Kingdom
+1085,Customer 0514,Customer 0514,2011-09-04,Unspecified,completed,554.21,0.00,United Kingdom
+1086,Customer 0357,Customer 0357,2011-09-04,Unspecified,completed,625.10,0.00,United Kingdom
+1087,Customer 0578,Customer 0578,2011-09-04,Unspecified,completed,316.84,0.00,United Kingdom
+1088,Customer 0852,Customer 0852,2011-09-04,Unspecified,completed,236.78,0.00,United Kingdom
+1089,Customer 0453,Customer 0453,2011-09-05,Unspecified,completed,538.80,0.00,United Kingdom
+1090,Customer 0285,Customer 0285,2011-09-05,Unspecified,completed,31.60,0.00,United Kingdom
+1091,Customer 1018,Customer 1018,2011-09-05,Unspecified,completed,591.30,0.00,United Kingdom
+1092,Customer 0876,Customer 0876,2011-09-05,Unspecified,completed,423.50,0.00,United Kingdom
+1093,Customer 0368,Customer 0368,2011-09-05,Unspecified,completed,50.00,0.00,EIRE
+1094,Customer 0368,Customer 0368,2011-09-05,Unspecified,completed,7480.06,0.00,EIRE
+1095,Customer 0304,Customer 0304,2011-09-05,Unspecified,completed,1298.18,0.00,United Kingdom
+1096,Customer 0244,Customer 0244,2011-09-05,Unspecified,completed,312.49,0.00,United Kingdom
+1097,Customer 0629,Customer 0629,2011-09-05,Unspecified,completed,299.16,0.00,United Kingdom
+1098,Customer 0193,Customer 0193,2011-09-05,Unspecified,completed,775.94,0.00,United Kingdom
+1099,Customer 0633,Customer 0633,2011-09-06,Unspecified,completed,2184.59,0.00,United Kingdom
+1100,Customer 0424,Customer 0424,2011-09-06,Unspecified,completed,301.80,0.00,United Kingdom
+1101,Customer 0579,Customer 0579,2011-09-06,Unspecified,completed,430.32,0.00,United Kingdom
+1102,Customer 0248,Customer 0248,2011-09-06,Unspecified,completed,99.00,0.00,United Kingdom
+1103,Customer 1194,Customer 1194,2011-09-06,Unspecified,completed,503.08,0.00,United Kingdom
+1104,Customer 0093,Customer 0093,2011-09-06,Unspecified,completed,358.84,0.00,Germany
+1105,Customer 0177,Customer 0177,2011-09-06,Unspecified,completed,64.00,0.00,United Kingdom
+1106,Customer 0551,Customer 0551,2011-09-07,Unspecified,completed,393.40,0.00,United Kingdom
+1107,Customer 0525,Customer 0525,2011-09-07,Unspecified,completed,1464.58,0.00,EIRE
+1108,Customer 0295,Customer 0295,2011-09-07,Unspecified,completed,1094.90,0.00,United Kingdom
+1109,Customer 1161,Customer 1161,2011-09-07,Unspecified,completed,89.64,0.00,United Kingdom
+1110,Customer 0361,Customer 0361,2011-09-08,Unspecified,completed,308.90,0.00,United Kingdom
+1111,Customer 0156,Customer 0156,2011-09-08,Unspecified,completed,360.48,0.00,United Kingdom
+1112,Customer 0259,Customer 0259,2011-09-08,Unspecified,completed,282.68,0.00,United Kingdom
+1113,Customer 0262,Customer 0262,2011-09-08,Unspecified,completed,371.70,0.00,United Kingdom
+1114,Customer 0989,Customer 0989,2011-09-08,Unspecified,completed,441.49,0.00,United Kingdom
+1115,Customer 0653,Customer 0653,2011-09-08,Unspecified,completed,74.40,0.00,United Kingdom
+1116,Customer 0046,Customer 0046,2011-09-08,Unspecified,completed,459.99,0.00,Spain
+1117,Customer 0625,Customer 0625,2011-09-08,Unspecified,completed,227.79,0.00,United Kingdom
+1118,Customer 0483,Customer 0483,2011-09-08,Unspecified,cancelled,8.25,0.00,United Kingdom
+1119,Customer 0761,Customer 0761,2011-09-09,Unspecified,completed,205.67,0.00,United Kingdom
+1120,Customer 0213,Customer 0213,2011-09-09,Unspecified,completed,493.40,0.00,United Kingdom
+1121,Customer 0591,Customer 0591,2011-09-09,Unspecified,completed,282.31,0.00,United Kingdom
+1122,Customer 0113,Customer 0113,2011-09-09,Unspecified,completed,1210.32,0.00,United Kingdom
+1123,Customer 0391,Customer 0391,2011-09-09,Unspecified,cancelled,10.25,0.00,United Kingdom
+1124,Customer 1177,Customer 1177,2011-09-09,Unspecified,cancelled,13.15,0.00,United Kingdom
+1125,Customer 1166,Customer 1166,2011-09-09,Unspecified,cancelled,12.75,0.00,United Kingdom
+1126,Customer 0800,Customer 0800,2011-09-09,Unspecified,cancelled,48.55,0.00,United Kingdom
+1127,Customer 0225,Customer 0225,2011-09-11,Unspecified,completed,174.84,0.00,United Kingdom
+1128,Customer 0714,Customer 0714,2011-09-11,Unspecified,completed,254.76,0.00,United Kingdom
+1129,Customer 0246,Customer 0246,2011-09-11,Unspecified,completed,11.97,0.00,United Kingdom
+1130,Customer 0635,Customer 0635,2011-09-11,Unspecified,completed,277.55,0.00,United Kingdom
+1131,Customer 0649,Customer 0649,2011-09-11,Unspecified,completed,231.56,0.00,United Kingdom
+1132,Customer 0140,Customer 0140,2011-09-11,Unspecified,completed,771.91,0.00,United Kingdom
+1133,Customer 0405,Customer 0405,2011-09-12,Unspecified,completed,656.23,0.00,United Kingdom
+1134,Customer 0704,Customer 0704,2011-09-12,Unspecified,completed,289.92,0.00,United Kingdom
+1135,Customer 0772,Customer 0772,2011-09-12,Unspecified,completed,547.02,0.00,United Kingdom
+1136,Customer 0539,Customer 0539,2011-09-12,Unspecified,completed,278.40,0.00,United Kingdom
+1137,Customer 0940,Customer 0940,2011-09-12,Unspecified,cancelled,9.90,0.00,United Kingdom
+1138,Customer 1190,Customer 1190,2011-09-12,Unspecified,cancelled,24.45,0.00,United Kingdom
+1139,Customer 1028,Customer 1028,2011-09-12,Unspecified,cancelled,16.00,0.00,United Kingdom
+1140,Customer 0964,Customer 0964,2011-09-13,Unspecified,completed,1658.90,0.00,United Kingdom
+1141,Customer 0221,Customer 0221,2011-09-13,Unspecified,completed,1024.08,0.00,United Kingdom
+1142,Customer 0810,Customer 0810,2011-09-13,Unspecified,completed,380.76,0.00,United Kingdom
+1143,Customer 1198,Customer 1198,2011-09-13,Unspecified,completed,4314.72,0.00,United Kingdom
+1144,Customer 0263,Customer 0263,2011-09-14,Unspecified,completed,185.22,0.00,United Kingdom
+1145,Customer 0188,Customer 0188,2011-09-14,Unspecified,completed,690.60,0.00,United Kingdom
+1146,Customer 1180,Customer 1180,2011-09-14,Unspecified,completed,378.00,0.00,United Kingdom
+1147,Customer 1156,Customer 1156,2011-09-14,Unspecified,completed,466.09,0.00,United Kingdom
+1148,Customer 0094,Customer 0094,2011-09-14,Unspecified,completed,357.32,0.00,France
+1149,Customer 0112,Customer 0112,2011-09-14,Unspecified,cancelled,29.90,0.00,United Kingdom
+1150,Customer 0421,Customer 0421,2011-09-14,Unspecified,cancelled,4.15,0.00,United Kingdom
+1151,Customer 0174,Customer 0174,2011-09-15,Unspecified,completed,202.56,0.00,United Kingdom
+1152,Customer 1025,Customer 1025,2011-09-15,Unspecified,completed,499.56,0.00,United Kingdom
+1153,Customer 0757,Customer 0757,2011-09-15,Unspecified,completed,680.28,0.00,United Kingdom
+1154,Customer 0621,Customer 0621,2011-09-15,Unspecified,completed,508.80,0.00,United Kingdom
+1155,Customer 1164,Customer 1164,2011-09-15,Unspecified,completed,6870.00,0.00,United Kingdom
+1156,Customer 0322,Customer 0322,2011-09-15,Unspecified,cancelled,6.60,0.00,United Kingdom
+1157,Customer 0180,Customer 0180,2011-09-15,Unspecified,cancelled,1.65,0.00,United Kingdom
+1158,Customer 0966,Customer 0966,2011-09-15,Unspecified,cancelled,54.10,0.00,United Kingdom
+1159,Customer 0563,Customer 0563,2011-09-15,Unspecified,cancelled,2.10,0.00,United Kingdom
+1160,Customer 0310,Customer 0310,2011-09-15,Unspecified,cancelled,13.45,0.00,United Kingdom
+1161,Customer 0686,Customer 0686,2011-09-15,Unspecified,cancelled,63.79,0.00,United Kingdom
+1162,Customer 0066,Customer 0066,2011-09-15,Unspecified,cancelled,29.85,0.00,France
+1163,Customer 0264,Customer 0264,2011-09-16,Unspecified,completed,428.34,0.00,United Kingdom
+1164,Customer 0362,Customer 0362,2011-09-16,Unspecified,completed,419.58,0.00,United Kingdom
+1165,Customer 0063,Customer 0063,2011-09-16,Unspecified,completed,282.90,0.00,Germany
+1166,Customer 0338,Customer 0338,2011-09-16,Unspecified,cancelled,23.35,0.00,United Kingdom
+1167,Customer 0639,Customer 0639,2011-09-18,Unspecified,completed,217.93,0.00,United Kingdom
+1168,Customer 0956,Customer 0956,2011-09-19,Unspecified,completed,545.78,0.00,United Kingdom
+1169,Customer 1192,Customer 1192,2011-09-19,Unspecified,completed,484.52,0.00,United Kingdom
+1170,Customer 0613,Customer 0613,2011-09-19,Unspecified,completed,765.15,0.00,United Kingdom
+1171,Customer 0486,Customer 0486,2011-09-19,Unspecified,completed,165.32,0.00,United Kingdom
+1172,Customer 0779,Customer 0779,2011-09-19,Unspecified,completed,10.00,0.00,United Kingdom
+1173,Customer 1148,Customer 1148,2011-09-19,Unspecified,completed,179.00,0.00,United Kingdom
+1174,Customer 0815,Customer 0815,2011-09-19,Unspecified,cancelled,2.95,0.00,United Kingdom
+1175,Customer 0624,Customer 0624,2011-09-19,Unspecified,cancelled,24.75,0.00,United Kingdom
+1176,Customer 0731,Customer 0731,2011-09-20,Unspecified,completed,552.60,0.00,United Kingdom
+1177,Customer 0822,Customer 0822,2011-09-20,Unspecified,completed,613.25,0.00,United Kingdom
+1178,Customer 1111,Customer 1111,2011-09-20,Unspecified,cancelled,12.75,0.00,United Kingdom
+1179,Customer 1196,Customer 1196,2011-09-21,Unspecified,completed,109.56,0.00,United Kingdom
+1180,Customer 0184,Customer 0184,2011-09-21,Unspecified,completed,313.30,0.00,United Kingdom
+1181,Customer 0319,Customer 0319,2011-09-21,Unspecified,completed,907.94,0.00,United Kingdom
+1182,Customer 0014,Customer 0014,2011-09-21,Unspecified,completed,4.95,0.00,Switzerland
+1183,Customer 0850,Customer 0850,2011-09-21,Unspecified,completed,322.80,0.00,United Kingdom
+1184,Customer 0277,Customer 0277,2011-09-21,Unspecified,completed,269.16,0.00,United Kingdom
+1185,Customer 0404,Customer 0404,2011-09-21,Unspecified,cancelled,9.90,0.00,United Kingdom
+1186,Customer 0805,Customer 0805,2011-09-22,Unspecified,completed,478.88,0.00,United Kingdom
+1187,Customer 0773,Customer 0773,2011-09-22,Unspecified,completed,159.00,0.00,United Kingdom
+1188,Customer 1164,Customer 1164,2011-09-22,Unspecified,completed,452.84,0.00,United Kingdom
+1189,Customer 0989,Customer 0989,2011-09-22,Unspecified,completed,248.70,0.00,United Kingdom
+1190,Customer 1053,Customer 1053,2011-09-22,Unspecified,completed,394.72,0.00,United Kingdom
+1191,Customer 0860,Customer 0860,2011-09-22,Unspecified,completed,0.40,0.00,United Kingdom
+1192,Customer 0759,Customer 0759,2011-09-22,Unspecified,completed,534.28,0.00,United Kingdom
+1193,Customer 0401,Customer 0401,2011-09-22,Unspecified,completed,1364.61,0.00,United Kingdom
+1194,Customer 0366,Customer 0366,2011-09-22,Unspecified,completed,300.60,0.00,United Kingdom
+1195,Customer 0676,Customer 0676,2011-09-22,Unspecified,cancelled,1326.00,0.00,United Kingdom
+1196,Customer 0860,Customer 0860,2011-09-22,Unspecified,cancelled,4.00,0.00,United Kingdom
+1197,Customer 0053,Customer 0053,2011-09-22,Unspecified,cancelled,18.00,0.00,France
+1198,Customer 0940,Customer 0940,2011-09-22,Unspecified,cancelled,12.75,0.00,United Kingdom
+1199,Customer 0892,Customer 0892,2011-09-23,Unspecified,completed,161.95,0.00,United Kingdom
+1200,Customer 0176,Customer 0176,2011-09-23,Unspecified,completed,259.17,0.00,United Kingdom
+1201,Customer 0708,Customer 0708,2011-09-23,Unspecified,completed,122.86,0.00,United Kingdom
+1202,Customer 0938,Customer 0938,2011-09-23,Unspecified,completed,344.33,0.00,United Kingdom
+1203,Customer 0780,Customer 0780,2011-09-23,Unspecified,completed,1824.79,0.00,United Kingdom
+1204,Customer 0216,Customer 0216,2011-09-23,Unspecified,completed,795.12,0.00,United Kingdom
+1205,Customer 0749,Customer 0749,2011-09-23,Unspecified,completed,717.36,0.00,United Kingdom
+1206,Customer 0474,Customer 0474,2011-09-23,Unspecified,completed,114.18,0.00,United Kingdom
+1207,Customer 0674,Customer 0674,2011-09-23,Unspecified,completed,315.31,0.00,United Kingdom
+1208,Customer 1023,Customer 1023,2011-09-23,Unspecified,cancelled,67.25,0.00,United Kingdom
+1209,Customer 0450,Customer 0450,2011-09-23,Unspecified,cancelled,32.75,0.00,United Kingdom
+1210,Customer 1085,Customer 1085,2011-09-25,Unspecified,completed,309.31,0.00,United Kingdom
+1211,Customer 0447,Customer 0447,2011-09-25,Unspecified,completed,485.63,0.00,United Kingdom
+1212,Customer 0082,Customer 0082,2011-09-25,Unspecified,completed,222.60,0.00,France
+1213,Customer 0337,Customer 0337,2011-09-25,Unspecified,completed,213.94,0.00,United Kingdom
+1214,Customer 0961,Customer 0961,2011-09-25,Unspecified,completed,2182.71,0.00,United Kingdom
+1215,Customer 0889,Customer 0889,2011-09-25,Unspecified,completed,446.56,0.00,United Kingdom
+1216,Customer 0106,Customer 0106,2011-09-25,Unspecified,completed,339.02,0.00,Portugal
+1217,Customer 0167,Customer 0167,2011-09-25,Unspecified,completed,234.60,0.00,United Kingdom
+1218,Customer 0970,Customer 0970,2011-09-25,Unspecified,completed,398.22,0.00,United Kingdom
+1219,Customer 0525,Customer 0525,2011-09-26,Unspecified,completed,418.22,0.00,EIRE
+1220,Customer 0111,Customer 0111,2011-09-26,Unspecified,completed,217.77,0.00,United Kingdom
+1221,Customer 0387,Customer 0387,2011-09-26,Unspecified,completed,93.87,0.00,United Kingdom
+1222,Customer 0508,Customer 0508,2011-09-26,Unspecified,cancelled,134.80,0.00,United Kingdom
+1223,Customer 1145,Customer 1145,2011-09-26,Unspecified,cancelled,0.79,0.00,United Kingdom
+1224,Customer 1147,Customer 1147,2011-09-27,Unspecified,completed,42.50,0.00,United Kingdom
+1225,Customer 0245,Customer 0245,2011-09-27,Unspecified,completed,152.20,0.00,United Kingdom
+1226,Customer 0145,Customer 0145,2011-09-27,Unspecified,completed,254.40,0.00,United Kingdom
+1227,Customer 0498,Customer 0498,2011-09-27,Unspecified,completed,304.30,0.00,United Kingdom
+1228,Customer 0253,Customer 0253,2011-09-27,Unspecified,completed,1693.70,0.00,United Kingdom
+1229,Customer 0253,Customer 0253,2011-09-27,Unspecified,completed,865.53,0.00,United Kingdom
+1230,Customer 0078,Customer 0078,2011-09-27,Unspecified,completed,189.20,0.00,France
+1231,Customer 0763,Customer 0763,2011-09-27,Unspecified,completed,305.54,0.00,United Kingdom
+1232,Customer 0550,Customer 0550,2011-09-27,Unspecified,completed,1001.40,0.00,United Kingdom
+1233,Customer 0509,Customer 0509,2011-09-27,Unspecified,completed,313.60,0.00,United Kingdom
+1234,Customer 0748,Customer 0748,2011-09-27,Unspecified,completed,134.16,0.00,United Kingdom
+1235,Customer 1048,Customer 1048,2011-09-27,Unspecified,completed,226.50,0.00,United Kingdom
+1236,Customer 0843,Customer 0843,2011-09-27,Unspecified,cancelled,4.95,0.00,United Kingdom
+1237,Customer 0433,Customer 0433,2011-09-27,Unspecified,cancelled,1.45,0.00,United Kingdom
+1238,Customer 0053,Customer 0053,2011-09-27,Unspecified,cancelled,11.70,0.00,France
+1239,Customer 0427,Customer 0427,2011-09-28,Unspecified,completed,462.45,0.00,United Kingdom
+1240,Customer 1116,Customer 1116,2011-09-28,Unspecified,completed,585.00,0.00,United Kingdom
+1241,Customer 0646,Customer 0646,2011-09-28,Unspecified,completed,138.03,0.00,United Kingdom
+1242,Customer 0746,Customer 0746,2011-09-28,Unspecified,completed,309.48,0.00,United Kingdom
+1243,Customer 0886,Customer 0886,2011-09-28,Unspecified,completed,192.24,0.00,United Kingdom
+1244,Customer 0745,Customer 0745,2011-09-28,Unspecified,completed,361.34,0.00,United Kingdom
+1245,Customer 0545,Customer 0545,2011-09-28,Unspecified,completed,219.86,0.00,United Kingdom
+1246,Customer 0473,Customer 0473,2011-09-28,Unspecified,completed,319.08,0.00,United Kingdom
+1247,Customer 0179,Customer 0179,2011-09-28,Unspecified,cancelled,17.00,0.00,United Kingdom
+1248,Customer 0420,Customer 0420,2011-09-28,Unspecified,cancelled,15.90,0.00,United Kingdom
+1249,Customer 0727,Customer 0727,2011-09-29,Unspecified,completed,271.88,0.00,United Kingdom
+1250,Customer 1063,Customer 1063,2011-09-29,Unspecified,completed,355.89,0.00,United Kingdom
+1251,Customer 0442,Customer 0442,2011-09-29,Unspecified,completed,411.55,0.00,United Kingdom
+1252,Customer 0718,Customer 0718,2011-09-29,Unspecified,completed,477.14,0.00,United Kingdom
+1253,Customer 0261,Customer 0261,2011-09-29,Unspecified,completed,502.44,0.00,United Kingdom
+1254,Customer 0061,Customer 0061,2011-09-29,Unspecified,completed,361.76,0.00,France
+1255,Customer 0178,Customer 0178,2011-09-29,Unspecified,completed,447.30,0.00,United Kingdom
+1256,Customer 0778,Customer 0778,2011-09-29,Unspecified,completed,210.18,0.00,United Kingdom
+1257,Customer 0716,Customer 0716,2011-09-29,Unspecified,completed,237.04,0.00,United Kingdom
+1258,Customer 0789,Customer 0789,2011-09-29,Unspecified,completed,493.76,0.00,United Kingdom
+1259,Customer 0280,Customer 0280,2011-09-29,Unspecified,cancelled,133.15,0.00,United Kingdom
+1260,Customer 0260,Customer 0260,2011-09-30,Unspecified,completed,258.46,0.00,United Kingdom
+1261,Customer 0299,Customer 0299,2011-09-30,Unspecified,completed,281.94,0.00,Germany
+1262,Customer 0076,Customer 0076,2011-09-30,Unspecified,completed,151.68,0.00,Sweden
+1263,Customer 0606,Customer 0606,2011-09-30,Unspecified,completed,350.30,0.00,United Kingdom
+1264,Customer 0201,Customer 0201,2011-09-30,Unspecified,completed,499.49,0.00,United Kingdom
+1265,Customer 0324,Customer 0324,2011-09-30,Unspecified,completed,227.41,0.00,United Kingdom
+1266,Customer 1138,Customer 1138,2011-09-30,Unspecified,completed,1272.00,0.00,United Kingdom
+1267,Customer 0096,Customer 0096,2011-09-30,Unspecified,completed,1192.50,0.00,France
+1268,Customer 0596,Customer 0596,2011-09-30,Unspecified,completed,340.98,0.00,United Kingdom
+1269,Customer 0620,Customer 0620,2011-09-30,Unspecified,completed,609.05,0.00,United Kingdom
+1270,Customer 0525,Customer 0525,2011-09-30,Unspecified,cancelled,84.20,0.00,EIRE
+1271,Customer 0525,Customer 0525,2011-09-30,Unspecified,cancelled,7.50,0.00,EIRE
+1272,Customer 0429,Customer 0429,2011-10-02,Unspecified,completed,306.73,0.00,United Kingdom
+1273,Customer 1154,Customer 1154,2011-10-03,Unspecified,completed,124.08,0.00,United Kingdom
+1274,Customer 0883,Customer 0883,2011-10-03,Unspecified,completed,480.20,0.00,United Kingdom
+1275,Customer 0558,Customer 0558,2011-10-03,Unspecified,completed,541.03,0.00,United Kingdom
+1276,Customer 0632,Customer 0632,2011-10-03,Unspecified,completed,305.00,0.00,United Kingdom
+1277,Customer 0377,Customer 0377,2011-10-03,Unspecified,cancelled,5.10,0.00,United Kingdom
+1278,Customer 1014,Customer 1014,2011-10-04,Unspecified,completed,520.32,0.00,United Kingdom
+1279,Customer 0945,Customer 0945,2011-10-04,Unspecified,completed,188.05,0.00,United Kingdom
+1280,Customer 0549,Customer 0549,2011-10-04,Unspecified,completed,244.06,0.00,United Kingdom
+1281,Customer 0781,Customer 0781,2011-10-04,Unspecified,completed,825.29,0.00,United Kingdom
+1282,Customer 0088,Customer 0088,2011-10-04,Unspecified,cancelled,7.05,0.00,Germany
+1283,Customer 0735,Customer 0735,2011-10-05,Unspecified,completed,105.30,0.00,United Kingdom
+1284,Customer 0027,Customer 0027,2011-10-05,Unspecified,completed,240.00,0.00,Germany
+1285,Customer 0016,Customer 0016,2011-10-05,Unspecified,completed,828.00,0.00,Australia
+1286,Customer 0656,Customer 0656,2011-10-05,Unspecified,completed,416.46,0.00,United Kingdom
+1287,Customer 0356,Customer 0356,2011-10-05,Unspecified,completed,363.18,0.00,United Kingdom
+1288,Customer 1015,Customer 1015,2011-10-05,Unspecified,completed,65.40,0.00,United Kingdom
+1289,Customer 1035,Customer 1035,2011-10-05,Unspecified,completed,139.30,0.00,United Kingdom
+1290,Customer 0107,Customer 0107,2011-10-05,Unspecified,completed,91.85,0.00,Netherlands
+1291,Customer 0493,Customer 0493,2011-10-05,Unspecified,completed,435.41,0.00,United Kingdom
+1292,Customer 0897,Customer 0897,2011-10-05,Unspecified,completed,332.30,0.00,United Kingdom
+1293,Customer 1109,Customer 1109,2011-10-05,Unspecified,completed,250.95,0.00,United Kingdom
+1294,Customer 0303,Customer 0303,2011-10-06,Unspecified,completed,312.98,0.00,United Kingdom
+1295,Customer 1021,Customer 1021,2011-10-06,Unspecified,completed,465.55,0.00,United Kingdom
+1296,Customer 0466,Customer 0466,2011-10-06,Unspecified,completed,610.91,0.00,United Kingdom
+1297,Customer 0687,Customer 0687,2011-10-06,Unspecified,completed,270.25,0.00,United Kingdom
+1298,Customer 0444,Customer 0444,2011-10-06,Unspecified,completed,167.46,0.00,United Kingdom
+1299,Customer 1106,Customer 1106,2011-10-06,Unspecified,completed,1044.09,0.00,United Kingdom
+1300,Customer 0128,Customer 0128,2011-10-06,Unspecified,completed,176.97,0.00,United Kingdom
+1301,Customer 0040,Customer 0040,2011-10-06,Unspecified,completed,157.00,0.00,France
+1302,Customer 1166,Customer 1166,2011-10-06,Unspecified,completed,397.63,0.00,United Kingdom
+1303,Customer 0984,Customer 0984,2011-10-06,Unspecified,completed,381.07,0.00,United Kingdom
+1304,Customer 0034,Customer 0034,2011-10-06,Unspecified,cancelled,29.90,0.00,Germany
+1305,Customer 0758,Customer 0758,2011-10-06,Unspecified,cancelled,4.16,0.00,United Kingdom
+1306,Customer 0333,Customer 0333,2011-10-06,Unspecified,cancelled,12.97,0.00,United Kingdom
+1307,Customer 0914,Customer 0914,2011-10-06,Unspecified,cancelled,12.81,0.00,United Kingdom
+1308,Customer 0212,Customer 0212,2011-10-06,Unspecified,cancelled,12.50,0.00,United Kingdom
+1309,Customer 0336,Customer 0336,2011-10-06,Unspecified,cancelled,25.20,0.00,United Kingdom
+1310,Customer 0984,Customer 0984,2011-10-06,Unspecified,cancelled,2.95,0.00,United Kingdom
+1311,Customer 0038,Customer 0038,2011-10-07,Unspecified,completed,340.84,0.00,Germany
+1312,Customer 0218,Customer 0218,2011-10-07,Unspecified,completed,439.56,0.00,United Kingdom
+1313,Customer 0097,Customer 0097,2011-10-07,Unspecified,completed,427.60,0.00,France
+1314,Customer 0605,Customer 0605,2011-10-07,Unspecified,completed,291.26,0.00,United Kingdom
+1315,Customer 0451,Customer 0451,2011-10-07,Unspecified,completed,264.62,0.00,United Kingdom
+1316,Customer 1040,Customer 1040,2011-10-07,Unspecified,completed,313.56,0.00,United Kingdom
+1317,Customer 0839,Customer 0839,2011-10-07,Unspecified,completed,228.46,0.00,United Kingdom
+1318,Customer 0609,Customer 0609,2011-10-07,Unspecified,cancelled,57.46,0.00,United Kingdom
+1319,Customer 0255,Customer 0255,2011-10-09,Unspecified,completed,121.26,0.00,United Kingdom
+1320,Customer 0200,Customer 0200,2011-10-09,Unspecified,completed,557.62,0.00,United Kingdom
+1321,Customer 1159,Customer 1159,2011-10-09,Unspecified,completed,167.67,0.00,United Kingdom
+1322,Customer 0506,Customer 0506,2011-10-09,Unspecified,completed,193.14,0.00,United Kingdom
+1323,Customer 0400,Customer 0400,2011-10-10,Unspecified,completed,477.50,0.00,United Kingdom
+1324,Customer 0936,Customer 0936,2011-10-10,Unspecified,completed,156.56,0.00,United Kingdom
+1325,Customer 0565,Customer 0565,2011-10-10,Unspecified,completed,300.76,0.00,United Kingdom
+1326,Customer 0175,Customer 0175,2011-10-10,Unspecified,cancelled,113.55,0.00,United Kingdom
+1327,Customer 0225,Customer 0225,2011-10-10,Unspecified,cancelled,11.25,0.00,United Kingdom
+1328,Customer 0701,Customer 0701,2011-10-11,Unspecified,completed,277.72,0.00,United Kingdom
+1329,Customer 0328,Customer 0328,2011-10-11,Unspecified,completed,371.66,0.00,United Kingdom
+1330,Customer 1059,Customer 1059,2011-10-11,Unspecified,completed,81.44,0.00,United Kingdom
+1331,Customer 0541,Customer 0541,2011-10-11,Unspecified,completed,148.45,0.00,United Kingdom
+1332,Customer 1069,Customer 1069,2011-10-11,Unspecified,completed,308.86,0.00,United Kingdom
+1333,Customer 0747,Customer 0747,2011-10-11,Unspecified,completed,75.60,0.00,United Kingdom
+1334,Customer 0610,Customer 0610,2011-10-11,Unspecified,completed,103.40,0.00,United Kingdom
+1335,Customer 0581,Customer 0581,2011-10-11,Unspecified,completed,300.95,0.00,United Kingdom
+1336,Customer 0136,Customer 0136,2011-10-11,Unspecified,completed,303.37,0.00,United Kingdom
+1337,Customer 0192,Customer 0192,2011-10-11,Unspecified,completed,382.35,0.00,United Kingdom
+1338,Customer 0583,Customer 0583,2011-10-11,Unspecified,cancelled,2.50,0.00,United Kingdom
+1339,Customer 0622,Customer 0622,2011-10-12,Unspecified,completed,211.00,0.00,United Kingdom
+1340,Customer 0525,Customer 0525,2011-10-12,Unspecified,completed,803.24,0.00,EIRE
+1341,Customer 0448,Customer 0448,2011-10-12,Unspecified,completed,146.00,0.00,United Kingdom
+1342,Customer 1133,Customer 1133,2011-10-12,Unspecified,completed,638.45,0.00,United Kingdom
+1343,Customer 0064,Customer 0064,2011-10-12,Unspecified,completed,153.12,0.00,France
+1344,Customer 0084,Customer 0084,2011-10-12,Unspecified,completed,303.10,0.00,France
+1345,Customer 1203,Customer 1203,2011-10-12,Unspecified,completed,110.38,0.00,United Kingdom
+1346,Customer 0569,Customer 0569,2011-10-12,Unspecified,completed,416.60,0.00,United Kingdom
+1347,Customer 0025,Customer 0025,2011-10-12,Unspecified,cancelled,14.45,0.00,Switzerland
+1348,Customer 0627,Customer 0627,2011-10-12,Unspecified,cancelled,102.00,0.00,United Kingdom
+1349,Customer 0627,Customer 0627,2011-10-12,Unspecified,cancelled,102.00,0.00,United Kingdom
+1350,Customer 0398,Customer 0398,2011-10-13,Unspecified,completed,359.60,0.00,United Kingdom
+1351,Customer 0536,Customer 0536,2011-10-13,Unspecified,completed,279.94,0.00,United Kingdom
+1352,Customer 0305,Customer 0305,2011-10-13,Unspecified,completed,1090.14,0.00,United Kingdom
+1353,Customer 0867,Customer 0867,2011-10-13,Unspecified,completed,106.92,0.00,United Kingdom
+1354,Customer 0537,Customer 0537,2011-10-13,Unspecified,completed,209.40,0.00,United Kingdom
+1355,Customer 0537,Customer 0537,2011-10-13,Unspecified,completed,15.00,0.00,United Kingdom
+1356,Customer 1040,Customer 1040,2011-10-13,Unspecified,cancelled,1.25,0.00,United Kingdom
+1357,Customer 0589,Customer 0589,2011-10-13,Unspecified,cancelled,16.25,0.00,United Kingdom
+1358,Customer 1073,Customer 1073,2011-10-14,Unspecified,completed,59.70,0.00,United Kingdom
+1359,Customer 0340,Customer 0340,2011-10-14,Unspecified,completed,306.03,0.00,United Kingdom
+1360,Customer 0421,Customer 0421,2011-10-14,Unspecified,completed,179.86,0.00,United Kingdom
+1361,Customer 0458,Customer 0458,2011-10-14,Unspecified,completed,145.21,0.00,United Kingdom
+1362,Customer 0054,Customer 0054,2011-10-14,Unspecified,cancelled,60.84,0.00,France
+1363,Customer 0297,Customer 0297,2011-10-14,Unspecified,cancelled,599.50,0.00,Germany
+1364,Customer 0700,Customer 0700,2011-10-14,Unspecified,cancelled,122.40,0.00,United Kingdom
+1365,Customer 0312,Customer 0312,2011-10-16,Unspecified,completed,1281.53,0.00,United Kingdom
+1366,Customer 0394,Customer 0394,2011-10-17,Unspecified,completed,214.45,0.00,United Kingdom
+1367,Customer 0310,Customer 0310,2011-10-17,Unspecified,completed,45.00,0.00,United Kingdom
+1368,Customer 0286,Customer 0286,2011-10-17,Unspecified,completed,330.63,0.00,United Kingdom
+1369,Customer 1117,Customer 1117,2011-10-17,Unspecified,completed,469.55,0.00,United Kingdom
+1370,Customer 0608,Customer 0608,2011-10-17,Unspecified,completed,173.97,0.00,United Kingdom
+1371,Customer 0950,Customer 0950,2011-10-17,Unspecified,completed,1283.96,0.00,United Kingdom
+1372,Customer 0801,Customer 0801,2011-10-17,Unspecified,completed,109.36,0.00,United Kingdom
+1373,Customer 0507,Customer 0507,2011-10-17,Unspecified,completed,144.65,0.00,United Kingdom
+1374,Customer 0250,Customer 0250,2011-10-17,Unspecified,completed,230.12,0.00,United Kingdom
+1375,Customer 0202,Customer 0202,2011-10-17,Unspecified,completed,305.36,0.00,United Kingdom
+1376,Customer 0742,Customer 0742,2011-10-17,Unspecified,cancelled,43.09,0.00,United Kingdom
+1377,Customer 0821,Customer 0821,2011-10-17,Unspecified,cancelled,20.00,0.00,United Kingdom
+1378,Customer 0316,Customer 0316,2011-10-18,Unspecified,completed,176.04,0.00,United Kingdom
+1379,Customer 0783,Customer 0783,2011-10-18,Unspecified,completed,359.30,0.00,United Kingdom
+1380,Customer 0730,Customer 0730,2011-10-18,Unspecified,completed,417.29,0.00,United Kingdom
+1381,Customer 0313,Customer 0313,2011-10-18,Unspecified,completed,322.10,0.00,United Kingdom
+1382,Customer 0337,Customer 0337,2011-10-18,Unspecified,completed,199.96,0.00,United Kingdom
+1383,Customer 0468,Customer 0468,2011-10-18,Unspecified,completed,47.10,0.00,United Kingdom
+1384,Customer 0004,Customer 0004,2011-10-18,Unspecified,completed,1043.78,0.00,Austria
+1385,Customer 0138,Customer 0138,2011-10-18,Unspecified,completed,269.76,0.00,United Kingdom
+1386,Customer 0821,Customer 0821,2011-10-18,Unspecified,completed,308.74,0.00,United Kingdom
+1387,Customer 1044,Customer 1044,2011-10-19,Unspecified,completed,28.20,0.00,United Kingdom
+1388,Customer 0848,Customer 0848,2011-10-19,Unspecified,completed,204.07,0.00,United Kingdom
+1389,Customer 0750,Customer 0750,2011-10-19,Unspecified,completed,1177.64,0.00,United Kingdom
+1390,Customer 1060,Customer 1060,2011-10-19,Unspecified,completed,384.42,0.00,United Kingdom
+1391,Customer 0060,Customer 0060,2011-10-19,Unspecified,completed,348.32,0.00,Spain
+1392,Customer 0685,Customer 0685,2011-10-19,Unspecified,completed,415.82,0.00,United Kingdom
+1393,Customer 0878,Customer 0878,2011-10-19,Unspecified,completed,450.37,0.00,United Kingdom
+1394,Customer 1032,Customer 1032,2011-10-19,Unspecified,cancelled,12.75,0.00,United Kingdom
+1395,Customer 1006,Customer 1006,2011-10-19,Unspecified,cancelled,29.88,0.00,United Kingdom
+1396,Customer 0786,Customer 0786,2011-10-20,Unspecified,completed,1035.45,0.00,United Kingdom
+1397,Customer 1025,Customer 1025,2011-10-20,Unspecified,completed,327.93,0.00,United Kingdom
+1398,Customer 1007,Customer 1007,2011-10-20,Unspecified,completed,1393.06,0.00,United Kingdom
+1399,Customer 0944,Customer 0944,2011-10-20,Unspecified,completed,314.49,0.00,United Kingdom
+1400,Customer 1096,Customer 1096,2011-10-20,Unspecified,completed,556.85,0.00,United Kingdom
+1401,Customer 0824,Customer 0824,2011-10-20,Unspecified,completed,339.10,0.00,United Kingdom
+1402,Customer 0438,Customer 0438,2011-10-20,Unspecified,completed,441.20,0.00,United Kingdom
+1403,Customer 0440,Customer 0440,2011-10-20,Unspecified,completed,83.20,0.00,United Kingdom
+1404,Customer 0791,Customer 0791,2011-10-20,Unspecified,completed,399.40,0.00,United Kingdom
+1405,Customer 0844,Customer 0844,2011-10-20,Unspecified,completed,203.96,0.00,United Kingdom
+1406,Customer 0575,Customer 0575,2011-10-20,Unspecified,cancelled,4.25,0.00,United Kingdom
+1407,Customer 0972,Customer 0972,2011-10-20,Unspecified,cancelled,6.65,0.00,United Kingdom
+1408,Customer 0678,Customer 0678,2011-10-21,Unspecified,completed,526.00,0.00,United Kingdom
+1409,Customer 1013,Customer 1013,2011-10-21,Unspecified,completed,112.18,0.00,United Kingdom
+1410,Customer 0407,Customer 0407,2011-10-21,Unspecified,completed,1161.36,0.00,United Kingdom
+1411,Customer 0330,Customer 0330,2011-10-21,Unspecified,completed,413.59,0.00,United Kingdom
+1412,Customer 0012,Customer 0012,2011-10-21,Unspecified,cancelled,18.00,0.00,Denmark
+1413,Customer 0366,Customer 0366,2011-10-21,Unspecified,cancelled,15.00,0.00,United Kingdom
+1414,Customer 0484,Customer 0484,2011-10-23,Unspecified,completed,119.73,0.00,United Kingdom
+1415,Customer 0817,Customer 0817,2011-10-23,Unspecified,completed,196.93,0.00,United Kingdom
+1416,Customer 0927,Customer 0927,2011-10-23,Unspecified,completed,300.28,0.00,United Kingdom
+1417,Customer 0869,Customer 0869,2011-10-23,Unspecified,completed,583.12,0.00,United Kingdom
+1418,Customer 0099,Customer 0099,2011-10-23,Unspecified,completed,20.08,0.00,United Kingdom
+1419,Customer 0467,Customer 0467,2011-10-23,Unspecified,completed,604.83,0.00,United Kingdom
+1420,Customer 0486,Customer 0486,2011-10-23,Unspecified,completed,118.31,0.00,United Kingdom
+1421,Customer 0900,Customer 0900,2011-10-24,Unspecified,completed,130.65,0.00,United Kingdom
+1422,Customer 0584,Customer 0584,2011-10-24,Unspecified,completed,53.90,0.00,United Kingdom
+1423,Customer 0656,Customer 0656,2011-10-24,Unspecified,completed,321.50,0.00,United Kingdom
+1424,Customer 0047,Customer 0047,2011-10-24,Unspecified,completed,401.30,0.00,Spain
+1425,Customer 0943,Customer 0943,2011-10-24,Unspecified,completed,430.80,0.00,United Kingdom
+1426,Customer 0999,Customer 0999,2011-10-24,Unspecified,completed,138.01,0.00,United Kingdom
+1427,Customer 0991,Customer 0991,2011-10-24,Unspecified,completed,698.39,0.00,United Kingdom
+1428,Customer 1183,Customer 1183,2011-10-24,Unspecified,cancelled,2.55,0.00,United Kingdom
+1429,Customer 0171,Customer 0171,2011-10-24,Unspecified,cancelled,5.64,0.00,United Kingdom
+1430,Customer 1034,Customer 1034,2011-10-24,Unspecified,cancelled,6.25,0.00,United Kingdom
+1431,Customer 0355,Customer 0355,2011-10-24,Unspecified,cancelled,425.14,0.00,United Kingdom
+1432,Customer 0240,Customer 0240,2011-10-25,Unspecified,completed,443.23,0.00,United Kingdom
+1433,Customer 1172,Customer 1172,2011-10-25,Unspecified,completed,80.46,0.00,United Kingdom
+1434,Customer 0719,Customer 0719,2011-10-25,Unspecified,completed,280.04,0.00,United Kingdom
+1435,Customer 0836,Customer 0836,2011-10-25,Unspecified,completed,479.40,0.00,United Kingdom
+1436,Customer 1052,Customer 1052,2011-10-25,Unspecified,completed,182.02,0.00,United Kingdom
+1437,Customer 0157,Customer 0157,2011-10-25,Unspecified,completed,355.94,0.00,United Kingdom
+1438,Customer 0331,Customer 0331,2011-10-25,Unspecified,completed,158.99,0.00,United Kingdom
+1439,Customer 0700,Customer 0700,2011-10-25,Unspecified,completed,292.25,0.00,United Kingdom
+1440,Customer 0269,Customer 0269,2011-10-26,Unspecified,completed,446.73,0.00,United Kingdom
+1441,Customer 0446,Customer 0446,2011-10-26,Unspecified,completed,72.13,0.00,United Kingdom
+1442,Customer 1084,Customer 1084,2011-10-26,Unspecified,completed,244.38,0.00,United Kingdom
+1443,Customer 0731,Customer 0731,2011-10-26,Unspecified,completed,431.60,0.00,United Kingdom
+1444,Customer 0605,Customer 0605,2011-10-26,Unspecified,completed,423.81,0.00,United Kingdom
+1445,Customer 0040,Customer 0040,2011-10-27,Unspecified,completed,228.22,0.00,France
+1446,Customer 0472,Customer 0472,2011-10-27,Unspecified,completed,4992.00,0.00,Netherlands
+1447,Customer 0726,Customer 0726,2011-10-27,Unspecified,completed,388.76,0.00,United Kingdom
+1448,Customer 0343,Customer 0343,2011-10-27,Unspecified,completed,813.15,0.00,United Kingdom
+1449,Customer 0203,Customer 0203,2011-10-27,Unspecified,completed,382.34,0.00,United Kingdom
+1450,Customer 0491,Customer 0491,2011-10-27,Unspecified,completed,141.12,0.00,United Kingdom
+1451,Customer 0044,Customer 0044,2011-10-27,Unspecified,cancelled,8322.12,0.00,France
+1452,Customer 0546,Customer 0546,2011-10-27,Unspecified,cancelled,39.90,0.00,United Kingdom
+1453,Customer 0855,Customer 0855,2011-10-28,Unspecified,completed,290.66,0.00,United Kingdom
+1454,Customer 0909,Customer 0909,2011-10-28,Unspecified,completed,377.65,0.00,United Kingdom
+1455,Customer 1205,Customer 1205,2011-10-28,Unspecified,completed,70.68,0.00,United Kingdom
+1456,Customer 0441,Customer 0441,2011-10-28,Unspecified,completed,675.53,0.00,United Kingdom
+1457,Customer 0388,Customer 0388,2011-10-28,Unspecified,completed,343.91,0.00,United Kingdom
+1458,Customer 1055,Customer 1055,2011-10-28,Unspecified,completed,118.90,0.00,United Kingdom
+1459,Customer 0088,Customer 0088,2011-10-28,Unspecified,completed,968.45,0.00,Germany
+1460,Customer 1110,Customer 1110,2011-10-28,Unspecified,completed,338.80,0.00,United Kingdom
+1461,Customer 0090,Customer 0090,2011-10-28,Unspecified,cancelled,8.50,0.00,Germany
+1462,Customer 0601,Customer 0601,2011-10-30,Unspecified,completed,463.82,0.00,United Kingdom
+1463,Customer 0932,Customer 0932,2011-10-30,Unspecified,completed,310.48,0.00,United Kingdom
+1464,Customer 0592,Customer 0592,2011-10-30,Unspecified,completed,246.85,0.00,United Kingdom
+1465,Customer 0487,Customer 0487,2011-10-30,Unspecified,completed,146.32,0.00,United Kingdom
+1466,Customer 0754,Customer 0754,2011-10-30,Unspecified,completed,490.17,0.00,United Kingdom
+1467,Customer 0175,Customer 0175,2011-10-30,Unspecified,completed,307.08,0.00,United Kingdom
+1468,Customer 0482,Customer 0482,2011-10-30,Unspecified,completed,274.56,0.00,United Kingdom
+1469,Customer 0369,Customer 0369,2011-10-30,Unspecified,completed,507.66,0.00,United Kingdom
+1470,Customer 0359,Customer 0359,2011-10-30,Unspecified,completed,33.00,0.00,United Kingdom
+1471,Customer 0299,Customer 0299,2011-10-31,Unspecified,completed,407.54,0.00,Germany
+1472,Customer 0189,Customer 0189,2011-10-31,Unspecified,completed,273.95,0.00,United Kingdom
+1473,Customer 1072,Customer 1072,2011-10-31,Unspecified,completed,764.32,0.00,United Kingdom
+1474,Customer 0372,Customer 0372,2011-10-31,Unspecified,completed,172.74,0.00,United Kingdom
+1475,Customer 0486,Customer 0486,2011-10-31,Unspecified,completed,15.00,0.00,United Kingdom
+1476,Customer 0508,Customer 0508,2011-10-31,Unspecified,cancelled,76.30,0.00,United Kingdom
+1477,Customer 0048,Customer 0048,2011-11-01,Unspecified,completed,120.00,0.00,Italy
+1478,Customer 0208,Customer 0208,2011-11-01,Unspecified,completed,329.37,0.00,United Kingdom
+1479,Customer 0904,Customer 0904,2011-11-01,Unspecified,completed,325.91,0.00,United Kingdom
+1480,Customer 0515,Customer 0515,2011-11-01,Unspecified,completed,1374.26,0.00,United Kingdom
+1481,Customer 1037,Customer 1037,2011-11-01,Unspecified,completed,342.59,0.00,United Kingdom
+1482,Customer 1079,Customer 1079,2011-11-01,Unspecified,completed,370.12,0.00,United Kingdom
+1483,Customer 1199,Customer 1199,2011-11-01,Unspecified,completed,171.20,0.00,United Kingdom
+1484,Customer 0480,Customer 0480,2011-11-01,Unspecified,completed,740.64,0.00,United Kingdom
+1485,Customer 1068,Customer 1068,2011-11-01,Unspecified,completed,569.82,0.00,United Kingdom
+1486,Customer 0694,Customer 0694,2011-11-02,Unspecified,completed,576.00,0.00,United Kingdom
+1487,Customer 1070,Customer 1070,2011-11-02,Unspecified,completed,211.47,0.00,United Kingdom
+1488,Customer 0239,Customer 0239,2011-11-02,Unspecified,completed,90.96,0.00,United Kingdom
+1489,Customer 0059,Customer 0059,2011-11-02,Unspecified,completed,85.92,0.00,Italy
+1490,Customer 0839,Customer 0839,2011-11-02,Unspecified,completed,302.00,0.00,United Kingdom
+1491,Customer 0462,Customer 0462,2011-11-02,Unspecified,completed,113.01,0.00,United Kingdom
+1492,Customer 0803,Customer 0803,2011-11-02,Unspecified,completed,633.58,0.00,United Kingdom
+1493,Customer 0462,Customer 0462,2011-11-02,Unspecified,cancelled,2.47,0.00,United Kingdom
+1494,Customer 0660,Customer 0660,2011-11-03,Unspecified,completed,114.20,0.00,United Kingdom
+1495,Customer 0640,Customer 0640,2011-11-03,Unspecified,completed,436.06,0.00,United Kingdom
+1496,Customer 0725,Customer 0725,2011-11-03,Unspecified,completed,579.21,0.00,United Kingdom
+1497,Customer 0916,Customer 0916,2011-11-03,Unspecified,completed,133.61,0.00,United Kingdom
+1498,Customer 0153,Customer 0153,2011-11-03,Unspecified,completed,347.35,0.00,United Kingdom
+1499,Customer 0651,Customer 0651,2011-11-03,Unspecified,completed,125.50,0.00,United Kingdom
+1500,Customer 0882,Customer 0882,2011-11-03,Unspecified,completed,309.01,0.00,United Kingdom
+1501,Customer 0729,Customer 0729,2011-11-03,Unspecified,completed,287.19,0.00,United Kingdom
+1502,Customer 0225,Customer 0225,2011-11-03,Unspecified,cancelled,63.13,0.00,United Kingdom
+1503,Customer 0635,Customer 0635,2011-11-03,Unspecified,cancelled,64.11,0.00,United Kingdom
+1504,Customer 0081,Customer 0081,2011-11-03,Unspecified,cancelled,68.26,0.00,France
+1505,Customer 0367,Customer 0367,2011-11-04,Unspecified,completed,352.46,0.00,United Kingdom
+1506,Customer 0978,Customer 0978,2011-11-04,Unspecified,completed,464.05,0.00,United Kingdom
+1507,Customer 1164,Customer 1164,2011-11-04,Unspecified,completed,5028.76,0.00,United Kingdom
+1508,Customer 0977,Customer 0977,2011-11-04,Unspecified,completed,16.54,0.00,United Kingdom
+1509,Customer 1177,Customer 1177,2011-11-04,Unspecified,completed,390.60,0.00,United Kingdom
+1510,Customer 0550,Customer 0550,2011-11-04,Unspecified,completed,2118.12,0.00,United Kingdom
+1511,Customer 0667,Customer 0667,2011-11-04,Unspecified,completed,307.95,0.00,United Kingdom
+1512,Customer 0534,Customer 0534,2011-11-04,Unspecified,completed,491.51,0.00,United Kingdom
+1513,Customer 0359,Customer 0359,2011-11-04,Unspecified,cancelled,50.08,0.00,United Kingdom
+1514,Customer 0561,Customer 0561,2011-11-04,Unspecified,cancelled,14.40,0.00,United Kingdom
+1515,Customer 0399,Customer 0399,2011-11-04,Unspecified,cancelled,1.70,0.00,United Kingdom
+1516,Customer 0929,Customer 0929,2011-11-06,Unspecified,completed,209.74,0.00,United Kingdom
+1517,Customer 0864,Customer 0864,2011-11-06,Unspecified,completed,493.62,0.00,United Kingdom
+1518,Customer 0819,Customer 0819,2011-11-06,Unspecified,completed,230.51,0.00,United Kingdom
+1519,Customer 0552,Customer 0552,2011-11-06,Unspecified,completed,553.10,0.00,United Kingdom
+1520,Customer 0478,Customer 0478,2011-11-06,Unspecified,completed,389.04,0.00,United Kingdom
+1521,Customer 0724,Customer 0724,2011-11-06,Unspecified,completed,439.88,0.00,United Kingdom
+1522,Customer 0525,Customer 0525,2011-11-07,Unspecified,completed,220.64,0.00,EIRE
+1523,Customer 0971,Customer 0971,2011-11-07,Unspecified,completed,24.96,0.00,United Kingdom
+1524,Customer 0902,Customer 0902,2011-11-07,Unspecified,completed,207.99,0.00,United Kingdom
+1525,Customer 0301,Customer 0301,2011-11-07,Unspecified,completed,269.10,0.00,United Kingdom
+1526,Customer 0089,Customer 0089,2011-11-07,Unspecified,completed,280.77,0.00,Germany
+1527,Customer 1105,Customer 1105,2011-11-07,Unspecified,completed,152.67,0.00,United Kingdom
+1528,Customer 0945,Customer 0945,2011-11-07,Unspecified,completed,167.01,0.00,United Kingdom
+1529,Customer 0272,Customer 0272,2011-11-07,Unspecified,completed,213.60,0.00,United Kingdom
+1530,Customer 0811,Customer 0811,2011-11-07,Unspecified,cancelled,24.41,0.00,United Kingdom
+1531,Customer 0998,Customer 0998,2011-11-08,Unspecified,completed,2328.84,0.00,United Kingdom
+1532,Customer 1189,Customer 1189,2011-11-08,Unspecified,completed,481.75,0.00,United Kingdom
+1533,Customer 0407,Customer 0407,2011-11-08,Unspecified,cancelled,39.90,0.00,United Kingdom
+1534,Customer 0160,Customer 0160,2011-11-09,Unspecified,completed,431.59,0.00,United Kingdom
+1535,Customer 0884,Customer 0884,2011-11-09,Unspecified,completed,310.90,0.00,United Kingdom
+1536,Customer 0504,Customer 0504,2011-11-09,Unspecified,completed,147.15,0.00,United Kingdom
+1537,Customer 0121,Customer 0121,2011-11-09,Unspecified,completed,188.14,0.00,United Kingdom
+1538,Customer 1075,Customer 1075,2011-11-09,Unspecified,completed,504.53,0.00,United Kingdom
+1539,Customer 1188,Customer 1188,2011-11-10,Unspecified,completed,321.37,0.00,United Kingdom
+1540,Customer 1038,Customer 1038,2011-11-10,Unspecified,completed,288.00,0.00,United Kingdom
+1541,Customer 0333,Customer 0333,2011-11-10,Unspecified,completed,128.88,0.00,United Kingdom
+1542,Customer 1099,Customer 1099,2011-11-10,Unspecified,completed,106.10,0.00,United Kingdom
+1543,Customer 0975,Customer 0975,2011-11-10,Unspecified,completed,350.02,0.00,United Kingdom
+1544,Customer 0851,Customer 0851,2011-11-10,Unspecified,completed,568.21,0.00,United Kingdom
+1545,Customer 1194,Customer 1194,2011-11-10,Unspecified,completed,343.80,0.00,United Kingdom
+1546,Customer 0939,Customer 0939,2011-11-10,Unspecified,completed,302.64,0.00,United Kingdom
+1547,Customer 1126,Customer 1126,2011-11-10,Unspecified,completed,110.38,0.00,United Kingdom
+1548,Customer 0525,Customer 0525,2011-11-10,Unspecified,completed,1003.03,0.00,EIRE
+1549,Customer 0196,Customer 0196,2011-11-10,Unspecified,completed,175.53,0.00,United Kingdom
+1550,Customer 0648,Customer 0648,2011-11-10,Unspecified,cancelled,8.85,0.00,United Kingdom
+1551,Customer 0028,Customer 0028,2011-11-10,Unspecified,cancelled,973.40,0.00,Germany
+1552,Customer 0297,Customer 0297,2011-11-11,Unspecified,completed,246.01,0.00,Germany
+1553,Customer 0347,Customer 0347,2011-11-11,Unspecified,completed,300.32,0.00,United Kingdom
+1554,Customer 0363,Customer 0363,2011-11-11,Unspecified,completed,1111.08,0.00,United Kingdom
+1555,Customer 0744,Customer 0744,2011-11-11,Unspecified,completed,504.24,0.00,United Kingdom
+1556,Customer 0862,Customer 0862,2011-11-11,Unspecified,completed,152.64,0.00,United Kingdom
+1557,Customer 0816,Customer 0816,2011-11-11,Unspecified,completed,184.26,0.00,United Kingdom
+1558,Customer 0031,Customer 0031,2011-11-11,Unspecified,completed,1136.68,0.00,Germany
+1559,Customer 0282,Customer 0282,2011-11-11,Unspecified,completed,491.86,0.00,United Kingdom
+1560,Customer 0263,Customer 0263,2011-11-11,Unspecified,cancelled,5.43,0.00,United Kingdom
+1561,Customer 0840,Customer 0840,2011-11-13,Unspecified,completed,509.23,0.00,United Kingdom
+1562,Customer 0818,Customer 0818,2011-11-13,Unspecified,completed,180.51,0.00,United Kingdom
+1563,Customer 0477,Customer 0477,2011-11-13,Unspecified,completed,107.95,0.00,United Kingdom
+1564,Customer 0439,Customer 0439,2011-11-13,Unspecified,completed,152.19,0.00,United Kingdom
+1565,Customer 0503,Customer 0503,2011-11-13,Unspecified,completed,175.31,0.00,United Kingdom
+1566,Customer 0234,Customer 0234,2011-11-13,Unspecified,completed,512.76,0.00,United Kingdom
+1567,Customer 0877,Customer 0877,2011-11-13,Unspecified,completed,155.24,0.00,United Kingdom
+1568,Customer 0915,Customer 0915,2011-11-13,Unspecified,completed,134.77,0.00,United Kingdom
+1569,Customer 0582,Customer 0582,2011-11-14,Unspecified,completed,310.08,0.00,United Kingdom
+1570,Customer 0613,Customer 0613,2011-11-14,Unspecified,completed,15.00,0.00,United Kingdom
+1571,Customer 0083,Customer 0083,2011-11-14,Unspecified,completed,736.58,0.00,France
+1572,Customer 1029,Customer 1029,2011-11-14,Unspecified,completed,3174.40,0.00,United Kingdom
+1573,Customer 0275,Customer 0275,2011-11-14,Unspecified,completed,3419.64,0.00,United Kingdom
+1574,Customer 0291,Customer 0291,2011-11-14,Unspecified,completed,915.40,0.00,United Kingdom
+1575,Customer 1169,Customer 1169,2011-11-14,Unspecified,completed,320.72,0.00,United Kingdom
+1576,Customer 0288,Customer 0288,2011-11-14,Unspecified,completed,374.25,0.00,United Kingdom
+1577,Customer 0564,Customer 0564,2011-11-14,Unspecified,completed,358.00,0.00,United Kingdom
+1578,Customer 0717,Customer 0717,2011-11-14,Unspecified,completed,261.32,0.00,United Kingdom
+1579,Customer 0531,Customer 0531,2011-11-14,Unspecified,completed,289.82,0.00,United Kingdom
+1580,Customer 0829,Customer 0829,2011-11-14,Unspecified,completed,484.38,0.00,United Kingdom
+1581,Customer 0007,Customer 0007,2011-11-14,Unspecified,completed,742.93,0.00,Austria
+1582,Customer 0302,Customer 0302,2011-11-14,Unspecified,completed,91.66,0.00,United Kingdom
+1583,Customer 0665,Customer 0665,2011-11-14,Unspecified,completed,243.14,0.00,United Kingdom
+1584,Customer 0721,Customer 0721,2011-11-15,Unspecified,completed,558.60,0.00,United Kingdom
+1585,Customer 0569,Customer 0569,2011-11-15,Unspecified,completed,696.24,0.00,United Kingdom
+1586,Customer 0052,Customer 0052,2011-11-15,Unspecified,completed,130.85,0.00,Germany
+1587,Customer 0437,Customer 0437,2011-11-15,Unspecified,completed,172.65,0.00,United Kingdom
+1588,Customer 0813,Customer 0813,2011-11-15,Unspecified,completed,136.32,0.00,United Kingdom
+1589,Customer 1182,Customer 1182,2011-11-15,Unspecified,completed,382.80,0.00,United Kingdom
+1590,Customer 0232,Customer 0232,2011-11-15,Unspecified,completed,835.97,0.00,United Kingdom
+1591,Customer 1044,Customer 1044,2011-11-16,Unspecified,completed,120.66,0.00,United Kingdom
+1592,Customer 0124,Customer 0124,2011-11-16,Unspecified,completed,408.66,0.00,United Kingdom
+1593,Customer 0875,Customer 0875,2011-11-16,Unspecified,completed,1115.52,0.00,United Kingdom
+1594,Customer 0946,Customer 0946,2011-11-16,Unspecified,completed,456.60,0.00,United Kingdom
+1595,Customer 0003,Customer 0003,2011-11-17,Unspecified,completed,58.35,0.00,Portugal
+1596,Customer 1002,Customer 1002,2011-11-17,Unspecified,completed,99.00,0.00,United Kingdom
+1597,Customer 1056,Customer 1056,2011-11-17,Unspecified,completed,7.80,0.00,United Kingdom
+1598,Customer 0512,Customer 0512,2011-11-17,Unspecified,completed,311.44,0.00,United Kingdom
+1599,Customer 0959,Customer 0959,2011-11-17,Unspecified,completed,780.20,0.00,United Kingdom
+1600,Customer 0968,Customer 0968,2011-11-17,Unspecified,completed,365.29,0.00,United Kingdom
+1601,Customer 1023,Customer 1023,2011-11-17,Unspecified,completed,145.00,0.00,United Kingdom
+1602,Customer 0421,Customer 0421,2011-11-17,Unspecified,completed,131.80,0.00,United Kingdom
+1603,Customer 0554,Customer 0554,2011-11-17,Unspecified,completed,99.70,0.00,United Kingdom
+1604,Customer 0834,Customer 0834,2011-11-17,Unspecified,completed,131.95,0.00,United Kingdom
+1605,Customer 0726,Customer 0726,2011-11-17,Unspecified,completed,59.00,0.00,United Kingdom
+1606,Customer 0013,Customer 0013,2011-11-17,Unspecified,completed,1794.05,0.00,Denmark
+1607,Customer 0087,Customer 0087,2011-11-17,Unspecified,cancelled,40.00,0.00,Finland
+1608,Customer 0206,Customer 0206,2011-11-18,Unspecified,completed,553.14,0.00,United Kingdom
+1609,Customer 0209,Customer 0209,2011-11-18,Unspecified,completed,316.45,0.00,United Kingdom
+1610,Customer 1149,Customer 1149,2011-11-18,Unspecified,completed,158.53,0.00,United Kingdom
+1611,Customer 0080,Customer 0080,2011-11-18,Unspecified,completed,374.68,0.00,France
+1612,Customer 0924,Customer 0924,2011-11-18,Unspecified,completed,323.10,0.00,United Kingdom
+1613,Customer 0553,Customer 0553,2011-11-18,Unspecified,completed,295.88,0.00,United Kingdom
+1614,Customer 0996,Customer 0996,2011-11-18,Unspecified,completed,197.63,0.00,United Kingdom
+1615,Customer 0630,Customer 0630,2011-11-18,Unspecified,completed,171.85,0.00,United Kingdom
+1616,Customer 0022,Customer 0022,2011-11-18,Unspecified,completed,198.60,0.00,France
+1617,Customer 0326,Customer 0326,2011-11-18,Unspecified,completed,102.12,0.00,United Kingdom
+1618,Customer 1140,Customer 1140,2011-11-18,Unspecified,completed,12.40,0.00,United Kingdom
+1619,Customer 0865,Customer 0865,2011-11-18,Unspecified,cancelled,4.41,0.00,United Kingdom
+1620,Customer 0151,Customer 0151,2011-11-18,Unspecified,cancelled,15.00,0.00,United Kingdom
+1621,Customer 0378,Customer 0378,2011-11-18,Unspecified,cancelled,3.30,0.00,United Kingdom
+1622,Customer 1202,Customer 1202,2011-11-18,Unspecified,cancelled,6.25,0.00,United Kingdom
+1623,Customer 0507,Customer 0507,2011-11-20,Unspecified,completed,110.95,0.00,United Kingdom
+1624,Customer 0891,Customer 0891,2011-11-20,Unspecified,completed,882.86,0.00,United Kingdom
+1625,Customer 0478,Customer 0478,2011-11-20,Unspecified,completed,248.85,0.00,United Kingdom
+1626,Customer 0142,Customer 0142,2011-11-20,Unspecified,completed,172.80,0.00,United Kingdom
+1627,Customer 0460,Customer 0460,2011-11-20,Unspecified,completed,125.99,0.00,United Kingdom
+1628,Customer 0893,Customer 0893,2011-11-20,Unspecified,completed,107.60,0.00,United Kingdom
+1629,Customer 0859,Customer 0859,2011-11-20,Unspecified,completed,118.98,0.00,United Kingdom
+1630,Customer 0919,Customer 0919,2011-11-20,Unspecified,completed,381.70,0.00,United Kingdom
+1631,Customer 0231,Customer 0231,2011-11-21,Unspecified,completed,343.14,0.00,United Kingdom
+1632,Customer 0525,Customer 0525,2011-11-21,Unspecified,completed,805.20,0.00,EIRE
+1633,Customer 0728,Customer 0728,2011-11-21,Unspecified,completed,1100.22,0.00,United Kingdom
+1634,Customer 0127,Customer 0127,2011-11-21,Unspecified,completed,467.11,0.00,United Kingdom
+1635,Customer 0035,Customer 0035,2011-11-21,Unspecified,completed,32.65,0.00,Germany
+1636,Customer 0836,Customer 0836,2011-11-21,Unspecified,completed,153.38,0.00,United Kingdom
+1637,Customer 0381,Customer 0381,2011-11-21,Unspecified,completed,172.60,0.00,United Kingdom
+1638,Customer 0960,Customer 0960,2011-11-21,Unspecified,completed,31.85,0.00,United Kingdom
+1639,Customer 0055,Customer 0055,2011-11-22,Unspecified,completed,414.25,0.00,Italy
+1640,Customer 0400,Customer 0400,2011-11-22,Unspecified,completed,580.38,0.00,United Kingdom
+1641,Customer 0235,Customer 0235,2011-11-22,Unspecified,completed,256.45,0.00,United Kingdom
+1642,Customer 0796,Customer 0796,2011-11-22,Unspecified,completed,202.95,0.00,United Kingdom
+1643,Customer 0191,Customer 0191,2011-11-22,Unspecified,completed,149.40,0.00,United Kingdom
+1644,Customer 0057,Customer 0057,2011-11-22,Unspecified,completed,196.94,0.00,Italy
+1645,Customer 0787,Customer 0787,2011-11-22,Unspecified,completed,184.40,0.00,United Kingdom
+1646,Customer 0998,Customer 0998,2011-11-22,Unspecified,cancelled,40.71,0.00,United Kingdom
+1647,Customer 1201,Customer 1201,2011-11-22,Unspecified,cancelled,175.92,0.00,United Kingdom
+1648,Customer 0824,Customer 0824,2011-11-22,Unspecified,cancelled,13.58,0.00,United Kingdom
+1649,Customer 0033,Customer 0033,2011-11-22,Unspecified,cancelled,80.00,0.00,Sweden
+1650,Customer 0692,Customer 0692,2011-11-23,Unspecified,completed,368.14,0.00,United Kingdom
+1651,Customer 0384,Customer 0384,2011-11-23,Unspecified,completed,243.80,0.00,United Kingdom
+1652,Customer 0472,Customer 0472,2011-11-23,Unspecified,completed,290.00,0.00,Netherlands
+1653,Customer 0472,Customer 0472,2011-11-23,Unspecified,completed,1835.96,0.00,Netherlands
+1654,Customer 0935,Customer 0935,2011-11-23,Unspecified,completed,131.40,0.00,United Kingdom
+1655,Customer 1080,Customer 1080,2011-11-23,Unspecified,completed,852.81,0.00,United Kingdom
+1656,Customer 0965,Customer 0965,2011-11-23,Unspecified,completed,85.00,0.00,United Kingdom
+1657,Customer 0349,Customer 0349,2011-11-23,Unspecified,completed,2396.33,0.00,United Kingdom
+1658,Customer 0858,Customer 0858,2011-11-23,Unspecified,completed,457.20,0.00,United Kingdom
+1659,Customer 0724,Customer 0724,2011-11-23,Unspecified,completed,417.05,0.00,United Kingdom
+1660,Customer 1104,Customer 1104,2011-11-23,Unspecified,completed,366.80,0.00,United Kingdom
+1661,Customer 0657,Customer 0657,2011-11-23,Unspecified,completed,886.86,0.00,United Kingdom
+1662,Customer 0099,Customer 0099,2011-11-23,Unspecified,completed,34.29,0.00,United Kingdom
+1663,Customer 0593,Customer 0593,2011-11-23,Unspecified,completed,256.80,0.00,United Kingdom
+1664,Customer 0349,Customer 0349,2011-11-23,Unspecified,cancelled,30.55,0.00,United Kingdom
+1665,Customer 0018,Customer 0018,2011-11-24,Unspecified,completed,178.48,0.00,Spain
+1666,Customer 0263,Customer 0263,2011-11-24,Unspecified,completed,220.20,0.00,United Kingdom
+1667,Customer 0099,Customer 0099,2011-11-24,Unspecified,completed,168.13,0.00,United Kingdom
+1668,Customer 0790,Customer 0790,2011-11-24,Unspecified,completed,521.21,0.00,United Kingdom
+1669,Customer 0701,Customer 0701,2011-11-24,Unspecified,completed,191.01,0.00,United Kingdom
+1670,Customer 0088,Customer 0088,2011-11-24,Unspecified,completed,183.50,0.00,Germany
+1671,Customer 0507,Customer 0507,2011-11-24,Unspecified,completed,189.80,0.00,United Kingdom
+1672,Customer 0682,Customer 0682,2011-11-25,Unspecified,completed,353.61,0.00,United Kingdom
+1673,Customer 1017,Customer 1017,2011-11-25,Unspecified,completed,261.11,0.00,United Kingdom
+1674,Customer 0771,Customer 0771,2011-11-25,Unspecified,completed,1909.62,0.00,United Kingdom
+1675,Customer 0989,Customer 0989,2011-11-25,Unspecified,completed,308.86,0.00,United Kingdom
+1676,Customer 0358,Customer 0358,2011-11-25,Unspecified,completed,397.35,0.00,United Kingdom
+1677,Customer 1095,Customer 1095,2011-11-25,Unspecified,completed,365.33,0.00,United Kingdom
+1678,Customer 0624,Customer 0624,2011-11-27,Unspecified,completed,687.86,0.00,United Kingdom
+1679,Customer 0723,Customer 0723,2011-11-27,Unspecified,completed,244.86,0.00,United Kingdom
+1680,Customer 1146,Customer 1146,2011-11-27,Unspecified,completed,165.00,0.00,United Kingdom
+1681,Customer 0123,Customer 0123,2011-11-28,Unspecified,completed,552.48,0.00,United Kingdom
+1682,Customer 1144,Customer 1144,2011-11-28,Unspecified,completed,41.01,0.00,United Kingdom
+1683,Customer 0802,Customer 0802,2011-11-28,Unspecified,completed,359.49,0.00,United Kingdom
+1684,Customer 1150,Customer 1150,2011-11-28,Unspecified,completed,267.40,0.00,United Kingdom
+1685,Customer 1005,Customer 1005,2011-11-28,Unspecified,completed,193.03,0.00,United Kingdom
+1686,Customer 0421,Customer 0421,2011-11-28,Unspecified,completed,161.40,0.00,United Kingdom
+1687,Customer 0740,Customer 0740,2011-11-28,Unspecified,completed,316.93,0.00,United Kingdom
+1688,Customer 0206,Customer 0206,2011-11-28,Unspecified,completed,485.96,0.00,United Kingdom
+1689,Customer 0225,Customer 0225,2011-11-28,Unspecified,completed,139.92,0.00,United Kingdom
+1690,Customer 0222,Customer 0222,2011-11-28,Unspecified,completed,217.81,0.00,United Kingdom
+1691,Customer 1103,Customer 1103,2011-11-28,Unspecified,completed,546.04,0.00,United Kingdom
+1692,Customer 0159,Customer 0159,2011-11-28,Unspecified,completed,371.74,0.00,United Kingdom
+1693,Customer 0323,Customer 0323,2011-11-28,Unspecified,completed,280.46,0.00,United Kingdom
+1694,Customer 0072,Customer 0072,2011-11-28,Unspecified,completed,491.12,0.00,France
+1695,Customer 0868,Customer 0868,2011-11-28,Unspecified,completed,216.00,0.00,United Kingdom
+1696,Customer 0865,Customer 0865,2011-11-28,Unspecified,cancelled,7.00,0.00,United Kingdom
+1697,Customer 0023,Customer 0023,2011-11-29,Unspecified,completed,262.50,0.00,Switzerland
+1698,Customer 0264,Customer 0264,2011-11-29,Unspecified,completed,29.88,0.00,United Kingdom
+1699,Customer 0264,Customer 0264,2011-11-29,Unspecified,completed,44.20,0.00,United Kingdom
+1700,Customer 0461,Customer 0461,2011-11-29,Unspecified,completed,213.96,0.00,United Kingdom
+1701,Customer 0679,Customer 0679,2011-11-29,Unspecified,completed,246.30,0.00,United Kingdom
+1702,Customer 0385,Customer 0385,2011-11-29,Unspecified,completed,197.10,0.00,United Kingdom
+1703,Customer 0373,Customer 0373,2011-11-29,Unspecified,completed,12.48,0.00,United Kingdom
+1704,Customer 0392,Customer 0392,2011-11-29,Unspecified,completed,490.68,0.00,United Kingdom
+1705,Customer 0153,Customer 0153,2011-11-29,Unspecified,completed,304.90,0.00,United Kingdom
+1706,Customer 0271,Customer 0271,2011-11-29,Unspecified,completed,424.29,0.00,United Kingdom
+1707,Customer 0229,Customer 0229,2011-11-29,Unspecified,completed,298.48,0.00,United Kingdom
+1708,Customer 0230,Customer 0230,2011-11-29,Unspecified,completed,218.47,0.00,United Kingdom
+1709,Customer 0488,Customer 0488,2011-11-29,Unspecified,completed,239.71,0.00,United Kingdom
+1710,Customer 0475,Customer 0475,2011-11-30,Unspecified,completed,287.64,0.00,United Kingdom
+1711,Customer 0678,Customer 0678,2011-11-30,Unspecified,completed,450.40,0.00,United Kingdom
+1712,Customer 0541,Customer 0541,2011-11-30,Unspecified,completed,295.91,0.00,United Kingdom
+1713,Customer 0481,Customer 0481,2011-11-30,Unspecified,completed,302.33,0.00,United Kingdom
+1714,Customer 1194,Customer 1194,2011-11-30,Unspecified,completed,320.04,0.00,United Kingdom
+1715,Customer 0886,Customer 0886,2011-11-30,Unspecified,cancelled,4.95,0.00,United Kingdom
+1716,Customer 0293,Customer 0293,2011-11-30,Unspecified,cancelled,6.36,0.00,United Kingdom
+1717,Customer 0494,Customer 0494,2011-11-30,Unspecified,cancelled,12.45,0.00,United Kingdom
+1718,Customer 0387,Customer 0387,2011-11-30,Unspecified,cancelled,9.95,0.00,United Kingdom
+1719,Customer 1042,Customer 1042,2011-11-30,Unspecified,cancelled,41.00,0.00,United Kingdom
+1720,Customer 0664,Customer 0664,2011-11-30,Unspecified,cancelled,91.27,0.00,United Kingdom
+1721,Customer 0365,Customer 0365,2011-12-01,Unspecified,completed,1225.16,0.00,United Kingdom
+1722,Customer 0201,Customer 0201,2011-12-01,Unspecified,completed,136.85,0.00,United Kingdom
+1723,Customer 0757,Customer 0757,2011-12-01,Unspecified,completed,315.61,0.00,United Kingdom
+1724,Customer 0126,Customer 0126,2011-12-01,Unspecified,completed,287.90,0.00,United Kingdom
+1725,Customer 0899,Customer 0899,2011-12-01,Unspecified,completed,148.54,0.00,United Kingdom
+1726,Customer 0781,Customer 0781,2011-12-01,Unspecified,completed,548.91,0.00,United Kingdom
+1727,Customer 1072,Customer 1072,2011-12-01,Unspecified,completed,520.66,0.00,United Kingdom
+1728,Customer 0402,Customer 0402,2011-12-01,Unspecified,completed,289.52,0.00,United Kingdom
+1729,Customer 0049,Customer 0049,2011-12-01,Unspecified,completed,277.02,0.00,France
+1730,Customer 0210,Customer 0210,2011-12-01,Unspecified,cancelled,16.60,0.00,United Kingdom
+1731,Customer 0407,Customer 0407,2011-12-01,Unspecified,cancelled,4.10,0.00,United Kingdom
+1732,Customer 0219,Customer 0219,2011-12-01,Unspecified,cancelled,34.15,0.00,United Kingdom
+1733,Customer 0443,Customer 0443,2011-12-01,Unspecified,cancelled,11.65,0.00,United Kingdom
+1734,Customer 0378,Customer 0378,2011-12-01,Unspecified,cancelled,3.30,0.00,United Kingdom
+1735,Customer 1048,Customer 1048,2011-12-01,Unspecified,cancelled,96.75,0.00,United Kingdom
+1736,Customer 1171,Customer 1171,2011-12-02,Unspecified,completed,232.00,0.00,United Kingdom
+1737,Customer 0058,Customer 0058,2011-12-02,Unspecified,completed,144.00,0.00,Finland
+1738,Customer 0256,Customer 0256,2011-12-02,Unspecified,completed,174.37,0.00,United Kingdom
+1739,Customer 0751,Customer 0751,2011-12-02,Unspecified,completed,318.06,0.00,United Kingdom
+1740,Customer 0141,Customer 0141,2011-12-02,Unspecified,completed,385.56,0.00,United Kingdom
+1741,Customer 1197,Customer 1197,2011-12-02,Unspecified,completed,894.25,0.00,United Kingdom
+1742,Customer 0327,Customer 0327,2011-12-02,Unspecified,completed,20.11,0.00,United Kingdom
+1743,Customer 1061,Customer 1061,2011-12-04,Unspecified,completed,339.45,0.00,United Kingdom
+1744,Customer 0962,Customer 0962,2011-12-04,Unspecified,completed,90.89,0.00,United Kingdom
+1745,Customer 1134,Customer 1134,2011-12-04,Unspecified,completed,389.84,0.00,United Kingdom
+1746,Customer 0213,Customer 0213,2011-12-04,Unspecified,completed,309.10,0.00,United Kingdom
+1747,Customer 1094,Customer 1094,2011-12-04,Unspecified,completed,113.32,0.00,United Kingdom
+1748,Customer 1108,Customer 1108,2011-12-04,Unspecified,completed,411.65,0.00,United Kingdom
+1749,Customer 1020,Customer 1020,2011-12-05,Unspecified,completed,286.80,0.00,United Kingdom
+1750,Customer 1041,Customer 1041,2011-12-05,Unspecified,completed,323.10,0.00,United Kingdom
+1751,Customer 0130,Customer 0130,2011-12-05,Unspecified,completed,325.74,0.00,United Kingdom
+1752,Customer 0598,Customer 0598,2011-12-05,Unspecified,completed,60.40,0.00,United Kingdom
+1753,Customer 0598,Customer 0598,2011-12-05,Unspecified,completed,202.62,0.00,United Kingdom
+1754,Customer 0910,Customer 0910,2011-12-05,Unspecified,completed,102.99,0.00,United Kingdom
+1755,Customer 0844,Customer 0844,2011-12-05,Unspecified,completed,918.16,0.00,United Kingdom
+1756,Customer 0274,Customer 0274,2011-12-05,Unspecified,completed,5.48,0.00,United Kingdom
+1757,Customer 1016,Customer 1016,2011-12-05,Unspecified,completed,199.29,0.00,United Kingdom
+1758,Customer 0734,Customer 0734,2011-12-05,Unspecified,cancelled,37.60,0.00,United Kingdom
+1759,Customer 0926,Customer 0926,2011-12-06,Unspecified,completed,205.94,0.00,United Kingdom
+1760,Customer 1089,Customer 1089,2011-12-06,Unspecified,completed,587.85,0.00,United Kingdom
+1761,Customer 0452,Customer 0452,2011-12-06,Unspecified,completed,61.20,0.00,United Kingdom
+1762,Customer 1129,Customer 1129,2011-12-06,Unspecified,completed,336.43,0.00,United Kingdom
+1763,Customer 0225,Customer 0225,2011-12-06,Unspecified,completed,417.00,0.00,United Kingdom
+1764,Customer 0833,Customer 0833,2011-12-06,Unspecified,completed,244.41,0.00,United Kingdom
+1765,Customer 0605,Customer 0605,2011-12-06,Unspecified,completed,429.36,0.00,United Kingdom
+1766,Customer 1191,Customer 1191,2011-12-06,Unspecified,completed,330.28,0.00,United Kingdom
+1767,Customer 0580,Customer 0580,2011-12-06,Unspecified,completed,706.64,0.00,United Kingdom
+1768,Customer 0005,Customer 0005,2011-12-06,Unspecified,completed,529.04,0.00,Belgium
+1769,Customer 0769,Customer 0769,2011-12-06,Unspecified,completed,509.40,0.00,United Kingdom
+1770,Customer 1175,Customer 1175,2011-12-06,Unspecified,completed,178.70,0.00,United Kingdom
+1771,Customer 0455,Customer 0455,2011-12-06,Unspecified,completed,168.63,0.00,United Kingdom
+1772,Customer 1177,Customer 1177,2011-12-06,Unspecified,cancelled,10.20,0.00,United Kingdom
+1773,Customer 0449,Customer 0449,2011-12-06,Unspecified,cancelled,32.05,0.00,United Kingdom
+1774,Customer 0452,Customer 0452,2011-12-06,Unspecified,cancelled,15.90,0.00,United Kingdom
+1775,Customer 0886,Customer 0886,2011-12-06,Unspecified,cancelled,2.95,0.00,United Kingdom
+1776,Customer 0835,Customer 0835,2011-12-07,Unspecified,completed,335.20,0.00,United Kingdom
+1777,Customer 0167,Customer 0167,2011-12-07,Unspecified,completed,361.80,0.00,United Kingdom
+1778,Customer 0502,Customer 0502,2011-12-07,Unspecified,completed,341.97,0.00,United Kingdom
+1779,Customer 0902,Customer 0902,2011-12-07,Unspecified,completed,217.33,0.00,United Kingdom
+1780,Customer 0985,Customer 0985,2011-12-07,Unspecified,completed,213.48,0.00,United Kingdom
+1781,Customer 0568,Customer 0568,2011-12-07,Unspecified,completed,212.40,0.00,United Kingdom
+1782,Customer 0568,Customer 0568,2011-12-07,Unspecified,completed,44.50,0.00,United Kingdom
+1783,Customer 0383,Customer 0383,2011-12-07,Unspecified,completed,161.03,0.00,United Kingdom
+1784,Customer 0832,Customer 0832,2011-12-07,Unspecified,completed,321.72,0.00,United Kingdom
+1785,Customer 0472,Customer 0472,2011-12-07,Unspecified,completed,10901.54,0.00,Netherlands
+1786,Customer 0026,Customer 0026,2011-12-07,Unspecified,cancelled,44.78,0.00,Spain
+1787,Customer 1115,Customer 1115,2011-12-08,Unspecified,completed,275.40,0.00,United Kingdom
+1788,Customer 0398,Customer 0398,2011-12-08,Unspecified,completed,537.89,0.00,United Kingdom
+1789,Customer 0928,Customer 0928,2011-12-08,Unspecified,completed,338.50,0.00,United Kingdom
+1790,Customer 0917,Customer 0917,2011-12-08,Unspecified,completed,123.12,0.00,United Kingdom
+1791,Customer 0628,Customer 0628,2011-12-08,Unspecified,completed,674.25,0.00,United Kingdom
+1792,Customer 0315,Customer 0315,2011-12-08,Unspecified,completed,154.05,0.00,United Kingdom
+1793,Customer 1164,Customer 1164,2011-12-08,Unspecified,completed,652.28,0.00,United Kingdom
+1794,Customer 0705,Customer 0705,2011-12-08,Unspecified,cancelled,52.50,0.00,United Kingdom
+1795,Customer 1036,Customer 1036,2011-12-09,Unspecified,completed,488.40,0.00,United Kingdom
+1796,Customer 1023,Customer 1023,2011-12-09,Unspecified,completed,415.60,0.00,United Kingdom
+1797,Customer 0839,Customer 0839,2011-12-09,Unspecified,completed,598.97,0.00,United Kingdom
+1798,Customer 0144,Customer 0144,2011-12-09,Unspecified,completed,485.00,0.00,United Kingdom
+1799,Customer 1164,Customer 1164,2011-12-09,Unspecified,completed,469.44,0.00,United Kingdom
+1800,Customer 0099,Customer 0099,2011-12-09,Unspecified,completed,94.11,0.00,United Kingdom

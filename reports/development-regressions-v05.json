@@ -1,0 +1,3789 @@
+{
+  "created": "2026-12-01T22:32:04.875514+00:00",
+  "kind": "known development regressions, not a held-out test",
+  "code_sha256": "0d1775ecb2a194bcd558b703b97ad226782567897d5393c173eaa8c4e29ea150",
+  "retrieval": "Query-dependent TF-IDF schema/rule/training-example retrieval on the original synthetic warehouse; differs from the uploaded-data all-rules context ablation.",
+  "paired_first_drafts": true,
+  "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "process_peak_rss_mb": 1972.6,
+  "variants": [
+    {
+      "name": "no_retrieval_no_repair",
+      "correct": 7,
+      "count": 12,
+      "repair_invoked": 0,
+      "warm_end_to_end_ms": {
+        "count": 11,
+        "mean": 14831.31,
+        "p50": 13820.11,
+        "p95": 20891.18
+      }
+    },
+    {
+      "name": "no_retrieval_repair",
+      "correct": 7,
+      "count": 12,
+      "repair_invoked": 2,
+      "warm_end_to_end_ms": {
+        "count": 11,
+        "mean": 16342.59,
+        "p50": 14572.1,
+        "p95": 25060.52
+      }
+    },
+    {
+      "name": "retrieval_no_repair",
+      "correct": 11,
+      "count": 12,
+      "repair_invoked": 0,
+      "warm_end_to_end_ms": {
+        "count": 12,
+        "mean": 18747.71,
+        "p50": 19497.6,
+        "p95": 24614.11
+      }
+    },
+    {
+      "name": "retrieval_repair",
+      "correct": 11,
+      "count": 12,
+      "repair_invoked": 0,
+      "warm_end_to_end_ms": {
+        "count": 12,
+        "mean": 18738.31,
+        "p50": 19478.89,
+        "p95": 24632.0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "overall",
+      "question": "Give me a single number for revenue earned after refunds across all completed purchases.",
+      "expected": [
+        [
+          810152.78
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": false,
+          "pipeline_rejected": false,
+          "first_draft_ms": 18553.98,
+          "cold_start": true,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 16403.96,
+            "total_ms": 18341.77,
+            "cold_start": true,
+            "model_load_ms": 1937.84,
+            "usage": {
+              "prompt_tokens": 371,
+              "completion_tokens": 107,
+              "total_tokens": 478
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 18548.2
+          },
+          "sql": "SELECT AVG(o.net_revenue) FROM orders AS o WHERE o.status = 'completed' AND o.refund_amount = 0",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 16403.96,
+            "total_ms": 18341.77,
+            "cold_start": true,
+            "model_load_ms": 1937.84,
+            "usage": {
+              "prompt_tokens": 371,
+              "completion_tokens": 107,
+              "total_tokens": 478
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 18548.2,
+            "attempts": [
+              {
+                "sql": "SELECT AVG(o.net_revenue) FROM orders o WHERE o.status = 'completed' AND o.refund_amount = 0",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "avg(o.net_revenue)"
+            ],
+            "rows": [
+              [
+                395.510726517904
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 61.56,
+          "end_to_end_ms": 18615.54,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": false,
+          "pipeline_rejected": false,
+          "first_draft_ms": 18553.98,
+          "cold_start": true,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 16403.96,
+            "total_ms": 18341.77,
+            "cold_start": true,
+            "model_load_ms": 1937.84,
+            "usage": {
+              "prompt_tokens": 371,
+              "completion_tokens": 107,
+              "total_tokens": 478
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 18548.2
+          },
+          "sql": "SELECT AVG(o.net_revenue) FROM orders AS o WHERE o.status = 'completed' AND o.refund_amount = 0",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 16403.96,
+            "total_ms": 18341.77,
+            "cold_start": true,
+            "model_load_ms": 1937.84,
+            "usage": {
+              "prompt_tokens": 371,
+              "completion_tokens": 107,
+              "total_tokens": 478
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 18548.2,
+            "attempts": [
+              {
+                "sql": "SELECT AVG(o.net_revenue) FROM orders o WHERE o.status = 'completed' AND o.refund_amount = 0",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "avg(o.net_revenue)"
+            ],
+            "rows": [
+              [
+                395.510726517904
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 60.35,
+          "end_to_end_ms": 18614.33,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 12616.11,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 12614.32,
+            "total_ms": 12614.29,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1023,
+              "completion_tokens": 68,
+              "total_tokens": 1091
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 12614.68
+          },
+          "sql": "SELECT ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 12614.32,
+            "total_ms": 12614.29,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1023,
+              "completion_tokens": 68,
+              "total_tokens": 1091
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 12614.68,
+            "attempts": [
+              {
+                "sql": "SELECT ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                810152.78
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 71.33,
+          "end_to_end_ms": 12687.45,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 12616.11,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 12614.32,
+            "total_ms": 12614.29,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1023,
+              "completion_tokens": 68,
+              "total_tokens": 1091
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 12614.68
+          },
+          "sql": "SELECT ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 12614.32,
+            "total_ms": 12614.29,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1023,
+              "completion_tokens": 68,
+              "total_tokens": 1091
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 12614.68,
+            "attempts": [
+              {
+                "sql": "SELECT ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                810152.78
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 62.91,
+          "end_to_end_ms": 12679.02,
+          "repair_invoked": false
+        }
+      ]
+    },
+    {
+      "case_id": "months",
+      "question": "List net sales for each calendar month in chronological order.",
+      "expected": [
+        [
+          "2025-01-01T00:00:00",
+          40577.31
+        ],
+        [
+          "2025-02-01T00:00:00",
+          47834.52
+        ],
+        [
+          "2025-03-01T00:00:00",
+          54462.49
+        ],
+        [
+          "2025-04-01T00:00:00",
+          52633.35
+        ],
+        [
+          "2025-05-01T00:00:00",
+          58705.85
+        ],
+        [
+          "2025-06-01T00:00:00",
+          62707.01
+        ],
+        [
+          "2025-07-01T00:00:00",
+          65610.33
+        ],
+        [
+          "2025-08-01T00:00:00",
+          78217.47
+        ],
+        [
+          "2025-09-01T00:00:00",
+          77332.43
+        ],
+        [
+          "2025-10-01T00:00:00",
+          86593.77
+        ],
+        [
+          "2025-11-01T00:00:00",
+          89831.42
+        ],
+        [
+          "2025-12-01T00:00:00",
+          95646.83
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": false,
+          "pipeline_rejected": false,
+          "first_draft_ms": 11624.94,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 11623.17,
+            "total_ms": 11623.13,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 97,
+              "total_tokens": 464
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 11623.62
+          },
+          "sql": "SELECT STRFTIME('%Y-%m', order_date) AS month, SUM(net_revenue) AS net_sales FROM orders WHERE status = 'completed' GROUP BY STRFTIME('%Y-%m', order_date) ORDER BY month",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 11623.17,
+            "total_ms": 11623.13,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 97,
+              "total_tokens": 464
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 11623.62,
+            "attempts": [
+              {
+                "sql": "SELECT strftime('%Y-%m', order_date) AS month, SUM(net_revenue) AS net_sales FROM orders WHERE status = 'completed' GROUP BY strftime('%Y-%m', order_date) ORDER BY month",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "month",
+              "net_sales"
+            ],
+            "rows": [
+              [
+                "2025-01",
+                40577.30999999998
+              ],
+              [
+                "2025-02",
+                47834.52
+              ],
+              [
+                "2025-03",
+                54462.48999999999
+              ],
+              [
+                "2025-04",
+                52633.35000000001
+              ],
+              [
+                "2025-05",
+                58705.85000000002
+              ],
+              [
+                "2025-06",
+                62707.010000000046
+              ],
+              [
+                "2025-07",
+                65610.32999999999
+              ],
+              [
+                "2025-08",
+                78217.47
+              ],
+              [
+                "2025-09",
+                77332.42999999996
+              ],
+              [
+                "2025-10",
+                86593.77000000005
+              ],
+              [
+                "2025-11",
+                89831.42000000003
+              ],
+              [
+                "2025-12",
+                95646.82999999996
+              ]
+            ],
+            "row_count": 12,
+            "truncated": false
+          },
+          "branch_ms": 70.9,
+          "end_to_end_ms": 11695.84,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": false,
+          "pipeline_rejected": false,
+          "first_draft_ms": 11624.94,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 11623.17,
+            "total_ms": 11623.13,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 97,
+              "total_tokens": 464
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 11623.62
+          },
+          "sql": "SELECT STRFTIME('%Y-%m', order_date) AS month, SUM(net_revenue) AS net_sales FROM orders WHERE status = 'completed' GROUP BY STRFTIME('%Y-%m', order_date) ORDER BY month",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 11623.17,
+            "total_ms": 11623.13,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 97,
+              "total_tokens": 464
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 11623.62,
+            "attempts": [
+              {
+                "sql": "SELECT strftime('%Y-%m', order_date) AS month, SUM(net_revenue) AS net_sales FROM orders WHERE status = 'completed' GROUP BY strftime('%Y-%m', order_date) ORDER BY month",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "month",
+              "net_sales"
+            ],
+            "rows": [
+              [
+                "2025-01",
+                40577.30999999998
+              ],
+              [
+                "2025-02",
+                47834.52
+              ],
+              [
+                "2025-03",
+                54462.48999999999
+              ],
+              [
+                "2025-04",
+                52633.35000000001
+              ],
+              [
+                "2025-05",
+                58705.85000000002
+              ],
+              [
+                "2025-06",
+                62707.010000000046
+              ],
+              [
+                "2025-07",
+                65610.32999999999
+              ],
+              [
+                "2025-08",
+                78217.47
+              ],
+              [
+                "2025-09",
+                77332.42999999996
+              ],
+              [
+                "2025-10",
+                86593.77000000005
+              ],
+              [
+                "2025-11",
+                89831.42000000003
+              ],
+              [
+                "2025-12",
+                95646.82999999996
+              ]
+            ],
+            "row_count": 12,
+            "truncated": false
+          },
+          "branch_ms": 56.25,
+          "end_to_end_ms": 11681.19,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 15471.65,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 15469.93,
+            "total_ms": 15469.9,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1045,
+              "completion_tokens": 89,
+              "total_tokens": 1134
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 15470.36
+          },
+          "sql": "SELECT DATE_TRUNC('MONTH', order_date) AS month, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders GROUP BY 1 ORDER BY 1",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 15469.93,
+            "total_ms": 15469.9,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1045,
+              "completion_tokens": 89,
+              "total_tokens": 1134
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 15470.36,
+            "attempts": [
+              {
+                "sql": "SELECT DATE_TRUNC('month', order_date) AS month, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders GROUP BY 1 ORDER BY 1",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "month",
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                "2025-01-01T00:00:00",
+                40577.31
+              ],
+              [
+                "2025-02-01T00:00:00",
+                47834.52
+              ],
+              [
+                "2025-03-01T00:00:00",
+                54462.49
+              ],
+              [
+                "2025-04-01T00:00:00",
+                52633.35
+              ],
+              [
+                "2025-05-01T00:00:00",
+                58705.85
+              ],
+              [
+                "2025-06-01T00:00:00",
+                62707.01
+              ],
+              [
+                "2025-07-01T00:00:00",
+                65610.33
+              ],
+              [
+                "2025-08-01T00:00:00",
+                78217.47
+              ],
+              [
+                "2025-09-01T00:00:00",
+                77332.43
+              ],
+              [
+                "2025-10-01T00:00:00",
+                86593.77
+              ],
+              [
+                "2025-11-01T00:00:00",
+                89831.42
+              ],
+              [
+                "2025-12-01T00:00:00",
+                95646.83
+              ]
+            ],
+            "row_count": 12,
+            "truncated": false
+          },
+          "branch_ms": 73.66,
+          "end_to_end_ms": 15545.31,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 15471.65,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 15469.93,
+            "total_ms": 15469.9,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1045,
+              "completion_tokens": 89,
+              "total_tokens": 1134
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 15470.36
+          },
+          "sql": "SELECT DATE_TRUNC('MONTH', order_date) AS month, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders GROUP BY 1 ORDER BY 1",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 15469.93,
+            "total_ms": 15469.9,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1045,
+              "completion_tokens": 89,
+              "total_tokens": 1134
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 15470.36,
+            "attempts": [
+              {
+                "sql": "SELECT DATE_TRUNC('month', order_date) AS month, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders GROUP BY 1 ORDER BY 1",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "month",
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                "2025-01-01T00:00:00",
+                40577.31
+              ],
+              [
+                "2025-02-01T00:00:00",
+                47834.52
+              ],
+              [
+                "2025-03-01T00:00:00",
+                54462.49
+              ],
+              [
+                "2025-04-01T00:00:00",
+                52633.35
+              ],
+              [
+                "2025-05-01T00:00:00",
+                58705.85
+              ],
+              [
+                "2025-06-01T00:00:00",
+                62707.01
+              ],
+              [
+                "2025-07-01T00:00:00",
+                65610.33
+              ],
+              [
+                "2025-08-01T00:00:00",
+                78217.47
+              ],
+              [
+                "2025-09-01T00:00:00",
+                77332.43
+              ],
+              [
+                "2025-10-01T00:00:00",
+                86593.77
+              ],
+              [
+                "2025-11-01T00:00:00",
+                89831.42
+              ],
+              [
+                "2025-12-01T00:00:00",
+                95646.83
+              ]
+            ],
+            "row_count": 12,
+            "truncated": false
+          },
+          "branch_ms": 62.4,
+          "end_to_end_ms": 15534.05,
+          "repair_invoked": false
+        }
+      ]
+    },
+    {
+      "case_id": "channels",
+      "question": "Compare net revenue for Web, Mobile, and Partner, highest revenue first.",
+      "expected": [
+        [
+          "Partner",
+          276454.43
+        ],
+        [
+          "Mobile",
+          269947.55
+        ],
+        [
+          "Web",
+          263750.8
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": false,
+          "pipeline_rejected": false,
+          "first_draft_ms": 22127.79,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 22125.74,
+            "total_ms": 22125.71,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 371,
+              "completion_tokens": 171,
+              "total_tokens": 542
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 22126.2
+          },
+          "sql": "SELECT c.region, c.segment, SUM(o.net_revenue) AS total_net_revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE o.channel IN ('Web', 'Mobile', 'Partner') AND o.status = 'completed' GROUP BY c.region, c.segment ORDER BY total_net_revenue DESC LIMIT 3",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 22125.74,
+            "total_ms": 22125.71,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 371,
+              "completion_tokens": 171,
+              "total_tokens": 542
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 22126.2,
+            "attempts": [
+              {
+                "sql": "SELECT c.region, c.segment, SUM(o.net_revenue) AS total_net_revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.channel IN ('Web', 'Mobile', 'Partner') AND o.status = 'completed' GROUP BY c.region, c.segment ORDER BY total_net_revenue DESC LIMIT 3",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "region",
+              "segment",
+              "total_net_revenue"
+            ],
+            "rows": [
+              [
+                "West",
+                "Consumer",
+                153612.77999999997
+              ],
+              [
+                "South",
+                "Consumer",
+                135817.12000000002
+              ],
+              [
+                "East",
+                "Consumer",
+                135474.05999999985
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false
+          },
+          "branch_ms": 82.63,
+          "end_to_end_ms": 22210.42,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": false,
+          "pipeline_rejected": false,
+          "first_draft_ms": 22127.79,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 22125.74,
+            "total_ms": 22125.71,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 371,
+              "completion_tokens": 171,
+              "total_tokens": 542
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 22126.2
+          },
+          "sql": "SELECT c.region, c.segment, SUM(o.net_revenue) AS total_net_revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE o.channel IN ('Web', 'Mobile', 'Partner') AND o.status = 'completed' GROUP BY c.region, c.segment ORDER BY total_net_revenue DESC LIMIT 3",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 22125.74,
+            "total_ms": 22125.71,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 371,
+              "completion_tokens": 171,
+              "total_tokens": 542
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 22126.2,
+            "attempts": [
+              {
+                "sql": "SELECT c.region, c.segment, SUM(o.net_revenue) AS total_net_revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.channel IN ('Web', 'Mobile', 'Partner') AND o.status = 'completed' GROUP BY c.region, c.segment ORDER BY total_net_revenue DESC LIMIT 3",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "region",
+              "segment",
+              "total_net_revenue"
+            ],
+            "rows": [
+              [
+                "West",
+                "Consumer",
+                153612.77999999997
+              ],
+              [
+                "South",
+                "Consumer",
+                135817.12000000002
+              ],
+              [
+                "East",
+                "Consumer",
+                135474.05999999985
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false
+          },
+          "branch_ms": 61.45,
+          "end_to_end_ms": 22189.24,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 21610.65,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 21608.97,
+            "total_ms": 21608.94,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1024,
+              "completion_tokens": 132,
+              "total_tokens": 1156
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 21609.37
+          },
+          "sql": "SELECT channel, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE channel IN ('Web', 'Mobile', 'Partner') GROUP BY channel ORDER BY net_revenue DESC, channel",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 21608.97,
+            "total_ms": 21608.94,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1024,
+              "completion_tokens": 132,
+              "total_tokens": 1156
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 21609.37,
+            "attempts": [
+              {
+                "sql": "SELECT channel, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE channel IN ('Web', 'Mobile', 'Partner') GROUP BY channel ORDER BY net_revenue DESC, channel",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "channel",
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                "Partner",
+                276454.43
+              ],
+              [
+                "Mobile",
+                269947.55
+              ],
+              [
+                "Web",
+                263750.8
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false
+          },
+          "branch_ms": 74.62,
+          "end_to_end_ms": 21685.27,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 21610.65,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 21608.97,
+            "total_ms": 21608.94,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1024,
+              "completion_tokens": 132,
+              "total_tokens": 1156
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 21609.37
+          },
+          "sql": "SELECT channel, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE channel IN ('Web', 'Mobile', 'Partner') GROUP BY channel ORDER BY net_revenue DESC, channel",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 21608.97,
+            "total_ms": 21608.94,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1024,
+              "completion_tokens": 132,
+              "total_tokens": 1156
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 21609.37,
+            "attempts": [
+              {
+                "sql": "SELECT channel, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE channel IN ('Web', 'Mobile', 'Partner') GROUP BY channel ORDER BY net_revenue DESC, channel",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "channel",
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                "Partner",
+                276454.43
+              ],
+              [
+                "Mobile",
+                269947.55
+              ],
+              [
+                "Web",
+                263750.8
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false
+          },
+          "branch_ms": 58.73,
+          "end_to_end_ms": 21669.38,
+          "repair_invoked": false
+        }
+      ]
+    },
+    {
+      "case_id": "geography",
+      "question": "Which customer regions brought in the most net revenue? List every region and its revenue in descending order.",
+      "expected": [
+        [
+          "West",
+          218549.45
+        ],
+        [
+          "East",
+          201311.94
+        ],
+        [
+          "South",
+          199542.94
+        ],
+        [
+          "North",
+          190748.45
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 14509.07,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 14507.37,
+            "total_ms": 14507.35,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 376,
+              "completion_tokens": 117,
+              "total_tokens": 493
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14507.7
+          },
+          "sql": "SELECT c.region, SUM(o.net_revenue) AS revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY c.region ORDER BY revenue DESC",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 14507.37,
+            "total_ms": 14507.35,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 376,
+              "completion_tokens": 117,
+              "total_tokens": 493
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14507.7,
+            "attempts": [
+              {
+                "sql": "SELECT c.region, SUM(o.net_revenue) AS revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY c.region ORDER BY revenue DESC",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "region",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "West",
+                218549.45000000007
+              ],
+              [
+                "East",
+                201311.93999999977
+              ],
+              [
+                "South",
+                199542.94000000006
+              ],
+              [
+                "North",
+                190748.4499999999
+              ]
+            ],
+            "row_count": 4,
+            "truncated": false
+          },
+          "branch_ms": 72.4,
+          "end_to_end_ms": 14581.48,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 14509.07,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 14507.37,
+            "total_ms": 14507.35,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 376,
+              "completion_tokens": 117,
+              "total_tokens": 493
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14507.7
+          },
+          "sql": "SELECT c.region, SUM(o.net_revenue) AS revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY c.region ORDER BY revenue DESC",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 14507.37,
+            "total_ms": 14507.35,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 376,
+              "completion_tokens": 117,
+              "total_tokens": 493
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14507.7,
+            "attempts": [
+              {
+                "sql": "SELECT c.region, SUM(o.net_revenue) AS revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY c.region ORDER BY revenue DESC",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "region",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "West",
+                218549.45000000007
+              ],
+              [
+                "East",
+                201311.93999999977
+              ],
+              [
+                "South",
+                199542.94000000006
+              ],
+              [
+                "North",
+                190748.4499999999
+              ]
+            ],
+            "row_count": 4,
+            "truncated": false
+          },
+          "branch_ms": 63.02,
+          "end_to_end_ms": 14572.1,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 19730.34,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 19728.66,
+            "total_ms": 19728.63,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1070,
+              "completion_tokens": 116,
+              "total_tokens": 1186
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19729.04
+          },
+          "sql": "SELECT c.region, ROUND(SUM(o.net_revenue), 2) AS net_revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id GROUP BY c.region ORDER BY net_revenue DESC, c.region",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 19728.66,
+            "total_ms": 19728.63,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1070,
+              "completion_tokens": 116,
+              "total_tokens": 1186
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19729.04,
+            "attempts": [
+              {
+                "sql": "SELECT c.region, ROUND(SUM(o.net_revenue), 2) AS net_revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.region ORDER BY net_revenue DESC, c.region",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "region",
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                "West",
+                218549.45
+              ],
+              [
+                "East",
+                201311.94
+              ],
+              [
+                "South",
+                199542.94
+              ],
+              [
+                "North",
+                190748.45
+              ]
+            ],
+            "row_count": 4,
+            "truncated": false
+          },
+          "branch_ms": 68.4,
+          "end_to_end_ms": 19798.74,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 19730.34,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 19728.66,
+            "total_ms": 19728.63,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1070,
+              "completion_tokens": 116,
+              "total_tokens": 1186
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19729.04
+          },
+          "sql": "SELECT c.region, ROUND(SUM(o.net_revenue), 2) AS net_revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id GROUP BY c.region ORDER BY net_revenue DESC, c.region",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 19728.66,
+            "total_ms": 19728.63,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1070,
+              "completion_tokens": 116,
+              "total_tokens": 1186
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19729.04,
+            "attempts": [
+              {
+                "sql": "SELECT c.region, ROUND(SUM(o.net_revenue), 2) AS net_revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.region ORDER BY net_revenue DESC, c.region",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "region",
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                "West",
+                218549.45
+              ],
+              [
+                "East",
+                201311.94
+              ],
+              [
+                "South",
+                199542.94
+              ],
+              [
+                "North",
+                190748.45
+              ]
+            ],
+            "row_count": 4,
+            "truncated": false
+          },
+          "branch_ms": 52.99,
+          "end_to_end_ms": 19783.34,
+          "repair_invoked": false
+        }
+      ]
+    },
+    {
+      "case_id": "top-three",
+      "question": "Name the top 3 customers by net revenue and show each customer's revenue.",
+      "expected": [
+        [
+          "Harper Patel",
+          22772.19
+        ],
+        [
+          "Riley Patel",
+          21791.3
+        ],
+        [
+          "Harper Brooks",
+          21623.18
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 15630.32,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 15628.58,
+            "total_ms": 15628.55,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 372,
+              "completion_tokens": 125,
+              "total_tokens": 497
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 15629.01
+          },
+          "sql": "SELECT c.customer_name, SUM(o.net_revenue) AS revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY c.customer_name ORDER BY revenue DESC LIMIT 3",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 15628.58,
+            "total_ms": 15628.55,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 372,
+              "completion_tokens": 125,
+              "total_tokens": 497
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 15629.01,
+            "attempts": [
+              {
+                "sql": "SELECT c.customer_name, SUM(o.net_revenue) AS revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY c.customer_name ORDER BY revenue DESC LIMIT 3",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "customer_name",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "Harper Patel",
+                22772.18999999999
+              ],
+              [
+                "Riley Patel",
+                21791.3
+              ],
+              [
+                "Harper Brooks",
+                21623.18
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false
+          },
+          "branch_ms": 76.67,
+          "end_to_end_ms": 15706.99,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 15630.32,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 15628.58,
+            "total_ms": 15628.55,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 372,
+              "completion_tokens": 125,
+              "total_tokens": 497
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 15629.01
+          },
+          "sql": "SELECT c.customer_name, SUM(o.net_revenue) AS revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY c.customer_name ORDER BY revenue DESC LIMIT 3",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 15628.58,
+            "total_ms": 15628.55,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 372,
+              "completion_tokens": 125,
+              "total_tokens": 497
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 15629.01,
+            "attempts": [
+              {
+                "sql": "SELECT c.customer_name, SUM(o.net_revenue) AS revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY c.customer_name ORDER BY revenue DESC LIMIT 3",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "customer_name",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "Harper Patel",
+                22772.18999999999
+              ],
+              [
+                "Riley Patel",
+                21791.3
+              ],
+              [
+                "Harper Brooks",
+                21623.18
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false
+          },
+          "branch_ms": 69.03,
+          "end_to_end_ms": 15699.35,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 23250.3,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 23248.6,
+            "total_ms": 23248.58,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1055,
+              "completion_tokens": 140,
+              "total_tokens": 1195
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 23248.98
+          },
+          "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) AS net_revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.customer_name ORDER BY net_revenue DESC LIMIT 3",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 23248.6,
+            "total_ms": 23248.58,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1055,
+              "completion_tokens": 140,
+              "total_tokens": 1195
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 23248.98,
+            "attempts": [
+              {
+                "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) AS net_revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.customer_name ORDER BY net_revenue DESC LIMIT 3",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "customer_name",
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                "Harper Patel",
+                22772.19
+              ],
+              [
+                "Riley Patel",
+                21791.3
+              ],
+              [
+                "Harper Brooks",
+                21623.18
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false
+          },
+          "branch_ms": 69.72,
+          "end_to_end_ms": 23320.01,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 23250.3,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 23248.6,
+            "total_ms": 23248.58,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1055,
+              "completion_tokens": 140,
+              "total_tokens": 1195
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 23248.98
+          },
+          "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) AS net_revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.customer_name ORDER BY net_revenue DESC LIMIT 3",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 23248.6,
+            "total_ms": 23248.58,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1055,
+              "completion_tokens": 140,
+              "total_tokens": 1195
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 23248.98,
+            "attempts": [
+              {
+                "sql": "SELECT c.customer_name, ROUND(SUM(o.net_revenue), 2) AS net_revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.customer_name ORDER BY net_revenue DESC LIMIT 3",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "customer_name",
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                "Harper Patel",
+                22772.19
+              ],
+              [
+                "Riley Patel",
+                21791.3
+              ],
+              [
+                "Harper Brooks",
+                21623.18
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false
+          },
+          "branch_ms": 106.36,
+          "end_to_end_ms": 23356.66,
+          "repair_invoked": false
+        }
+      ]
+    },
+    {
+      "case_id": "january",
+      "question": "How much net revenue did orders placed in January 2025 generate?",
+      "expected": [
+        [
+          40577.31
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 16314.32,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 16312.63,
+            "total_ms": 16312.61,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 372,
+              "completion_tokens": 130,
+              "total_tokens": 502
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 16313.03
+          },
+          "sql": "SELECT SUM(o.net_revenue) FROM orders AS o WHERE o.order_date BETWEEN '2025-01-01' AND '2025-01-31' AND o.status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 16312.63,
+            "total_ms": 16312.61,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 372,
+              "completion_tokens": 130,
+              "total_tokens": 502
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 16313.03,
+            "attempts": [
+              {
+                "sql": "SELECT SUM(o.net_revenue) FROM orders o WHERE o.order_date BETWEEN '2025-01-01' AND '2025-01-31' AND o.status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "sum(o.net_revenue)"
+            ],
+            "rows": [
+              [
+                40577.30999999998
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 66.64,
+          "end_to_end_ms": 16380.96,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 16314.32,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 16312.63,
+            "total_ms": 16312.61,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 372,
+              "completion_tokens": 130,
+              "total_tokens": 502
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 16313.03
+          },
+          "sql": "SELECT SUM(o.net_revenue) FROM orders AS o WHERE o.order_date BETWEEN '2025-01-01' AND '2025-01-31' AND o.status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 16312.63,
+            "total_ms": 16312.61,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 372,
+              "completion_tokens": 130,
+              "total_tokens": 502
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 16313.03,
+            "attempts": [
+              {
+                "sql": "SELECT SUM(o.net_revenue) FROM orders o WHERE o.order_date BETWEEN '2025-01-01' AND '2025-01-31' AND o.status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "sum(o.net_revenue)"
+            ],
+            "rows": [
+              [
+                40577.30999999998
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 53.91,
+          "end_to_end_ms": 16368.23,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": false,
+          "pipeline_rejected": false,
+          "first_draft_ms": 20403.67,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 20401.78,
+            "total_ms": 20401.76,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1065,
+              "completion_tokens": 127,
+              "total_tokens": 1192
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 20402.25
+          },
+          "sql": "SELECT DATE_TRUNC('MONTH', order_date) AS month, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE order_date = '2025-01-01' GROUP BY 1 ORDER BY 1",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 20401.78,
+            "total_ms": 20401.76,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1065,
+              "completion_tokens": 127,
+              "total_tokens": 1192
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 20402.25,
+            "attempts": [
+              {
+                "sql": "SELECT DATE_TRUNC('month', order_date) AS month, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE order_date = '2025-01-01' GROUP BY 1 ORDER BY 1",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "month",
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                "2025-01-01T00:00:00",
+                1826.98
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 63.89,
+          "end_to_end_ms": 20467.56,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": false,
+          "pipeline_rejected": false,
+          "first_draft_ms": 20403.67,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 20401.78,
+            "total_ms": 20401.76,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1065,
+              "completion_tokens": 127,
+              "total_tokens": 1192
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 20402.25
+          },
+          "sql": "SELECT DATE_TRUNC('MONTH', order_date) AS month, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE order_date = '2025-01-01' GROUP BY 1 ORDER BY 1",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 20401.78,
+            "total_ms": 20401.76,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1065,
+              "completion_tokens": 127,
+              "total_tokens": 1192
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 20402.25,
+            "attempts": [
+              {
+                "sql": "SELECT DATE_TRUNC('month', order_date) AS month, ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE order_date = '2025-01-01' GROUP BY 1 ORDER BY 1",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "month",
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                "2025-01-01T00:00:00",
+                1826.98
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 54.38,
+          "end_to_end_ms": 20458.05,
+          "repair_invoked": false
+        }
+      ]
+    },
+    {
+      "case_id": "web",
+      "question": "Calculate total net revenue from the Web channel only.",
+      "expected": [
+        [
+          263750.8
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 13385.76,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13384.18,
+            "total_ms": 13384.15,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 366,
+              "completion_tokens": 110,
+              "total_tokens": 476
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13384.48
+          },
+          "sql": "SELECT SUM(o.net_revenue) FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE o.channel = 'Web' AND o.status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13384.18,
+            "total_ms": 13384.15,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 366,
+              "completion_tokens": 110,
+              "total_tokens": 476
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13384.48,
+            "attempts": [
+              {
+                "sql": "SELECT SUM(o.net_revenue) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.channel = 'Web' AND o.status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "sum(o.net_revenue)"
+            ],
+            "rows": [
+              [
+                263750.80000000016
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 71.01,
+          "end_to_end_ms": 13456.77,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 13385.76,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13384.18,
+            "total_ms": 13384.15,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 366,
+              "completion_tokens": 110,
+              "total_tokens": 476
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13384.48
+          },
+          "sql": "SELECT SUM(o.net_revenue) FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE o.channel = 'Web' AND o.status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13384.18,
+            "total_ms": 13384.15,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 366,
+              "completion_tokens": 110,
+              "total_tokens": 476
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13384.48,
+            "attempts": [
+              {
+                "sql": "SELECT SUM(o.net_revenue) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.channel = 'Web' AND o.status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "sum(o.net_revenue)"
+            ],
+            "rows": [
+              [
+                263750.80000000016
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 57.62,
+          "end_to_end_ms": 13443.38,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 20720.19,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 20718.62,
+            "total_ms": 20718.6,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1034,
+              "completion_tokens": 126,
+              "total_tokens": 1160
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 20719.08
+          },
+          "sql": "SELECT ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE channel = 'Web' AND status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 20718.62,
+            "total_ms": 20718.6,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1034,
+              "completion_tokens": 126,
+              "total_tokens": 1160
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 20719.08,
+            "attempts": [
+              {
+                "sql": "SELECT ROUND(SUM(net_revenue) , 2) AS net_revenue FROM orders WHERE channel = 'Web' AND status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                263750.8
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 79.71,
+          "end_to_end_ms": 20799.91,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 20720.19,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 20718.62,
+            "total_ms": 20718.6,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1034,
+              "completion_tokens": 126,
+              "total_tokens": 1160
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 20719.08
+          },
+          "sql": "SELECT ROUND(SUM(net_revenue), 2) AS net_revenue FROM orders WHERE channel = 'Web' AND status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 20718.62,
+            "total_ms": 20718.6,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1034,
+              "completion_tokens": 126,
+              "total_tokens": 1160
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 20719.08,
+            "attempts": [
+              {
+                "sql": "SELECT ROUND(SUM(net_revenue) , 2) AS net_revenue FROM orders WHERE channel = 'Web' AND status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "net_revenue"
+            ],
+            "rows": [
+              [
+                263750.8
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 51.53,
+          "end_to_end_ms": 20771.72,
+          "repair_invoked": false
+        }
+      ]
+    },
+    {
+      "case_id": "mobile-cancelled",
+      "question": "How many Mobile orders have cancelled status?",
+      "expected": [
+        [
+          66
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 8740.54,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 8738.82,
+            "total_ms": 8738.8,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 364,
+              "completion_tokens": 65,
+              "total_tokens": 429
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 8739.26
+          },
+          "sql": "SELECT COUNT(order_id) FROM orders WHERE channel = 'Mobile' AND status = 'cancelled'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 8738.82,
+            "total_ms": 8738.8,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 364,
+              "completion_tokens": 65,
+              "total_tokens": 429
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 8739.26,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(order_id) FROM orders WHERE channel = 'Mobile' AND status = 'cancelled'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "count(order_id)"
+            ],
+            "rows": [
+              [
+                66
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 60.87,
+          "end_to_end_ms": 8801.42,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 8740.54,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 8738.82,
+            "total_ms": 8738.8,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 364,
+              "completion_tokens": 65,
+              "total_tokens": 429
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 8739.26
+          },
+          "sql": "SELECT COUNT(order_id) FROM orders WHERE channel = 'Mobile' AND status = 'cancelled'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 8738.82,
+            "total_ms": 8738.8,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 364,
+              "completion_tokens": 65,
+              "total_tokens": 429
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 8739.26,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(order_id) FROM orders WHERE channel = 'Mobile' AND status = 'cancelled'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "count(order_id)"
+            ],
+            "rows": [
+              [
+                66
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 58.4,
+          "end_to_end_ms": 8798.94,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 14132.8,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 14131.24,
+            "total_ms": 14131.21,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 991,
+              "completion_tokens": 78,
+              "total_tokens": 1069
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14131.62
+          },
+          "sql": "SELECT COUNT(*) AS cancelled_orders FROM orders WHERE status = 'cancelled' AND channel = 'Mobile'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 14131.24,
+            "total_ms": 14131.21,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 991,
+              "completion_tokens": 78,
+              "total_tokens": 1069
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14131.62,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(*) AS cancelled_orders FROM orders WHERE status = 'cancelled' AND channel = 'Mobile'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "cancelled_orders"
+            ],
+            "rows": [
+              [
+                66
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 71.22,
+          "end_to_end_ms": 14204.02,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 14132.8,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 14131.24,
+            "total_ms": 14131.21,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 991,
+              "completion_tokens": 78,
+              "total_tokens": 1069
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14131.62
+          },
+          "sql": "SELECT COUNT(*) AS cancelled_orders FROM orders WHERE status = 'cancelled' AND channel = 'Mobile'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 14131.24,
+            "total_ms": 14131.21,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 991,
+              "completion_tokens": 78,
+              "total_tokens": 1069
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14131.62,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(*) AS cancelled_orders FROM orders WHERE status = 'cancelled' AND channel = 'Mobile'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "cancelled_orders"
+            ],
+            "rows": [
+              [
+                66
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 59.96,
+          "end_to_end_ms": 14192.76,
+          "repair_invoked": false
+        }
+      ]
+    },
+    {
+      "case_id": "partner-aov",
+      "question": "What is the average net order value for completed Partner orders?",
+      "expected": [
+        [
+          365.2
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": false,
+          "executed": false,
+          "execution_correct": false,
+          "pipeline_rejected": true,
+          "first_draft_ms": 13788.86,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13786.37,
+            "total_ms": 13786.35,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 368,
+              "completion_tokens": 110,
+              "total_tokens": 478
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13786.9
+          },
+          "error": "The question restricts channel to 'Partner', but this orders query does not. Apply the requested equality in WHERE before aggregation, with the appropriate customer join for region.",
+          "error_type": "SemanticGuardError",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13786.37,
+            "total_ms": 13786.35,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 368,
+              "completion_tokens": 110,
+              "total_tokens": 478
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13786.9,
+            "attempts": [
+              {
+                "sql": "SELECT AVG(o.net_revenue) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.segment = 'Partner' AND o.status = 'completed'",
+                "valid": false,
+                "error": "The question restricts channel to 'Partner', but this orders query does not. Apply the requested equality in WHERE before aggregation, with the appropriate customer join for region."
+              }
+            ]
+          },
+          "branch_ms": 31.26,
+          "end_to_end_ms": 13820.11,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": false,
+          "executed": false,
+          "execution_correct": false,
+          "pipeline_rejected": true,
+          "first_draft_ms": 13788.86,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13786.37,
+            "total_ms": 13786.35,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 368,
+              "completion_tokens": 110,
+              "total_tokens": 478
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13786.9
+          },
+          "error": "The query does not include a WHERE clause that filters by channel. To apply the requested equality in WHERE before aggregation, you would need to add a WHERE clause that filters by channel. However, the query does not include a WHERE clause that filters by channel. To apply the requested equality in WHERE before aggregation, you would need to add a WHERE clause that filters by channel.",
+          "error_type": "QueryError",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13786.37,
+            "total_ms": 13786.35,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 368,
+              "completion_tokens": 110,
+              "total_tokens": 478
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13786.9,
+            "attempts": [
+              {
+                "sql": "SELECT AVG(o.net_revenue) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.segment = 'Partner' AND o.status = 'completed'",
+                "valid": false,
+                "error": "The question restricts channel to 'Partner', but this orders query does not. Apply the requested equality in WHERE before aggregation, with the appropriate customer join for region."
+              },
+              {
+                "sql": "SELECT AVG(o.net_revenue) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.segment = 'Partner' AND o.status = 'completed'",
+                "valid": false,
+                "error": "The query does not include a WHERE clause that filters by channel. To apply the requested equality in WHERE before aggregation, you would need to add a WHERE clause that filters by channel. However, the query does not include a WHERE clause that filters by channel. To apply the requested equality in WHERE before aggregation, you would need to add a WHERE clause that filters by channel."
+              }
+            ],
+            "repair_invoked": true
+          },
+          "branch_ms": 11046.88,
+          "end_to_end_ms": 24835.73,
+          "repair_invoked": true
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 26127.61,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 26125.72,
+            "total_ms": 26125.7,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1035,
+              "completion_tokens": 171,
+              "total_tokens": 1206
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 26126.22
+          },
+          "sql": "SELECT ROUND(SUM(net_revenue) / NULLIF(SUM(CASE WHEN status = 'completed' AND channel = 'Partner' THEN 1 ELSE 0 END), 0), 2) AS average_net_order_value FROM orders WHERE channel = 'Partner' AND status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 26125.72,
+            "total_ms": 26125.7,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1035,
+              "completion_tokens": 171,
+              "total_tokens": 1206
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 26126.22,
+            "attempts": [
+              {
+                "sql": "SELECT ROUND(SUM(net_revenue) / NULLIF(SUM(CASE WHEN status = 'completed' AND channel = 'Partner' THEN 1 ELSE 0 END), 0), 2) AS average_net_order_value FROM orders WHERE channel = 'Partner' AND status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "average_net_order_value"
+            ],
+            "rows": [
+              [
+                365.2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 68.18,
+          "end_to_end_ms": 26195.79,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 26127.61,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 26125.72,
+            "total_ms": 26125.7,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1035,
+              "completion_tokens": 171,
+              "total_tokens": 1206
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 26126.22
+          },
+          "sql": "SELECT ROUND(SUM(net_revenue) / NULLIF(SUM(CASE WHEN status = 'completed' AND channel = 'Partner' THEN 1 ELSE 0 END), 0), 2) AS average_net_order_value FROM orders WHERE channel = 'Partner' AND status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 26125.72,
+            "total_ms": 26125.7,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1035,
+              "completion_tokens": 171,
+              "total_tokens": 1206
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 26126.22,
+            "attempts": [
+              {
+                "sql": "SELECT ROUND(SUM(net_revenue) / NULLIF(SUM(CASE WHEN status = 'completed' AND channel = 'Partner' THEN 1 ELSE 0 END), 0), 2) AS average_net_order_value FROM orders WHERE channel = 'Partner' AND status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "average_net_order_value"
+            ],
+            "rows": [
+              [
+                365.2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 63.15,
+          "end_to_end_ms": 26190.76,
+          "repair_invoked": false
+        }
+      ]
+    },
+    {
+      "case_id": "north-orders",
+      "question": "Count completed orders placed by customers in the North region.",
+      "expected": [
+        [
+          517
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 13598.31,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13596.6,
+            "total_ms": 13596.58,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 113,
+              "total_tokens": 480
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13597.2
+          },
+          "sql": "SELECT COUNT(o.order_id) FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE c.region = 'North' AND o.status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13596.6,
+            "total_ms": 13596.58,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 113,
+              "total_tokens": 480
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13597.2,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(o.order_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'North' AND o.status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "count(o.order_id)"
+            ],
+            "rows": [
+              [
+                517
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 76.79,
+          "end_to_end_ms": 13675.11,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 13598.31,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13596.6,
+            "total_ms": 13596.58,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 113,
+              "total_tokens": 480
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13597.2
+          },
+          "sql": "SELECT COUNT(o.order_id) FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE c.region = 'North' AND o.status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13596.6,
+            "total_ms": 13596.58,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 113,
+              "total_tokens": 480
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13597.2,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(o.order_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'North' AND o.status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "count(o.order_id)"
+            ],
+            "rows": [
+              [
+                517
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 59.09,
+          "end_to_end_ms": 13657.4,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 19113.82,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 19112.24,
+            "total_ms": 19112.21,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1038,
+              "completion_tokens": 115,
+              "total_tokens": 1153
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19112.6
+          },
+          "sql": "SELECT COUNT(*) AS completed_orders FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE c.region = 'North' AND o.status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 19112.24,
+            "total_ms": 19112.21,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1038,
+              "completion_tokens": 115,
+              "total_tokens": 1153
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19112.6,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(*) AS completed_orders FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'North' AND o.status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "completed_orders"
+            ],
+            "rows": [
+              [
+                517
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 82.63,
+          "end_to_end_ms": 19196.46,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 19113.82,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 19112.24,
+            "total_ms": 19112.21,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1038,
+              "completion_tokens": 115,
+              "total_tokens": 1153
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19112.6
+          },
+          "sql": "SELECT COUNT(*) AS completed_orders FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE c.region = 'North' AND o.status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 19112.24,
+            "total_ms": 19112.21,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1038,
+              "completion_tokens": 115,
+              "total_tokens": 1153
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19112.6,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(*) AS completed_orders FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'North' AND o.status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "completed_orders"
+            ],
+            "rows": [
+              [
+                517
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 60.62,
+          "end_to_end_ms": 19174.44,
+          "repair_invoked": false
+        }
+      ]
+    },
+    {
+      "case_id": "refund-rate",
+      "question": "What percentage of gross completed-order dollars did we refund?",
+      "expected": [
+        [
+          7.31
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": false,
+          "executed": false,
+          "execution_correct": false,
+          "pipeline_rejected": true,
+          "first_draft_ms": 19533.57,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 19531.95,
+            "total_ms": 19531.92,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 158,
+              "total_tokens": 525
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19532.39
+          },
+          "error": "Query planning failed: Binder Error: Values list \"o\" does not have a column named \"region\"\n\nLINE 34:   AND o.region = 'North America'\n               ^",
+          "error_type": "QueryError",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 19531.95,
+            "total_ms": 19531.92,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 158,
+              "total_tokens": 525
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19532.39,
+            "attempts": [
+              {
+                "sql": "SELECT CAST(SUM(CASE WHEN o.status = 'completed' THEN o.refund_amount ELSE 0 END) AS DOUBLE) * 100 / SUM(o.gross_amount) FROM orders o WHERE o.status = 'completed' AND o.channel = 'web' AND o.region = 'North America' AND o.order_date BETWEEN '2025-01-01' AND '2025-12-31'",
+                "valid": false,
+                "error": "Query planning failed: Binder Error: Values list \"o\" does not have a column named \"region\"\n\nLINE 34:   AND o.region = 'North America'\n               ^"
+              }
+            ]
+          },
+          "branch_ms": 38.37,
+          "end_to_end_ms": 19571.94,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": false,
+          "executed": false,
+          "execution_correct": false,
+          "pipeline_rejected": true,
+          "first_draft_ms": 19533.57,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 19531.95,
+            "total_ms": 19531.92,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 158,
+              "total_tokens": 525
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19532.39
+          },
+          "error": "The query failed validation because the column 'region' does not exist in the 'orders' table. The correct column name is 'customer_region'.",
+          "error_type": "QueryError",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 19531.95,
+            "total_ms": 19531.92,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 158,
+              "total_tokens": 525
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 19532.39,
+            "attempts": [
+              {
+                "sql": "SELECT CAST(SUM(CASE WHEN o.status = 'completed' THEN o.refund_amount ELSE 0 END) AS DOUBLE) * 100 / SUM(o.gross_amount) FROM orders o WHERE o.status = 'completed' AND o.channel = 'web' AND o.region = 'North America' AND o.order_date BETWEEN '2025-01-01' AND '2025-12-31'",
+                "valid": false,
+                "error": "Query planning failed: Binder Error: Values list \"o\" does not have a column named \"region\"\n\nLINE 34:   AND o.region = 'North America'\n               ^"
+              },
+              {
+                "sql": "SELECT CAST(SUM(CASE WHEN o.status = 'completed' THEN o.refund_amount ELSE 0 END) AS DOUBLE) * 100 / SUM(o.gross_amount) FROM orders o WHERE o.status = 'completed' AND o.channel = 'web' AND o.region = 'North America' AND o.order_date BETWEEN '2025-01-01' AND '2025-12-31'",
+                "valid": false,
+                "error": "The query failed validation because the column 'region' does not exist in the 'orders' table. The correct column name is 'customer_region'."
+              }
+            ],
+            "repair_invoked": true
+          },
+          "branch_ms": 5751.74,
+          "end_to_end_ms": 25285.31,
+          "repair_invoked": true
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 16233.53,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 16231.68,
+            "total_ms": 16231.66,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1046,
+              "completion_tokens": 94,
+              "total_tokens": 1140
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 16232.11
+          },
+          "sql": "SELECT ROUND(100.0 * SUM(refund_amount) / NULLIF(SUM(gross_amount), 0), 2) AS refund_rate_pct FROM orders WHERE status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 16231.68,
+            "total_ms": 16231.66,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1046,
+              "completion_tokens": 94,
+              "total_tokens": 1140
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 16232.11,
+            "attempts": [
+              {
+                "sql": "SELECT ROUND(100.0 * SUM(refund_amount) / NULLIF(SUM(gross_amount), 0), 2) AS refund_rate_pct FROM orders WHERE status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "refund_rate_pct"
+            ],
+            "rows": [
+              [
+                7.31
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 76.36,
+          "end_to_end_ms": 16309.89,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 16233.53,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 16231.68,
+            "total_ms": 16231.66,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1046,
+              "completion_tokens": 94,
+              "total_tokens": 1140
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 16232.11
+          },
+          "sql": "SELECT ROUND(100.0 * SUM(refund_amount) / NULLIF(SUM(gross_amount), 0), 2) AS refund_rate_pct FROM orders WHERE status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 16231.68,
+            "total_ms": 16231.66,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1046,
+              "completion_tokens": 94,
+              "total_tokens": 1140
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 16232.11,
+            "attempts": [
+              {
+                "sql": "SELECT ROUND(100.0 * SUM(refund_amount) / NULLIF(SUM(gross_amount), 0), 2) AS refund_rate_pct FROM orders WHERE status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "refund_rate_pct"
+            ],
+            "rows": [
+              [
+                7.31
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 60.21,
+          "end_to_end_ms": 16293.74,
+          "repair_invoked": false
+        }
+      ]
+    },
+    {
+      "case_id": "unique-buyers",
+      "question": "How many distinct customers placed at least one completed order?",
+      "expected": [
+        [
+          48
+        ]
+      ],
+      "predictions": [
+        {
+          "variant": "no_retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 13174.47,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13172.96,
+            "total_ms": 13172.94,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 107,
+              "total_tokens": 474
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13173.34
+          },
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE o.status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13172.96,
+            "total_ms": 13172.94,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 107,
+              "total_tokens": 474
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13173.34,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(DISTINCT c.customer_id) FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "count(DISTINCT c.customer_id)"
+            ],
+            "rows": [
+              [
+                48
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 68.93,
+          "end_to_end_ms": 13243.41,
+          "repair_invoked": false
+        },
+        {
+          "variant": "no_retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 13174.47,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13172.96,
+            "total_ms": 13172.94,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 107,
+              "total_tokens": 474
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13173.34
+          },
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE o.status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": false,
+            "generation_ms": 13172.96,
+            "total_ms": 13172.94,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 367,
+              "completion_tokens": 107,
+              "total_tokens": 474
+            },
+            "repaired": false,
+            "retrieved_documents": 0,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 13173.34,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(DISTINCT c.customer_id) FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "count(DISTINCT c.customer_id)"
+            ],
+            "rows": [
+              [
+                48
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 63.15,
+          "end_to_end_ms": 13237.63,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_no_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 14694.32,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 14692.77,
+            "total_ms": 14692.74,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1037,
+              "completion_tokens": 85,
+              "total_tokens": 1122
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14693.15
+          },
+          "sql": "SELECT COUNT(DISTINCT customer_id) FROM orders WHERE status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 14692.77,
+            "total_ms": 14692.74,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1037,
+              "completion_tokens": 85,
+              "total_tokens": 1122
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14693.15,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(DISTINCT customer_id) FROM orders WHERE status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "count(DISTINCT customer_id)"
+            ],
+            "rows": [
+              [
+                48
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 67.77,
+          "end_to_end_ms": 14762.08,
+          "repair_invoked": false
+        },
+        {
+          "variant": "retrieval_repair",
+          "accepted": true,
+          "executed": true,
+          "execution_correct": true,
+          "pipeline_rejected": false,
+          "first_draft_ms": 14694.32,
+          "cold_start": false,
+          "first_draft_trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 14692.77,
+            "total_ms": 14692.74,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1037,
+              "completion_tokens": 85,
+              "total_tokens": 1122
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14693.15
+          },
+          "sql": "SELECT COUNT(DISTINCT customer_id) FROM orders WHERE status = 'completed'",
+          "trace": {
+            "backend": "local",
+            "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+            "retrieval": true,
+            "generation_ms": 14692.77,
+            "total_ms": 14692.74,
+            "cold_start": false,
+            "model_load_ms": 0,
+            "usage": {
+              "prompt_tokens": 1037,
+              "completion_tokens": 85,
+              "total_tokens": 1122
+            },
+            "repaired": false,
+            "retrieved_documents": 8,
+            "training_hash": "d59d2d63bbf8056c6bcbf26736643b2a8b719ceeb3537ef85c5b45cfb313d882",
+            "latency_ms": 14693.15,
+            "attempts": [
+              {
+                "sql": "SELECT COUNT(DISTINCT customer_id) FROM orders WHERE status = 'completed'",
+                "valid": true
+              }
+            ]
+          },
+          "result": {
+            "columns": [
+              "count(DISTINCT customer_id)"
+            ],
+            "rows": [
+              [
+                48
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false
+          },
+          "branch_ms": 61.51,
+          "end_to_end_ms": 14755.82,
+          "repair_invoked": false
+        }
+      ]
+    }
+  ]
+}

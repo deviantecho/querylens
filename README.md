@@ -22,6 +22,16 @@ The dashboard and reviewed queries then use your uploaded orders. Start with the
 [example CSV](querylens/static/orders-template.csv) or read the
 [spreadsheet upload guide](UPLOAD_GUIDE.md).
 
+For an interview or product walkthrough, use the [three-minute demo guide](DEMO_GUIDE.md)
+and its [fictional INR shop file](examples/pilot-shop.csv). The [usability pilot kit](usability/README.md)
+provides participant tasks, an offline recorder and an analyzer; no real-user outcomes are claimed before collection.
+
+Version 0.5 adds conservative checks for explicit question filters and a separate
+[210-case public-data evaluation](benchmarks/README.md) with business-context/repair
+comparisons, independent reference calculations, local latency and process-memory
+measurements. One data source is real retail data and two are fictional public samples.
+Questions are AI-assisted and independent human review is pending.
+
 ## Documentation
 
 | Guide | Contents |
@@ -29,7 +39,10 @@ The dashboard and reviewed queries then use your uploaded orders. Start with the
 | [Deployment](DEPLOYMENT.md) | Current live URL, Render setup, environment variables, API, limits, and troubleshooting |
 | [Model card](MODEL_CARD.md) | Classifier training, pretrained Qwen inference, retrieval, and evaluation boundaries |
 | [Measured results](reports/README.md) | Saved scores, latency, sample sizes, failed cases, and model provenance |
-| [Validation](VALIDATION.md) | 97-test suite, nine analytical regression cases, CI, and live-demo verification |
+| [Validation](VALIDATION.md) | Automated tests, analytical/reference checks, CI, and live-demo verification |
+| [Public-data evaluation](benchmarks/README.md) | Frozen datasets/questions, independent calculation checks, paired context/repair comparisons, and reproducibility |
+| [Interview demo](DEMO_GUIDE.md) | A shop-upload walkthrough, expected answers, local/public modes and failure discussion |
+| [Usability pilot](usability/README.md) | Real-volunteer protocol, task answer key, offline recorder and honest aggregation |
 | [Shop uploads](UPLOAD_GUIDE.md) | CSV/XLSX column matching, checked totals, currencies, privacy, and temporary workspaces |
 | [Changelog](CHANGELOG.md) | Standalone application, local AI, public hosting, and documentation updates |
 
@@ -74,7 +87,7 @@ http://127.0.0.1:8766. Alternatively, `uv run python -m querylens` creates an
 environment and runs the application. The first run creates local synthetic
 data in `.querylens/`; the warehouse and history are excluded from version control.
 
-![QueryLens workspace](screenshot.png)
+![QueryLens sample-shop workspace](screenshot.png)
 
 The screenshot shows the local Qwen workflow. The free hosted demo selects the
 trained classifier and disables the Qwen option.
@@ -235,6 +248,16 @@ methodology, and the distinction between the trained classifier and pretrained L
 
 ## Measured results
 
+The version 0.5 public-data run matched **85/180** reference answers with extra
+business rules off and **70/180** with them on. Repair did not improve either
+count. Unsupported pipeline rejections were 28/30 and 30/30 respectively;
+warm p95 ranged from 15.45 to 33.85 seconds and peak process memory was 1,972 MiB.
+See [all four conditions and retained failures](reports/BENCHMARK_V1.md).
+These are 210 templated cases across three normalized sources, with 142 distinct
+question texts and independent human review pending, not general production accuracy.
+
+### Historical classifier and 0.4 generation evidence
+
 | Experiment | Saved result | Scope |
 | --- | --- | --- |
 | Intent classification | 30/36 correct; macro F1 0.8361 | Nine report intents on curated synthetic test questions |
@@ -243,7 +266,7 @@ methodology, and the distinction between the trained classifier and pretrained L
 | Qwen generation with retrieval | 10/12 execution-correct | Same model and benchmark, repair disabled |
 
 Classification accuracy and SQL execution accuracy measure different tasks.
-The retrieval-assisted score has a wide 95% Wilson interval of 55.2%–95.3%.
+The historical retrieval-assisted score has a wide 95% Wilson interval of 55.2%–95.3%.
 These are small demonstration experiments, with failures retained in
 [the complete reports](reports/README.md), not production accuracy estimates.
 Qwen latency measurements describe the recorded local CPU run, not the web host.
@@ -252,9 +275,11 @@ Qwen latency measurements describe the recorded local CPU run, not the web host.
 
 ```sh
 python -m pytest
-ruff check querylens tests_querylens
-ruff format --check querylens tests_querylens
+ruff check querylens tests_querylens tools
+ruff format --check querylens tests_querylens tools
 python -m querylens --eval
+python -m querylens.benchmarks verify
+python tools/pilot_report.py usability/responses-empty.json
 python -m querylens --train-ml
 python -m querylens --ai-eval --skip-llm
 python -m querylens --ai-eval
@@ -284,7 +309,7 @@ View saved results in AI Lab. Reproducible reports are also retained under
 `.querylens/reports/ai-evaluation.json`. `--eval-limit` is for debugging and the
 report discloses the actual case count.
 
-![QueryLens AI Lab](ai-lab.png)
+![Historical QueryLens AI Lab with classifier and synthetic experiment results](ai-lab.png)
 
 This screenshot records the local experiment view. The public AI Lab also labels
 the Qwen scores as saved local experiments rather than live hosted generation.

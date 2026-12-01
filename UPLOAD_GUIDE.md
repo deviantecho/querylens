@@ -1,6 +1,6 @@
 # Use your own shop data
 
-QueryLens 0.4.0 accepts an orders spreadsheet and creates a temporary analytics
+QueryLens 0.5.0 accepts an orders spreadsheet and creates a temporary analytics
 workspace. The sample shop stays available, and public browser sessions keep
 their uploads separate. The feature is available in the
 [live app](https://querylens-deviantecho.onrender.com) and local installation.
