@@ -104,12 +104,18 @@ The separate 210-case human review packet also remains unreviewed.
 
 ## Public deployment evidence
 
+Version 0.5 application commit `1690912` passed [Linux CI](https://github.com/deviantecho/querylens/actions/runs/46762742434)
+and went live in deploy `dep-dc7krrmc6qcc73a4uegg`. HTTPS checks verified health,
+bootstrap, all four saved conditions, fictional INR upload/preview/import,
+classifier query returning 4,250, separate-session sample data and reset.
+The new AI Lab table was inspected in a real browser. See
+[the release evidence](reports/live-verification-v05.json) for scope and time.
+
 The earlier 0.4 upload deployment was verified at commit `16c9302`, Render deploy
 `dep-dbm1r66c6qcc73fnjgsg`. That historical verification included HTTPS health,
 bootstrap, classifier plans, reviewed execution, cross-session isolation and a
 real fictional INR upload/preview/query/reset. It is not proof that a later
-commit has deployed. The current release's observed deployment is recorded in
-[DEPLOYMENT.md](DEPLOYMENT.md) after its build and HTTPS checks complete.
+commit has deployed. Current deployment details are recorded in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 The free public service runs the classifier and SQL workbench. Qwen generation
 and these measured experiments run locally. This validation does not establish

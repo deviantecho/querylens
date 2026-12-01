@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-12-01T22:47:05.535617+00:00",
+  "url": "https://querylens-deviantecho.onrender.com",
+  "health": "ok",
+  "complete_benchmark_cases": 210,
+  "answerable_correct_by_variant": [
+    85,
+    85,
+    70,
+    70
+  ],
+  "upload_preview_and_query_revenue": 4250,
+  "upload_average_order_value": 531.25,
+  "separate_session_sample_revenue": 810152.78,
+  "reset": "sample shop restored",
+  "limitations": "Functional release checks using fictional data; not a load test or real-user pilot.",
+  "package_version": "0.5.0",
+  "deployment_id": "dep-dc7krrmc6qcc73a4uegg",
+  "deployed_commit": "16909122767e7b6c070428e3f2e7af9f343c900a",
+  "ci_run": "https://github.com/deviantecho/querylens/actions/runs/46762742434",
+  "browser_ai_lab": "Four-condition public-data table, pending-human-review note and archived experiment distinction inspected."
+}

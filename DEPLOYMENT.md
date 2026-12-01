@@ -11,6 +11,7 @@ Documentation reviewed: **2 December 2026 (IST)**.
 | --- | --- |
 | Public URL | `https://querylens-deviantecho.onrender.com` |
 | Render display name | `querylens` |
+| Verified release | 0.5.0, application source `1690912` |
 | Runtime / region / plan | Python 3.11 / Singapore / Free |
 | Source | `deviantecho/querylens`, branch `main` |
 | Build | `pip install . && python -m querylens --train-ml` |
@@ -37,6 +38,22 @@ connected Git-provider integration for automatic deploys; a public-repository
 URL alone does not provide it. See [Render deploy behavior](https://render.com/docs/deploys).
 Documentation-only commits can use `[skip render]` to avoid an automatic rebuild
 when that integration is active, while GitHub Actions still verifies the repo.
+
+## Version 0.5 release verification
+
+On 2 December 2026 (IST), deploy `dep-dc7krrmc6qcc73a4uegg` became live at
+application commit `1690912`, after [Linux CI passed](https://github.com/deviantecho/querylens/actions/runs/46762742434).
+The checked pushes did not queue an automatic deploy, so this was an explicit
+clean-cache deployment of the existing free service, without a second service.
+
+HTTPS verification checked health, bootstrap, the complete 210-case saved report
+and its source fingerprint, a real fictional ten-order INR upload/preview/import,
+classifier plan/review/execute returning 4,250, independent-session sample data
+and reset. Preview AOV was 531.25. A browser inspection checked the new AI Lab
+table and context/repair labels. The [machine-readable release checks](reports/live-verification-v05.json)
+record the time and scope. This is functional verification, not a real-user pilot
+or a load test. Later documentation-only commits do not change the deployed
+application source or the benchmark's measured Python/model-definition checksum.
 
 ## What visitors can use
 
@@ -152,7 +169,7 @@ the HTTPS session cookie from bootstrap and send its token for POST requests.
 | --- | --- |
 | `GET /healthz` | Fast process-readiness response: `{"status":"ok"}`. Does not create a browser session. |
 | `GET /api/bootstrap` | Dashboard, schema, examples, default mode, request token; creates/reuses a public session. |
-| `GET /api/ai/status` | Classifier metrics, retrieval provenance, and any saved generation report. |
+| `GET /api/ai/status` | Classifier metrics, retrieval provenance, archived generation report and compact current benchmark summary. |
 | `GET /api/history` | Current session's recent history; returns an empty list without a public session. |
 | `POST /api/plan` | Validate a classifier/example draft or supplied SQL, compile models, bind-check, and store a reviewed-plan candidate. |
 | `POST /api/execute` | Execute the caller's stored plan after review; public callers must own the plan. |
