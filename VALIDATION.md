@@ -6,10 +6,11 @@ forms of evidence; passing software tests does not make model accuracy 100%.
 
 ## Automated software and analytical checks
 
-The current local suite contains **122 tests** (119 at the 2 December review;
-three dataset-generation tests added 25 December 2026). All passed on
+The current local suite contains **131 tests** (119 at the 2 December review;
+three dataset-generation tests added 25 December 2026 and nine hosted
+hostname-validation tests added 26 December 2026). All passed on
 Python 3.11 / Windows at the review, and the full suite passed on
-Python 3.12 / Linux on 25 December 2026. Nine original analytical regression cases also passed against separate
+Python 3.12 / Linux on 26 December 2026. Nine original analytical regression cases also passed against separate
 Decimal calculations, and all **180 answerable public-data references** agreed
 between independent Python/Decimal calculations and executable reference SQL.
 The machine-readable record is [validation-v05.json](reports/validation-v05.json).

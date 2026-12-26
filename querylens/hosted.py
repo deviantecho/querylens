@@ -5,16 +5,28 @@ import shutil
 from pathlib import Path
 
 
+def public_hostname(environ=None):
+    """Return the configured public hostname, or raise SystemExit if unusable.
+
+    The value is compared verbatim against the Host header, so anything that
+    looks like a URL, path or credential (scheme, slashes, @, whitespace)
+    would silently never match; reject it at startup instead.
+    """
+    environ = os.environ if environ is None else environ
+    hostname = environ.get("RENDER_EXTERNAL_HOSTNAME") or environ.get("QUERYLENS_PUBLIC_HOST")
+    if not hostname or any(c in hostname for c in "/\\@ \t\r\n"):
+        raise SystemExit(
+            "Set RENDER_EXTERNAL_HOSTNAME or QUERYLENS_PUBLIC_HOST to the public hostname."
+        )
+    return hostname
+
+
 def main():
     # Set before importing scientific libraries; the free instance has limited RAM/CPU.
     for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[name] = "1"
     os.environ["QUERYLENS_MODE"] = "intent"
-    hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME") or os.environ.get("QUERYLENS_PUBLIC_HOST")
-    if not hostname or any(c in hostname for c in "/\\@ \t\r\n"):
-        raise SystemExit(
-            "Set RENDER_EXTERNAL_HOSTNAME or QUERYLENS_PUBLIC_HOST to the public hostname."
-        )
+    hostname = public_hostname()
     data_dir = Path(os.environ.get("QUERYLENS_DATA_DIR", ".querylens")).resolve()
     for filename in ["ai-evaluation.json", "benchmark-v1-summary.json"]:
         report = Path("reports") / filename
