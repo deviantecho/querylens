@@ -3,9 +3,31 @@ import os
 from pathlib import Path
 
 
+def port_number(value):
+    """argparse type for --port: 0 lets the OS pick a free port."""
+    try:
+        port = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"port must be a number, got {value!r}") from None
+    if not 0 <= port <= 65535:
+        raise argparse.ArgumentTypeError(f"port must be between 0 and 65535, got {port}")
+    return port
+
+
+def positive_int(value):
+    """argparse type for counts that must be at least 1 when given."""
+    try:
+        count = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"expected a whole number, got {value!r}") from None
+    if count < 1:
+        raise argparse.ArgumentTypeError(f"expected a positive number, got {count}")
+    return count
+
+
 def main():
     parser = argparse.ArgumentParser(description="QueryLens revenue analytics workbench")
-    parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--port", type=port_number, default=8766)
     parser.add_argument(
         "--data-dir", type=Path, default=Path(os.environ.get("QUERYLENS_DATA_DIR", ".querylens"))
     )
@@ -27,7 +49,7 @@ def main():
     )
     parser.add_argument(
         "--eval-limit",
-        type=int,
+        type=positive_int,
         default=None,
         help="Limit benchmark cases; final reports disclose the count",
     )
