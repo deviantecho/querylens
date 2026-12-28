@@ -6,6 +6,8 @@ import os
 import urllib.request
 from pathlib import Path
 
+from . import __version__
+
 REPOSITORY = "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
 FILENAME = "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
 
@@ -15,11 +17,13 @@ def download(directory):
     directory.mkdir(parents=True, exist_ok=True)
     request = urllib.request.Request(
         f"https://huggingface.co/api/models/{REPOSITORY}?blobs=true",
-        headers={"User-Agent": "QueryLens-local-setup/0.3"},
+        headers={"User-Agent": f"QueryLens-local-setup/{__version__}"},
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         metadata = json.load(response)
-    file = next(s for s in metadata["siblings"] if s["rfilename"] == FILENAME)
+    file = next((s for s in metadata.get("siblings", []) if s.get("rfilename") == FILENAME), None)
+    if file is None or "sha256" not in file.get("lfs", {}):
+        raise RuntimeError(f"{FILENAME} was not found in the {REPOSITORY} metadata.")
     expected_hash = file["lfs"]["sha256"]
     revision = metadata["sha"]
     destination = directory / FILENAME
