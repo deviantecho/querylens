@@ -6,12 +6,13 @@ forms of evidence; passing software tests does not make model accuracy 100%.
 
 ## Automated software and analytical checks
 
-The current local suite contains **151 tests** (119 at the 2 December review;
+The current local suite contains **153 tests** (119 at the 2 December review;
 three dataset-generation tests added 25 December 2026, nine hosted
 hostname-validation tests added 26 December 2026, nine CLI
 argument-validation tests added 27 December 2026, six model-download
-checksum-verification tests added 28 December 2026, and five
-result-equivalence tests added 29 December 2026). All passed on
+checksum-verification tests added 28 December 2026, five
+result-equivalence tests added 29 December 2026, and two atomic
+warehouse-write tests added 30 December 2026). All passed on
 Python 3.11 / Windows at the review, and the full suite passed on
 Python 3.12 / Linux on 26 December 2026. Nine original analytical regression cases also passed against separate
 Decimal calculations, and all **180 answerable public-data references** agreed

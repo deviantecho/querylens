@@ -1,8 +1,11 @@
 """Reproducible synthetic commerce warehouse, created only when absent."""
 
 import calendar
+import os
 import random
+import tempfile
 from datetime import date
+from pathlib import Path
 
 import duckdb
 
@@ -48,16 +51,37 @@ def create_dataset(path):
 
 
 def write_dataset(path, customers, orders):
-    """Create one warehouse atomically from already validated records."""
+    """Create one warehouse atomically from already validated records.
+
+    The warehouse is built in a temporary file in the same directory and
+    renamed into place only after every row is committed, so a failed or
+    interrupted write never leaves a partial file at ``path``. That matters
+    because callers treat an existing file as a ready warehouse. An existing
+    destination is never overwritten.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
-    with duckdb.connect(str(path)) as db:
-        db.execute("BEGIN")
-        db.execute(
-            "CREATE TABLE raw_customers (customer_id INTEGER PRIMARY KEY, customer_name VARCHAR, region VARCHAR, segment VARCHAR)"
-        )
-        db.execute(
-            "CREATE TABLE raw_orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER, order_date DATE, channel VARCHAR, status VARCHAR, gross_amount DOUBLE, refund_amount DOUBLE)"
-        )
-        db.executemany("INSERT INTO raw_customers VALUES (?, ?, ?, ?)", customers)
-        db.executemany("INSERT INTO raw_orders VALUES (?, ?, ?, ?, ?, ?, ?)", orders)
-        db.execute("COMMIT")
+    if path.exists():
+        raise FileExistsError(f"Refusing to overwrite existing warehouse: {path}")
+    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    os.close(handle)
+    temporary = Path(temporary)
+    # DuckDB creates the database file itself; the placeholder only reserves
+    # a unique name in the destination directory.
+    temporary.unlink()
+    try:
+        with duckdb.connect(str(temporary)) as db:
+            db.execute("BEGIN")
+            db.execute(
+                "CREATE TABLE raw_customers (customer_id INTEGER PRIMARY KEY, customer_name VARCHAR, region VARCHAR, segment VARCHAR)"
+            )
+            db.execute(
+                "CREATE TABLE raw_orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER, order_date DATE, channel VARCHAR, status VARCHAR, gross_amount DOUBLE, refund_amount DOUBLE)"
+            )
+            db.executemany("INSERT INTO raw_customers VALUES (?, ?, ?, ?)", customers)
+            db.executemany("INSERT INTO raw_orders VALUES (?, ?, ?, ?, ?, ?, ?)", orders)
+            db.execute("COMMIT")
+        os.replace(temporary, path)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        Path(f"{temporary}.wal").unlink(missing_ok=True)
+        raise

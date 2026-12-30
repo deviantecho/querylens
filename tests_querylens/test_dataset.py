@@ -1,6 +1,7 @@
 import duckdb
+import pytest
 
-from querylens.dataset import create_dataset
+from querylens.dataset import create_dataset, write_dataset
 
 
 def _counts(path):
@@ -72,3 +73,30 @@ def test_create_dataset_is_deterministic_and_idempotent(tmp_path):
     create_dataset(first)
     assert first.stat().st_size == size_before
     assert _counts(first) == _counts(second)
+
+
+def test_failed_write_leaves_no_partial_warehouse(tmp_path):
+    path = tmp_path / "warehouse.duckdb"
+    duplicate_customers = [
+        (1, "Avery Shah", "North", "Consumer"),
+        (1, "Riley Chen", "South", "Consumer"),
+    ]
+    with pytest.raises(duckdb.ConstraintException):
+        write_dataset(path, duplicate_customers, [])
+    # Callers treat an existing file as ready, so a failed write must not
+    # leave one behind, and must not litter the directory either.
+    assert not path.exists()
+    assert list(tmp_path.iterdir()) == []
+    # A later attempt with valid records still succeeds.
+    create_dataset(path)
+    assert _counts(path)[0] == 48
+
+
+def test_write_dataset_refuses_to_overwrite_existing_warehouse(tmp_path):
+    path = tmp_path / "warehouse.duckdb"
+    create_dataset(path)
+    size_before = path.stat().st_size
+    with pytest.raises(FileExistsError):
+        write_dataset(path, [(1, "Avery Shah", "North", "Consumer")], [])
+    assert path.stat().st_size == size_before
+    assert _counts(path)[0] == 48
