@@ -7,7 +7,9 @@ import threading
 import time
 import uuid
 from contextlib import contextmanager
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from datetime import time as clock_time
+from decimal import Decimal
 
 import duckdb
 
@@ -25,10 +27,23 @@ def timestamp():
 
 
 def native(value):
-    if isinstance(value, (datetime, date)):
+    """Convert a DuckDB result value to a JSON-safe value.
+
+    Approved CASTs can produce DECIMAL, TIME, INTERVAL, UUID and BLOB
+    results, none of which json.dumps accepts; without this conversion a
+    valid query would fail while its response is being written.
+    """
+    if isinstance(value, (datetime, date, clock_time)):
         return value.isoformat()
+    if isinstance(value, Decimal):
+        converted = float(value)
+        return converted if math.isfinite(converted) else None
     if isinstance(value, float) and not math.isfinite(value):
         return None
+    if isinstance(value, (timedelta, uuid.UUID)):
+        return str(value)
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
     return value
 
 

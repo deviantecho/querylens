@@ -64,6 +64,31 @@ def test_cte_queries_and_literal_semicolons_are_supported(workbench):
     assert result["rows"] == [[";", 810152.78]]
 
 
+def test_cast_result_types_are_json_serializable(workbench):
+    plan = workbench.plan(
+        "Cast types",
+        "SELECT CAST(SUM(net_revenue) AS DECIMAL(12, 2)) AS total, "
+        "CAST('12:30:00' AS TIME) AS at, INTERVAL 3 DAY AS span, "
+        "CAST('550e8400-e29b-41d4-a716-446655440000' AS UUID) AS id, "
+        "CAST('abc' AS BLOB) AS label FROM orders",
+    )
+    result = workbench.execute(plan["id"])
+    assert result["rows"] == [
+        [810152.78, "12:30:00", "3 days, 0:00:00", "550e8400-e29b-41d4-a716-446655440000", "abc"]
+    ]
+    json.dumps(result, allow_nan=False)
+
+
+def test_non_finite_decimal_results_become_null():
+    from decimal import Decimal
+
+    from querylens.service import native
+
+    assert native(Decimal("NaN")) is None
+    assert native(Decimal("Infinity")) is None
+    assert native(Decimal("1.25")) == 1.25
+
+
 def test_result_limit_is_enforced_and_audited(workbench):
     plan = workbench.plan("All orders", "SELECT order_id FROM orders ORDER BY order_id")
     result = workbench.execute(plan["id"])
